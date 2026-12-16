@@ -7,7 +7,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="theme-color" content="#000004">
-    <title>Rover Lunaire : Ordre Biblique</title>
+    <title>Rover Lunaire : Mission Biblique</title>
     <!-- Three.js r128 via CDN -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <style>
@@ -70,7 +70,156 @@
             transition: opacity 0.45s ease;
         }
 
-        /* ================= TOP HUD ================= */
+        /* ================= 1. STAR WARS INTRO OVERLAY ================= */
+        #intro-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            overflow: hidden;
+            pointer-events: auto;
+            background: radial-gradient(ellipse at 50% 85%, rgba(0, 0, 8, 0.25) 0%, rgba(0, 0, 6, 0.55) 70%, rgba(0, 0, 4, 0.78) 100%);
+            transition: opacity 0.6s ease;
+        }
+
+        #intro-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .crawl-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            perspective: 420px;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            -webkit-mask-image: linear-gradient(to bottom, transparent 4%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,1) 88%, transparent 100%);
+            mask-image: linear-gradient(to bottom, transparent 4%, rgba(0,0,0,0.95) 28%, rgba(0,0,0,1) 88%, transparent 100%);
+        }
+
+        .crawl-content {
+            position: absolute;
+            width: min(760px, 88vw);
+            top: 100%;
+            transform-origin: 50% 100%;
+            text-align: center;
+            color: #facc15;
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92), 0 0 22px rgba(250, 204, 21, 0.35);
+            animation: starWarsCrawl 26s linear forwards;
+            will-change: transform;
+        }
+
+        .crawl-episode {
+            font-size: clamp(14px, 2.5vw, 22px);
+            font-weight: 800;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #fde047;
+            margin-bottom: 14px;
+        }
+
+        .crawl-title {
+            font-size: clamp(26px, 5.4vw, 52px);
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            line-height: 1.12;
+            text-transform: uppercase;
+            margin-bottom: 28px;
+            color: #fbbf24;
+        }
+
+        .crawl-body {
+            font-size: clamp(17px, 3vw, 28px);
+            font-weight: 700;
+            line-height: 1.58;
+            text-align: justify;
+            text-align-last: center;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        @keyframes starWarsCrawl {
+            0% {
+                transform: rotateX(26deg) translateY(0%);
+            }
+            100% {
+                transform: rotateX(26deg) translateY(-230%);
+            }
+        }
+
+        #btn-skip-intro {
+            position: fixed;
+            bottom: calc(22px + var(--safe-bottom));
+            right: calc(20px + var(--safe-right));
+            z-index: 55;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1.5px solid rgba(250, 204, 21, 0.65);
+            color: #fef08a;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            cursor: pointer;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.6), 0 0 18px rgba(250, 204, 21, 0.22);
+            transition: transform 0.12s ease, background 0.15s ease;
+        }
+
+        #btn-skip-intro:active {
+            transform: scale(0.94);
+        }
+
+        /* ================= 2. COUNTDOWN OVERLAY (3, 2, 1, GO!) ================= */
+        #countdown-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 45;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            background: radial-gradient(circle, rgba(2, 6, 18, 0.18), rgba(2, 6, 18, 0.52));
+        }
+
+        #countdown-overlay.active {
+            display: flex;
+        }
+
+        #countdown-text {
+            font-size: clamp(72px, 18vw, 150px);
+            font-weight: 900;
+            letter-spacing: 0.06em;
+            color: #fef08a;
+            text-shadow: 0 0 36px rgba(245, 185, 66, 0.85), 0 8px 30px rgba(0, 0, 0, 0.85);
+            transform: scale(0.4);
+            opacity: 0;
+        }
+
+        #countdown-text.pop {
+            animation: countPop 0.82s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        #countdown-text.go-style {
+            color: #34d399;
+            text-shadow: 0 0 42px rgba(52, 211, 153, 0.95), 0 8px 30px rgba(0, 0, 0, 0.85);
+        }
+
+        @keyframes countPop {
+            0% { transform: scale(0.35); opacity: 0; }
+            35% { transform: scale(1.16); opacity: 1; }
+            72% { transform: scale(1.0); opacity: 1; }
+            100% { transform: scale(1.28); opacity: 0; }
+        }
+
+        /* ================= 3. TOP HUD ================= */
         #hud-top {
             position: fixed;
             top: calc(8px + var(--safe-top));
@@ -149,15 +298,14 @@
             margin-left: 2px;
         }
 
-        /* Next Target Pill with Eye Toggle & Hint Button */
         .target-pill {
             display: flex;
             align-items: center;
             gap: 7px;
-            background: rgba(28, 10, 14, 0.82);
+            background: rgba(28, 10, 14, 0.84);
             backdrop-filter: blur(14px);
             -webkit-backdrop-filter: blur(14px);
-            border: 1.5px solid rgba(239, 68, 68, 0.62);
+            border: 1.5px solid rgba(239, 68, 68, 0.65);
             border-radius: 14px;
             padding: 5px 10px;
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48), 0 0 14px rgba(239, 68, 68, 0.18);
@@ -165,9 +313,15 @@
         }
 
         .target-pill.memory-mode {
-            background: rgba(14, 18, 34, 0.82);
+            background: rgba(14, 18, 34, 0.84);
             border-color: rgba(148, 185, 255, 0.42);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.48);
+        }
+
+        .target-pill.rocket-phase {
+            background: linear-gradient(135deg, rgba(64, 14, 16, 0.9), rgba(62, 42, 10, 0.9));
+            border-color: rgba(251, 191, 36, 0.85);
+            box-shadow: 0 6px 22px rgba(245, 158, 11, 0.32);
         }
 
         .target-dot {
@@ -186,6 +340,11 @@
             animation: none;
         }
 
+        .target-pill.rocket-phase .target-dot {
+            background: #fbbf24;
+            box-shadow: 0 0 12px #fbbf24;
+        }
+
         @keyframes pulseRedDot {
             from { transform: scale(0.85); opacity: 0.7; }
             to { transform: scale(1.25); opacity: 1; }
@@ -193,14 +352,13 @@
 
         .target-text {
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 800;
             color: #fee2e2;
             white-space: nowrap;
         }
 
-        .target-pill.memory-mode .target-text {
-            color: #e0f2fe;
-        }
+        .target-pill.memory-mode .target-text { color: #e0f2fe; }
+        .target-pill.rocket-phase .target-text { color: #fef08a; }
 
         .eye-btn {
             background: rgba(255, 255, 255, 0.1);
@@ -215,7 +373,6 @@
             font-size: 13px;
             cursor: pointer;
             flex-shrink: 0;
-            transition: transform 0.1s ease, background 0.15s ease;
         }
 
         .eye-btn:active { transform: scale(0.9); }
@@ -238,30 +395,34 @@
 
         #btn-hint.visible { display: inline-flex; }
         #btn-hint.active {
-            background: rgba(239, 68, 68, 0.72);
+            background: rgba(239, 68, 68, 0.78);
             color: #ffffff;
             box-shadow: 0 0 12px rgba(239, 68, 68, 0.65);
         }
 
-        /* Red Radar Compass Widget */
+        /* Red Radar Compass */
         .radar-widget {
             display: flex;
             align-items: center;
             gap: 8px;
             padding: 5px 11px;
-            background: rgba(26, 10, 14, 0.78);
+            background: rgba(26, 10, 14, 0.8);
             border: 1.5px solid rgba(239, 68, 68, 0.55);
             border-radius: 14px;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 14px rgba(239, 68, 68, 0.15);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
             pointer-events: auto;
         }
 
         .radar-widget.memory-mode {
-            background: rgba(12, 18, 32, 0.78);
+            background: rgba(12, 18, 32, 0.8);
             border-color: rgba(148, 185, 255, 0.35);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+        }
+
+        .radar-widget.rocket-phase {
+            background: rgba(44, 24, 8, 0.86);
+            border-color: rgba(251, 191, 36, 0.8);
         }
 
         .compass-ring {
@@ -277,9 +438,9 @@
             flex-shrink: 0;
         }
 
-        .radar-widget.memory-mode .compass-ring {
-            border-color: rgba(148, 185, 255, 0.45);
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.14), rgba(0, 0, 0, 0.45));
+        .radar-widget.rocket-phase .compass-ring {
+            border-color: rgba(251, 191, 36, 0.85);
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.25), rgba(0, 0, 0, 0.45));
         }
 
         #compass-arrow {
@@ -291,6 +452,11 @@
             transform-origin: 50% 62%;
             filter: drop-shadow(0 0 6px rgba(255, 77, 77, 0.95));
             will-change: transform;
+        }
+
+        .radar-widget.rocket-phase #compass-arrow {
+            border-bottom-color: #fbbf24;
+            filter: drop-shadow(0 0 7px rgba(251, 191, 36, 0.95));
         }
 
         .radar-info {
@@ -308,6 +474,7 @@
         }
 
         .radar-widget.memory-mode .radar-label { color: #7dd3fc; }
+        .radar-widget.rocket-phase .radar-label { color: #fde047; }
 
         .radar-dist {
             font-size: 13px;
@@ -339,7 +506,6 @@
             justify-content: center;
             gap: 5px;
             cursor: pointer;
-            transition: transform 0.1s ease, background 0.15s ease, border-color 0.15s ease;
             box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
             white-space: nowrap;
         }
@@ -357,7 +523,7 @@
             color: #7dd3fc;
         }
 
-        /* ================= FEEDBACK BANNERS ================= */
+        /* ================= BANNERS & CINEMATIC CAPTION ================= */
         #discovery-banner {
             position: fixed;
             top: calc(58px + var(--safe-top));
@@ -372,7 +538,7 @@
             border-radius: 999px;
             font-size: 13px;
             font-weight: 700;
-            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55), 0 0 22px rgba(52, 211, 153, 0.28);
+            box-shadow: 0 10px 32px rgba(0, 0, 0, 0.55);
             opacity: 0;
             pointer-events: none;
             transition: opacity 0.26s ease, transform 0.26s ease;
@@ -425,6 +591,31 @@
             opacity: 1;
             transform: translateX(-50%) translateY(0);
         }
+
+        #cinematic-caption {
+            position: fixed;
+            bottom: calc(28px + var(--safe-bottom));
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(6, 10, 20, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1.5px solid rgba(251, 191, 36, 0.65);
+            color: #fef08a;
+            padding: 10px 22px;
+            border-radius: 999px;
+            font-size: 13.5px;
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            z-index: 32;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+            text-align: center;
+            max-width: calc(100vw - 28px);
+        }
+
+        #cinematic-caption.visible { opacity: 1; }
 
         /* ================= TOUCH CONTROLS ================= */
         .controls-zone-left {
@@ -538,7 +729,6 @@
             -webkit-backdrop-filter: blur(8px);
             cursor: pointer;
             touch-action: none;
-            transition: transform 0.08s ease, box-shadow 0.12s ease;
         }
 
         #btn-brake-jump span, #btn-turbo span { pointer-events: none; }
@@ -570,7 +760,6 @@
             -webkit-backdrop-filter: blur(8px);
             cursor: pointer;
             touch-action: none;
-            transition: transform 0.08s ease, box-shadow 0.12s ease, background 0.12s ease;
         }
 
         #btn-turbo.active {
@@ -583,13 +772,13 @@
         .turbo-icon { font-size: 28px; line-height: 1; }
         .turbo-text { font-size: 10px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; }
 
-        /* ================= MODALS ================= */
+        /* ================= MODALS (CONFIG, BOOKS, VICTORY) ================= */
         .modal-backdrop {
             position: fixed;
             inset: 0;
-            background: rgba(3, 6, 14, 0.8);
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
+            background: rgba(3, 6, 14, 0.76);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
             z-index: 40;
             display: none;
             align-items: center;
@@ -601,20 +790,20 @@
         .modal-backdrop.open { display: flex; }
 
         .modal-card {
-            background: linear-gradient(160deg, rgba(14, 22, 38, 0.96), rgba(8, 12, 24, 0.98));
+            background: linear-gradient(160deg, rgba(14, 22, 38, 0.95), rgba(8, 12, 24, 0.97));
             border: 1px solid rgba(148, 185, 255, 0.28);
             border-radius: 22px;
             box-shadow: 0 24px 60px rgba(0, 0, 0, 0.68);
             width: 100%;
-            max-width: 760px;
+            max-width: 740px;
             max-height: 92dvh;
             display: flex;
             flex-direction: column;
             overflow: hidden;
         }
 
-        .start-card {
-            max-width: 680px;
+        .config-card {
+            max-width: 640px;
             padding: 20px 22px;
             text-align: center;
             gap: 12px;
@@ -642,120 +831,117 @@
             color: #fcd34d;
         }
 
-        .start-card h1, .victory-card h1 {
+        .config-card h1, .victory-card h1 {
             font-size: 22px;
             font-weight: 800;
             letter-spacing: -0.01em;
-            background: linear-gradient(90deg, #f8fafc, #7dd3fc, #fca5a5);
+            background: linear-gradient(90deg, #f8fafc, #fde047, #fca5a5);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
-        .start-card p, .victory-card p {
-            font-size: 12.5px;
-            color: #cbd5e1;
-            line-height: 1.5;
-            max-width: 560px;
-            margin: 0 auto;
-        }
-
-        /* Assist / Memory Mode Toggle */
-        .assist-toggle {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-            background: rgba(8, 13, 25, 0.74);
-            border: 1px solid rgba(148, 185, 255, 0.22);
-            padding: 5px;
-            border-radius: 14px;
-        }
-
-        .assist-btn {
-            border: 1.5px solid transparent;
-            border-radius: 10px;
-            padding: 9px 10px;
-            background: transparent;
+        .section-label {
+            font-size: 10.5px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
             color: #94a3b8;
-            cursor: pointer;
             text-align: left;
-            transition: all 0.15s ease;
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
+            margin-bottom: -6px;
         }
 
-        .assist-btn strong { font-size: 12.5px; color: #e2e8f0; }
-        .assist-btn small { font-size: 10.5px; line-height: 1.3; color: #94a3b8; }
-
-        .assist-btn.active-guided {
-            background: rgba(239, 68, 68, 0.18);
-            border-color: rgba(248, 113, 113, 0.72);
-        }
-        .assist-btn.active-guided strong { color: #fca5a5; }
-
-        .assist-btn.active-memory {
-            background: rgba(56, 189, 248, 0.16);
-            border-color: rgba(56, 189, 248, 0.65);
-        }
-        .assist-btn.active-memory strong { color: #7dd3fc; }
-
-        .mode-grid {
+        .choice-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
 
-        .mode-btn {
-            background: rgba(15, 23, 42, 0.74);
-            border: 1.5px solid rgba(148, 185, 255, 0.26);
-            border-radius: 16px;
+        .choice-card {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1.5px solid rgba(148, 185, 255, 0.24);
+            border-radius: 15px;
             padding: 12px 13px;
             text-align: left;
             cursor: pointer;
-            transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+            transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
             color: #f8fafc;
             display: flex;
             flex-direction: column;
             gap: 4px;
         }
 
-        .mode-btn:hover, .mode-btn:active {
-            transform: translateY(-2px);
-            border-color: rgba(248, 113, 113, 0.78);
-            background: rgba(30, 41, 59, 0.88);
+        .choice-card:active { transform: scale(0.98); }
+
+        .choice-card.selected {
+            border-color: #fbbf24;
+            background: linear-gradient(150deg, rgba(56, 38, 12, 0.78), rgba(16, 24, 42, 0.92));
+            box-shadow: 0 0 18px rgba(251, 191, 36, 0.24);
         }
 
-        .mode-btn.featured {
-            border-color: rgba(245, 185, 66, 0.68);
-            background: linear-gradient(150deg, rgba(38, 28, 16, 0.8), rgba(14, 22, 40, 0.92));
+        .choice-card.selected-red {
+            border-color: #f87171;
+            background: linear-gradient(150deg, rgba(64, 16, 20, 0.78), rgba(16, 24, 42, 0.92));
+            box-shadow: 0 0 18px rgba(239, 68, 68, 0.24);
         }
 
-        .mode-title {
+        .choice-card.selected-blue {
+            border-color: #38bdf8;
+            background: linear-gradient(150deg, rgba(12, 38, 64, 0.78), rgba(16, 24, 42, 0.92));
+            box-shadow: 0 0 18px rgba(56, 189, 248, 0.24);
+        }
+
+        .choice-title {
             font-size: 13.5px;
             font-weight: 800;
-            color: #fef3c7;
+            color: #f8fafc;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 6px;
         }
 
-        .mode-pill {
+        .choice-pill {
             font-size: 10px;
             padding: 2px 7px;
             border-radius: 999px;
-            background: rgba(56, 189, 248, 0.2);
-            color: #7dd3fc;
+            background: rgba(251, 191, 36, 0.2);
+            color: #fde047;
             font-weight: 700;
             white-space: nowrap;
         }
 
-        .mode-btn.featured .mode-pill {
-            background: rgba(245, 185, 66, 0.24);
-            color: #fcd34d;
+        .choice-desc {
+            font-size: 11px;
+            color: #94a3b8;
+            line-height: 1.38;
         }
 
-        .mode-desc { font-size: 11px; color: #94a3b8; line-height: 1.38; }
+        /* BIG GLOWING START BUTTON */
+        #btn-start-mission {
+            margin-top: 4px;
+            width: 100%;
+            padding: 16px 24px;
+            border-radius: 16px;
+            border: 2px solid rgba(254, 240, 138, 0.85);
+            background: linear-gradient(135deg, #ef4444 0%, #f59e0b 52%, #eab308 100%);
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 900;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(239, 68, 68, 0.45), 0 0 24px rgba(251, 191, 36, 0.45);
+            animation: startPulse 1.8s ease-in-out infinite;
+            transition: transform 0.12s ease;
+        }
+
+        #btn-start-mission:active { transform: scale(0.97); }
+
+        @keyframes startPulse {
+            0%, 100% { box-shadow: 0 10px 28px rgba(239, 68, 68, 0.42), 0 0 18px rgba(251, 191, 36, 0.4); }
+            50% { box-shadow: 0 12px 38px rgba(239, 68, 68, 0.68), 0 0 34px rgba(251, 191, 36, 0.78); }
+        }
 
         .controls-hint {
             font-size: 11px;
@@ -871,7 +1057,6 @@
             background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(153, 27, 27, 0.22));
             border-color: rgba(248, 113, 113, 0.85);
             color: #fff1f2;
-            box-shadow: 0 0 12px rgba(239, 68, 68, 0.28);
         }
         .book-num { font-size: 10px; font-weight: 800; opacity: 0.78; margin-right: 4px; }
         .book-item .status-icon { font-size: 11.5px; font-weight: 800; flex-shrink: 0; }
@@ -879,15 +1064,13 @@
         .book-item.next-target .status-icon { color: #ff6b6b; }
 
         /* Victory Modal */
-        .victory-card { max-width: 560px; padding: 22px; text-align: center; gap: 13px; overflow-y: auto; }
-        .victory-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 2px 0; }
+        .victory-card { max-width: 580px; padding: 22px; text-align: center; gap: 13px; overflow-y: auto; }
+        .victory-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 2px 0; }
         .v-stat {
             background: rgba(15, 23, 42, 0.74);
             border: 1px solid rgba(148, 185, 255, 0.24);
             border-radius: 14px;
             padding: 10px 14px;
-            min-width: 110px;
-            flex: 1 1 110px;
         }
         .v-stat-label { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
         .v-stat-val { font-size: 18px; font-weight: 800; color: #fcd34d; margin-top: 2px; }
@@ -905,7 +1088,7 @@
         .v-btn.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: rgba(125, 211, 252, 0.65); }
         .v-btn.gold { background: linear-gradient(135deg, #d97706, #b45309); border-color: rgba(253, 230, 138, 0.6); color: #fffbeb; }
 
-        /* ================= FULL PORTRAIT & LANDSCAPE ADAPTATION ================= */
+        /* ================= RESPONSIVE PORTRAIT & LANDSCAPE ================= */
         @media (orientation: portrait), (max-width: 760px) {
             #hud-top { gap: 6px; }
             .hud-left-cluster { width: 100%; justify-content: space-between; }
@@ -918,8 +1101,8 @@
             .joystick-knob { width: 46px; height: 46px; margin-left: -23px; margin-top: -23px; }
             #btn-turbo { width: 88px; height: 88px; }
             #btn-brake-jump { width: 62px; height: 62px; }
-            .mode-grid, .assist-toggle { grid-template-columns: 1fr; }
-            .start-card h1, .victory-card h1 { font-size: 19.5px; }
+            .choice-grid { grid-template-columns: 1fr; }
+            .config-card h1, .victory-card h1 { font-size: 19.5px; }
         }
 
         @media (max-height: 430px) and (orientation: landscape) {
@@ -933,11 +1116,32 @@
     </style>
 </head>
 <body>
-    <!-- 3D WebGL Container -->
+    <!-- 3D WebGL Canvas -->
     <div id="game-container"></div>
 
-    <!-- Top NASA-Style Glassmorphic HUD -->
-    <header id="hud-top">
+    <!-- 1. STAR WARS INTRO OVERLAY -->
+    <div id="intro-overlay">
+        <div class="crawl-stage">
+            <div class="crawl-content" id="crawl-content">
+                <div class="crawl-episode">Épisode I — Objectif Lune</div>
+                <div class="crawl-title">ROVER LUNAIRE :<br>MISSION BIBLIQUE</div>
+                <div class="crawl-body">
+                    <p>Dans les vastes plaines silencieuses de la Lune, sous le regard bleu de la Terre lointaine, votre rover d'exploration attend son pilote.</p>
+                    <p>Votre mission : parcourir les cratères, éviter les rochers lunaires et mémoriser tous les livres de la Bible dans leur ordre exact, de la Genèse jusqu'à la Révélation.</p>
+                    <p>Une fois le dernier livre validé, mettez plein gaz vers la fusée rouge et blanche posée sur son pas de tir pour déclencher le grand retour vers la Terre...</p>
+                </div>
+            </div>
+        </div>
+        <button type="button" id="btn-skip-intro">Passer l'intro →</button>
+    </div>
+
+    <!-- 2. COUNTDOWN OVERLAY (3, 2, 1, GO!) -->
+    <div id="countdown-overlay">
+        <div id="countdown-text">3</div>
+    </div>
+
+    <!-- 3. TOP HUD -->
+    <header id="hud-top" class="hidden-ui">
         <div class="hud-left-cluster">
             <div class="hud-panel">
                 <div class="telemetry-group">
@@ -947,23 +1151,21 @@
                     </div>
                     <div class="metric">
                         <span class="metric-label">Ordre</span>
-                        <span class="metric-value"><span id="val-prog">0</span><span class="metric-unit" id="val-total">/66</span></span>
+                        <span class="metric-value"><span id="val-prog">0</span><span class="metric-unit" id="val-total">/12</span></span>
                     </div>
                 </div>
             </div>
 
-            <!-- Next Target Pill with Eye Toggle & Memory Hint Button -->
             <div class="target-pill" id="target-pill">
                 <span class="target-dot"></span>
                 <span class="target-text" id="target-text">Livre #1 : Genèse</span>
                 <div style="display:flex; align-items:center; gap:5px;">
                     <button type="button" id="btn-hint" title="Révéler le faisceau rouge pendant 4 secondes">💡 Indice</button>
-                    <button type="button" class="eye-btn" id="btn-toggle-eye" title="Masquer / Afficher le nom du livre attendu" aria-label="Masquer ou afficher le nom du livre">👁️</button>
+                    <button type="button" class="eye-btn" id="btn-toggle-eye" title="Masquer / Afficher le nom du livre" aria-label="Masquer ou afficher le nom">👁️</button>
                 </div>
             </div>
         </div>
 
-        <!-- Red Radar Compass pointing to next book -->
         <div class="radar-widget" id="radar-widget">
             <div class="compass-ring"><div id="compass-arrow"></div></div>
             <div class="radar-info">
@@ -972,7 +1174,6 @@
             </div>
         </div>
 
-        <!-- Action Buttons -->
         <div class="hud-actions">
             <button type="button" id="btn-sound" class="hud-btn" title="Son ON/OFF" aria-label="Son ON/OFF">
                 <span id="sound-icon">🔇</span>
@@ -980,7 +1181,7 @@
             <button type="button" id="btn-cam-reset" class="hud-btn" title="Recentrer la caméra (R)" aria-label="Recentrer la caméra">
                 <span>◎</span>
             </button>
-            <button type="button" id="btn-books" class="hud-btn books-btn" aria-label="Tableau des 66 livres">
+            <button type="button" id="btn-books" class="hud-btn books-btn" aria-label="Tableau des livres">
                 <span>📖 Livres</span>
             </button>
             <button type="button" id="btn-menu" class="hud-btn" title="Menu principal" aria-label="Menu">
@@ -989,15 +1190,16 @@
         </div>
     </header>
 
-    <!-- Validation Banner & Wrong-Order Warning Toast -->
+    <!-- Banners & Cinematic Caption -->
     <div id="discovery-banner">
         <span id="banner-text">✓ #1 Genèse validé !</span>
-        <span class="badge-count" id="banner-count">1 / 66</span>
+        <span class="badge-count" id="banner-count">1 / 12</span>
     </div>
     <div id="warning-toast">⚠️ Ce livre n'est pas le suivant !</div>
+    <div id="cinematic-caption">ALLUMAGE DES MOTEURS — DÉCOLLAGE LUNAIRE</div>
 
-    <!-- Bottom-Left: Virtual Analog Driving Joystick -->
-    <div class="controls-zone-left" id="controls-left">
+    <!-- Touch Controls -->
+    <div class="controls-zone-left hidden-ui" id="controls-left">
         <div class="joystick-wrapper">
             <div id="joy-drive" class="joystick-base" aria-label="Conduire le rover">
                 <div class="joystick-crosshair-h"></div>
@@ -1008,8 +1210,7 @@
         </div>
     </div>
 
-    <!-- Bottom-Right: Brake/Jump & Big Round Glowing TURBO Button -->
-    <div class="controls-zone-right" id="controls-right">
+    <div class="controls-zone-right hidden-ui" id="controls-right">
         <div class="action-btn-wrapper">
             <button type="button" id="btn-brake-jump" aria-label="Frein ou Saut lunaire">
                 <span class="bj-icon">⤴️</span>
@@ -1026,47 +1227,40 @@
         </div>
     </div>
 
-    <!-- Start / Mission Selection Modal -->
-    <div id="modal-start" class="modal-backdrop open">
-        <div class="modal-card start-card">
-            <span class="start-badge">Perseverance Lunaire 3D</span>
-            <h1>Rover Lunaire : Ordre Biblique</h1>
-            <p>Pilotez votre rover lunaire rapide sur 920 m × 920 m et validez les 66 livres de la Bible dans l'ordre canonique exact (de <strong>Genèse</strong> à <strong>Révélation</strong>) pour mémoriser leur ordre.</p>
+    <!-- 4. CONFIGURATION MODAL (WITH BIG START BUTTON) -->
+    <div id="modal-config" class="modal-backdrop">
+        <div class="modal-card config-card">
+            <span class="start-badge">Configuration de Mission</span>
+            <h1>Rover Lunaire : Mission Biblique</h1>
 
-            <!-- Difficulty / Memory Mode Selector -->
-            <div class="assist-toggle" role="group" aria-label="Mode de difficulté">
-                <button type="button" class="assist-btn active-guided" id="btn-assist-guided">
-                    <strong>🔴 Mode Guidé (Suivant en rouge)</strong>
-                    <small>Faisceau rouge pulsant et boussole vers le prochain livre à trouver.</small>
+            <div class="section-label">1. Choisissez votre parcours</div>
+            <div class="choice-grid">
+                <button type="button" class="choice-card selected" id="opt-mode-quick">
+                    <span class="choice-title"><span>Mission Rapide</span><span class="choice-pill">12 livres</span></span>
+                    <span class="choice-desc">12 livres clés de Genèse à Révélation pour rejoindre rapidement la fusée.</span>
                 </button>
-                <button type="button" class="assist-btn" id="btn-assist-memory">
-                    <strong>🧠 Mode Mémoire (Sans indice rouge)</strong>
-                    <small>Aucun faisceau rouge : testez votre mémoire (avec bouton Indice 4 s).</small>
+                <button type="button" class="choice-card" id="opt-mode-full">
+                    <span class="choice-title"><span>Mission Complète</span><span class="choice-pill">66 livres</span></span>
+                    <span class="choice-desc">Les 39 livres de l'Ancien Testament et les 27 du Nouveau Testament dans l'ordre.</span>
                 </button>
             </div>
 
-            <!-- Mission Mode Grid -->
-            <div class="mode-grid">
-                <button type="button" class="mode-btn featured" id="btn-mode-full">
-                    <span class="mode-title"><span>Mission 66 Livres</span><span class="mode-pill">Complet</span></span>
-                    <span class="mode-desc">Les 39 livres de l'Ancien Testament et les 27 du Nouveau Testament, de Genèse à Révélation.</span>
+            <div class="section-label">2. Choisissez la difficulté</div>
+            <div class="choice-grid">
+                <button type="button" class="choice-card selected-red" id="opt-diff-guided">
+                    <span class="choice-title"><span>🔴 Mode Guidé</span></span>
+                    <span class="choice-desc">Le livre suivant brille en rouge avec faisceau céleste et boussole radar.</span>
                 </button>
-                <button type="button" class="mode-btn" id="btn-mode-quick">
-                    <span class="mode-title"><span>Parcours Rapide</span><span class="mode-pill">12 livres</span></span>
-                    <span class="mode-desc">12 livres clés dans l'ordre (Genèse, Exode, Psaumes, Isaïe… jusqu'à Révélation).</span>
-                </button>
-                <button type="button" class="mode-btn" id="btn-mode-at">
-                    <span class="mode-title"><span>Ancien Testament</span><span class="mode-pill">39 livres</span></span>
-                    <span class="mode-desc">De Genèse à Malachie (incluant Chant de Salomon, Isaïe et Ézékiel).</span>
-                </button>
-                <button type="button" class="mode-btn" id="btn-mode-nt">
-                    <span class="mode-title"><span>Nouveau Testament</span><span class="mode-pill">27 livres</span></span>
-                    <span class="mode-desc">De Matthieu jusqu'à Révélation dans l'ordre canonique exact.</span>
+                <button type="button" class="choice-card" id="opt-diff-memory">
+                    <span class="choice-title"><span>🧠 Mode Mémoire</span></span>
+                    <span class="choice-desc">Aucun faisceau rouge permanent : testez votre mémoire (bouton Indice 4 s).</span>
                 </button>
             </div>
+
+            <button type="button" id="btn-start-mission">🚀 START</button>
 
             <div class="controls-hint">
-                📱 Horizontal & Vertical • Joystick = Conduire • ⚡ TURBO = Boost • ⤴️ Frein/Saut • Glissez l'écran = Caméra 360° • Clavier : WASD/Flèches + Espace (Turbo) + Maj (Saut/Frein) + R
+                📱 Horizontal & Vertical • Joystick = Conduire • ⚡ Turbo (Maj) • ⤴️ Frein/Saut (Espace) • Évitez les rochers solides • Glissez = Caméra 360°
             </div>
         </div>
     </div>
@@ -1077,7 +1271,7 @@
             <div class="modal-header">
                 <div class="modal-title-group">
                     <h2>📖 Livres Bibliques</h2>
-                    <span class="progress-pill" id="modal-progress-pill">0 / 66</span>
+                    <span class="progress-pill" id="modal-progress-pill">0 / 12</span>
                 </div>
                 <button type="button" class="close-btn" id="btn-close-books" aria-label="Fermer">✕</button>
             </div>
@@ -1092,8 +1286,7 @@
                 </div>
                 <div class="modal-controls-inline">
                     <button type="button" class="small-action-btn red-accent" id="btn-modal-assist">🧠 Mode Mémoire</button>
-                    <button type="button" class="small-action-btn" id="btn-modal-switch">Changer de mission</button>
-                    <button type="button" class="small-action-btn" id="btn-modal-restart">🔄 Réinitialiser</button>
+                    <button type="button" class="small-action-btn" id="btn-modal-restart">🔄 Recommencer</button>
                 </div>
             </div>
             <div class="books-scroll"><div class="books-grid" id="books-grid"></div></div>
@@ -1104,17 +1297,18 @@
     <div id="modal-victory" class="modal-backdrop">
         <div class="modal-card victory-card">
             <span class="start-badge gold" id="vic-badge">🏆 Mission Accomplie</span>
-            <h1>Ordre Biblique Maîtrisé !</h1>
-            <p id="vic-desc">Félicitations ! Vous avez validé tous les livres bibliques dans l'ordre exact jusqu'à Révélation.</p>
+            <h1>Retour sur Terre réussi !</h1>
+            <p id="vic-desc">Félicitations ! Vous avez mémorisé les livres bibliques dans l'ordre jusqu'à Révélation et décollé à bord de la fusée lunaire vers la Terre.</p>
             <div class="victory-stats">
-                <div class="v-stat"><div class="v-stat-label">Livres mémorisés</div><div class="v-stat-val" id="vic-books">66 / 66</div></div>
-                <div class="v-stat"><div class="v-stat-label">Temps</div><div class="v-stat-val" id="vic-time">00:00</div></div>
+                <div class="v-stat"><div class="v-stat-label">Livres validés</div><div class="v-stat-val" id="vic-books">12 / 12</div></div>
+                <div class="v-stat"><div class="v-stat-label">Temps total</div><div class="v-stat-val" id="vic-time">00:00</div></div>
                 <div class="v-stat"><div class="v-stat-label">Précision</div><div class="v-stat-val" id="vic-accuracy">100%</div></div>
+                <div class="v-stat"><div class="v-stat-label">Chocs rochers</div><div class="v-stat-val" id="vic-hits">0</div></div>
             </div>
             <div class="victory-actions">
-                <button type="button" class="v-btn primary" id="btn-vic-replay">🔄 Rejouer (Nouvelle carte)</button>
-                <button type="button" class="v-btn gold" id="btn-vic-memory">🧠 Essayer en Mode Mémoire</button>
-                <button type="button" class="v-btn" id="btn-vic-menu">🏠 Menu principal</button>
+                <button type="button" class="v-btn primary" id="btn-vic-replay-launch">🎬 Revoir le décollage</button>
+                <button type="button" class="v-btn gold" id="btn-vic-66">📖 Mission 66 livres</button>
+                <button type="button" class="v-btn" id="btn-vic-menu">🏠 Menu</button>
             </div>
         </div>
     </div>
@@ -1124,7 +1318,7 @@
             'use strict';
 
             /* =========================================================================
-               1. EXACT 66 CANONICAL BIBLICAL BOOKS (Révélation, Chant de Salomon, Isaïe, Ézékiel)
+               1. EXACT 66 CANONICAL BIBLICAL BOOKS
                ========================================================================= */
             const OLD_TESTAMENT = [
                 'Genèse', 'Exode', 'Lévitique', 'Nombres', 'Deutéronome',
@@ -1133,7 +1327,7 @@
                 'Néhémie', 'Esther', 'Job', 'Psaumes', 'Proverbes',
                 'Ecclésiaste', 'Chant de Salomon', 'Isaïe', 'Jérémie', 'Lamentations',
                 'Ézékiel', 'Daniel', 'Osée', 'Joël', 'Amos',
-                'Abdias', 'Jonas', 'Michée', 'Nahum', 'Habacuc',
+                'Abdias', 'Jonas', 'Michée', 'Nahum', 'Habaquq',
                 'Sophonie', 'Aggée', 'Zacharie', 'Malachie'
             ];
 
@@ -1157,44 +1351,45 @@
             ];
 
             function getBookListForMode(mode) {
-                if (mode === 'at') return ALL_BOOKS.filter(b => b.testament === 'AT');
-                if (mode === 'nt') return ALL_BOOKS.filter(b => b.testament === 'NT');
-                if (mode === 'quick') return ALL_BOOKS.filter(b => QUICK_NAMES.includes(b.name));
-                return ALL_BOOKS;
+                return mode === 'quick' ? ALL_BOOKS.filter(b => QUICK_NAMES.includes(b.name)) : ALL_BOOKS;
             }
 
-            const STORAGE_KEY = 'rover_lunaire_ordre_biblique_v4';
+            const STORAGE_KEY = 'rover_tintin_biblique_v1';
 
             /* =========================================================================
                2. CONSTANTS & GAME STATE
                ========================================================================= */
             const TERRAIN_SIZE = 920;
             const TERRAIN_HALF = TERRAIN_SIZE / 2;
+            const ROCKET_POS = new THREE.Vector3(118, 0, -142);
+            const ROCKET_BOARD_RADIUS = 17.5;
             const SIGN_MIN_SPACING = 46;
-            const SPAWN_CLEAR_RADIUS = 32;
+            const SPAWN_CLEAR_RADIUS = 30;
             const SIGN_VALIDATE_RADIUS = 13.5;
-            const SIGN_WRONG_RADIUS = 12.0;
+            const SIGN_WRONG_RADIUS = 11.8;
 
-            // Speeds in m/s (displayed in km/h = speed * 3.6 -> ~72 km/h normal, ~110 km/h Turbo)
-            const NORMAL_MAX_SPEED = 20.5;   // ~74 km/h
-            const TURBO_MAX_SPEED = 30.6;    // ~110 km/h
+            const NORMAL_MAX_SPEED = 20.5;
+            const TURBO_MAX_SPEED = 30.6;
             const REVERSE_MAX_SPEED = -10.5;
-            const LUNAR_GRAVITY = 1.62;      // Authentic lunar gravity (scaled gently for fun airtime)
-            const JUMP_GRAVITY = 4.2;        // Balanced rover bounce gravity
-            const EARTH_BASE_POS = new THREE.Vector3(-420, 290, -760);
+            const ROVER_RADIUS = 2.15;
+            const LUNAR_GRAVITY = 1.62;
+            const JUMP_GRAVITY = 4.2;
+            const EARTH_BASE_POS = new THREE.Vector3(-390, 270, -720);
 
             const state = {
-                mode: 'full',            // 'full', 'quick', 'at', 'nt'
-                assistMode: 'guided',    // 'guided' or 'memory'
-                hintTimer: 0,            // 4s temporary red hint in memory mode
+                phase: 'intro', // 'intro' | 'config' | 'countdown' | 'playing' | 'rocket_return' | 'liftoff' | 'victory'
+                selectedMode: 'quick',
+                selectedAssist: 'guided',
+                mode: 'quick',
+                assistMode: 'guided',
+                hintTimer: 0,
                 hideTargetName: false,
                 books: [],
                 currentIndex: 0,
                 errors: 0,
+                rockHits: 0,
                 elapsedSeconds: 0,
-                paused: true,
-                victoryActive: false,
-                victoryTime: 0,
+                paused: false,
                 activeTab: 'all',
 
                 // Rover physics
@@ -1208,6 +1403,8 @@
                 suspensionDip: 0,
                 pitch: 0,
                 roll: 0,
+                shakeTime: 0,
+                lastRockHitTime: 0,
 
                 // Inputs
                 driveInput: { x: 0, y: 0 },
@@ -1215,7 +1412,7 @@
                 brakeJumpActive: false,
                 keys: {},
 
-                // Camera orbit & chase
+                // Camera
                 camYawOffset: 0,
                 camPitch: 0.24,
                 camDist: 17.5,
@@ -1223,12 +1420,17 @@
                 camDragging: false,
                 baseFov: 54,
 
+                // Rocket Liftoff Cinematic
+                liftoffTime: 0,
+                fanfarePlayed: false,
+
                 // Audio & UI
                 soundEnabled: false,
                 bannerTimer: null,
                 warningTimer: null,
                 lastWrongSignIndex: -1,
-                lastWrongTime: 0
+                lastWrongTime: 0,
+                introAutoTimer: null
             };
 
             function isRedHintActive() {
@@ -1236,18 +1438,18 @@
             }
 
             /* =========================================================================
-               3. LARGE 920m x 920m LUNAR TERRAIN HEIGHT & 28 SMOOTH CRATERS
+               3. LUNAR TERRAIN HEIGHT (920m x 920m + CRATERS)
                ========================================================================= */
             const CRATERS = [
-                { x: 65, z: -72, r: 38, d: 4.5, rim: 1.8 },
+                { x: 65, z: -72, r: 34, d: 4.0, rim: 1.6 },
                 { x: -88, z: -60, r: 44, d: 5.2, rim: 2.0 },
                 { x: 95, z: 85, r: 40, d: 4.8, rim: 1.9 },
                 { x: -102, z: 96, r: 36, d: 4.2, rim: 1.6 },
-                { x: 185, z: -140, r: 55, d: 6.2, rim: 2.4 },
+                { x: 205, z: -135, r: 50, d: 5.8, rim: 2.2 },
                 { x: -190, z: -165, r: 52, d: 5.8, rim: 2.2 },
                 { x: 210, z: 155, r: 48, d: 5.4, rim: 2.0 },
                 { x: -220, z: 170, r: 58, d: 6.5, rim: 2.5 },
-                { x: 25, z: -210, r: 42, d: 4.8, rim: 1.8 },
+                { x: 15, z: -225, r: 42, d: 4.8, rim: 1.8 },
                 { x: -35, z: 220, r: 46, d: 5.0, rim: 1.9 },
                 { x: 270, z: -20, r: 44, d: 4.9, rim: 1.8 },
                 { x: -275, z: 18, r: 50, d: 5.6, rim: 2.1 },
@@ -1258,44 +1460,37 @@
                 { x: 145, z: 280, r: 38, d: 4.3, rim: 1.6 },
                 { x: -155, z: -310, r: 42, d: 4.6, rim: 1.7 },
                 { x: 310, z: 110, r: 36, d: 4.0, rim: 1.5 },
-                { x: -315, z: -115, r: 40, d: 4.5, rim: 1.7 },
-                { x: 45, z: 340, r: 48, d: 5.2, rim: 2.0 },
-                { x: -55, z: -345, r: 46, d: 5.0, rim: 1.9 },
-                { x: 360, z: -120, r: 42, d: 4.7, rim: 1.8 },
-                { x: -365, z: 130, r: 44, d: 4.9, rim: 1.8 },
-                { x: 165, z: -290, r: 34, d: 3.8, rim: 1.4 },
-                { x: -175, z: 295, r: 36, d: 4.0, rim: 1.5 },
-                { x: 240, z: -360, r: 40, d: 4.4, rim: 1.6 },
-                { x: -250, z: 365, r: 42, d: 4.6, rim: 1.7 }
+                { x: -315, z: -115, r: 40, d: 4.5, rim: 1.7 }
             ];
 
             function getTerrainHeight(x, z) {
                 let h =
-                    Math.sin(x * 0.011) * Math.cos(z * 0.010) * 4.2 +
-                    Math.sin(x * 0.026 + 1.1) * Math.sin(z * 0.024 + 0.6) * 1.6 +
-                    Math.cos((x - z) * 0.048) * 0.45;
+                    Math.sin(x * 0.011) * Math.cos(z * 0.010) * 4.0 +
+                    Math.sin(x * 0.026 + 1.1) * Math.sin(z * 0.024 + 0.6) * 1.5 +
+                    Math.cos((x - z) * 0.048) * 0.42;
 
-                const spawnBlend = THREE.MathUtils.clamp((Math.hypot(x, z) - 12) / 28, 0, 1);
-                h *= spawnBlend;
+                // Flatten rover spawn and rocket launchpad smoothly
+                const spawnFlat = THREE.MathUtils.clamp((Math.hypot(x, z) - 12) / 26, 0, 1);
+                const rocketFlat = THREE.MathUtils.clamp((Math.hypot(x - ROCKET_POS.x, z - ROCKET_POS.z) - 20) / 28, 0, 1);
+                const flatFactor = spawnFlat * rocketFlat;
+                h *= flatFactor;
 
                 for (let i = 0; i < CRATERS.length; i++) {
                     const c = CRATERS[i];
                     const dist = Math.hypot(x - c.x, z - c.z);
                     const nr = dist / c.r;
                     if (nr < 1.55) {
-                        if (nr < 1.0) {
-                            h += (nr * nr - 1.0) * c.d + Math.pow(nr, 4) * c.rim;
-                        } else {
-                            const t = (nr - 1.0) / 0.55;
-                            h += 0.5 * (1 + Math.cos(Math.PI * t)) * c.rim;
-                        }
+                        let ch = 0;
+                        if (nr < 1.0) ch = (nr * nr - 1.0) * c.d + Math.pow(nr, 4) * c.rim;
+                        else ch = 0.5 * (1 + Math.cos(Math.PI * ((nr - 1.0) / 0.55))) * c.rim;
+                        h += ch * flatFactor;
                     }
                 }
                 return h;
             }
 
             /* =========================================================================
-               4. PROCEDURAL TEXTURES (REGOLITH, KAPTON, EARTH, SIGN PLAQUES)
+               4. PROCEDURAL HD TEXTURES (REGOLITH, KAPTON, EARTH, CHECKERED ROCKET, SIGNS)
                ========================================================================= */
             function createLunarRegolithTextures() {
                 const size = 512;
@@ -1306,31 +1501,31 @@
                 const ctxA = cA.getContext('2d');
                 const ctxB = cB.getContext('2d');
 
-                ctxA.fillStyle = '#7c8088';
+                ctxA.fillStyle = '#80848d';
                 ctxA.fillRect(0, 0, size, size);
                 ctxB.fillStyle = '#808080';
                 ctxB.fillRect(0, 0, size, size);
 
-                for (let i = 0; i < 11000; i++) {
+                for (let i = 0; i < 12000; i++) {
                     const x = Math.random() * size;
                     const y = Math.random() * size;
                     const s = 1 + Math.random() * 2.5;
-                    const v = 90 + Math.floor(Math.random() * 68);
-                    ctxA.fillStyle = `rgba(${v},${v},${v + 3},0.35)`;
+                    const v = 92 + Math.floor(Math.random() * 70);
+                    ctxA.fillStyle = `rgba(${v},${v},${v + 3},0.36)`;
                     ctxA.fillRect(x, y, s, s);
-                    const bv = 68 + Math.floor(Math.random() * 124);
-                    ctxB.fillStyle = `rgba(${bv},${bv},${bv},0.45)`;
+                    const bv = 64 + Math.floor(Math.random() * 130);
+                    ctxB.fillStyle = `rgba(${bv},${bv},${bv},0.48)`;
                     ctxB.fillRect(x, y, s, s);
                 }
 
-                for (let i = 0; i < 130; i++) {
+                for (let i = 0; i < 150; i++) {
                     const x = Math.random() * size;
                     const y = Math.random() * size;
                     const r = 3 + Math.random() * 16;
                     const g = ctxA.createRadialGradient(x, y, r * 0.1, x, y, r);
-                    g.addColorStop(0, 'rgba(58,62,70,0.45)');
-                    g.addColorStop(0.75, 'rgba(158,162,170,0.24)');
-                    g.addColorStop(1, 'rgba(124,128,136,0)');
+                    g.addColorStop(0, 'rgba(54,58,66,0.46)');
+                    g.addColorStop(0.75, 'rgba(162,166,174,0.24)');
+                    g.addColorStop(1, 'rgba(128,132,140,0)');
                     ctxA.fillStyle = g;
                     ctxA.beginPath();
                     ctxA.arc(x, y, r, 0, Math.PI * 2);
@@ -1341,8 +1536,8 @@
                 const bump = new THREE.CanvasTexture(cB);
                 albedo.encoding = THREE.sRGBEncoding;
                 albedo.wrapS = albedo.wrapT = bump.wrapS = bump.wrapT = THREE.RepeatWrapping;
-                albedo.repeat.set(52, 52);
-                bump.repeat.set(52, 52);
+                albedo.repeat.set(56, 56);
+                bump.repeat.set(56, 56);
                 return { albedo, bump };
             }
 
@@ -1357,7 +1552,7 @@
                 g.addColorStop(1, '#b37010');
                 ctx.fillStyle = g;
                 ctx.fillRect(0, 0, size, size);
-                for (let i = 0; i < 320; i++) {
+                for (let i = 0; i < 360; i++) {
                     const x = Math.random() * size, y = Math.random() * size, r = 6 + Math.random() * 18;
                     ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,232,150,0.24)' : 'rgba(110,60,5,0.22)';
                     ctx.beginPath();
@@ -1367,6 +1562,49 @@
                     ctx.closePath();
                     ctx.fill();
                 }
+                const tex = new THREE.CanvasTexture(c);
+                tex.encoding = THREE.sRGBEncoding;
+                return tex;
+            }
+
+            // Crisp Tintin-style Red & White Checkered Rocket Texture
+            function createTintinRocketTexture() {
+                const w = 1024, h = 1024;
+                const c = document.createElement('canvas');
+                c.width = w;
+                c.height = h;
+                const ctx = c.getContext('2d');
+
+                ctx.fillStyle = '#f8fafc';
+                ctx.fillRect(0, 0, w, h);
+
+                const cols = 8;
+                const rows = 6;
+                const cw = w / cols;
+                const ch = h / rows;
+
+                for (let r = 0; r < rows; r++) {
+                    for (let col = 0; col < cols; col++) {
+                        // Top tip is solid red, middle bands are classic Tintin checkerboard
+                        if (r === 0) {
+                            ctx.fillStyle = '#dc2626';
+                        } else {
+                            ctx.fillStyle = (r + col) % 2 === 0 ? '#dc2626' : '#f8fafc';
+                        }
+                        ctx.fillRect(col * cw, r * ch, cw + 1, ch + 1);
+                    }
+                }
+
+                // Subtle panel seams
+                ctx.strokeStyle = 'rgba(15, 23, 42, 0.16)';
+                ctx.lineWidth = 3;
+                for (let r = 1; r < rows; r++) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, r * ch);
+                    ctx.lineTo(w, r * ch);
+                    ctx.stroke();
+                }
+
                 const tex = new THREE.CanvasTexture(c);
                 tex.encoding = THREE.sRGBEncoding;
                 return tex;
@@ -1420,7 +1658,7 @@
                 ctxE.fillRect(0, h - 32, w, 32);
 
                 ctxC.clearRect(0, 0, w, h);
-                for (let i = 0; i < 340; i++) {
+                for (let i = 0; i < 360; i++) {
                     const cx = Math.random() * w;
                     const cy = 35 + Math.random() * (h - 70);
                     const rx = 20 + Math.random() * 75;
@@ -1441,7 +1679,6 @@
                 return { earthTex, cloudTex };
             }
 
-            // High-definition plaque CanvasTexture: 'next' (RED), 'found' (EMERALD), 'neutral' (GOLD AT / CYAN NT)
             function createSignTexture(book, orderNum, visualState) {
                 const w = 512, h = 256;
                 const canvas = document.createElement('canvas');
@@ -1503,13 +1740,14 @@
             }
 
             /* =========================================================================
-               5. WEB AUDIO API (ROVER HUM, TURBO BOOST, CHIME, BUZZ, FANFARE)
+               5. WEB AUDIO API (MOTOR, TURBO, BEEPS, IMPACT, CHIME, ROCKET ROAR, FANFARE)
                ========================================================================= */
             const audio = {
                 ctx: null,
                 motorOsc: null,
                 motorGain: null,
                 turboGain: null,
+                rocketGain: null,
                 initialized: false,
                 init() {
                     try {
@@ -1538,6 +1776,7 @@
                         const noiseBuf = this.ctx.createBuffer(1, bufSize, this.ctx.sampleRate);
                         const data = noiseBuf.getChannelData(0);
                         for (let i = 0; i < bufSize; i++) data[i] = Math.random() * 2 - 1;
+
                         const noiseSrc = this.ctx.createBufferSource();
                         noiseSrc.buffer = noiseBuf;
                         noiseSrc.loop = true;
@@ -1550,6 +1789,19 @@
                         turboFilter.connect(this.turboGain);
                         this.turboGain.connect(this.ctx.destination);
                         noiseSrc.start();
+
+                        const rocketSrc = this.ctx.createBufferSource();
+                        rocketSrc.buffer = noiseBuf;
+                        rocketSrc.loop = true;
+                        const rocketFilter = this.ctx.createBiquadFilter();
+                        rocketFilter.type = 'lowpass';
+                        rocketFilter.frequency.value = 180;
+                        this.rocketGain = this.ctx.createGain();
+                        this.rocketGain.gain.value = 0;
+                        rocketSrc.connect(rocketFilter);
+                        rocketFilter.connect(this.rocketGain);
+                        this.rocketGain.connect(this.ctx.destination);
+                        rocketSrc.start();
 
                         this.initialized = true;
                     } catch (e) {}
@@ -1564,6 +1816,43 @@
                     this.motorOsc.frequency.setTargetAtTime(58 + Math.min(speedAbs * 5.2, 220), now, 0.06);
                     this.motorGain.gain.setTargetAtTime(speedAbs > 0.5 ? Math.min(0.06, 0.015 + speedAbs * 0.0014) : 0, now, 0.06);
                     this.turboGain.gain.setTargetAtTime(turbo ? 0.11 : 0, now, 0.07);
+                },
+                updateRocket(level) {
+                    if (!this.initialized || !state.soundEnabled) {
+                        if (this.rocketGain && this.ctx) this.rocketGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.08);
+                        return;
+                    }
+                    this.rocketGain.gain.setTargetAtTime(level, this.ctx.currentTime, 0.1);
+                },
+                playCountdownBeep(isGo) {
+                    if (!this.initialized || !state.soundEnabled) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(isGo ? 880 : 440, now);
+                    gain.gain.setValueAtTime(0.001, now);
+                    gain.gain.exponentialRampToValueAtTime(0.18, now + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + (isGo ? 0.42 : 0.22));
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + (isGo ? 0.45 : 0.25));
+                },
+                playRockImpact() {
+                    if (!this.initialized || !state.soundEnabled) return;
+                    const now = this.ctx.currentTime;
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(115, now);
+                    osc.frequency.exponentialRampToValueAtTime(38, now + 0.18);
+                    gain.gain.setValueAtTime(0.24, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.22);
                 },
                 playValidateChime() {
                     if (!this.initialized || !state.soundEnabled) return;
@@ -1602,19 +1891,19 @@
                     if (!this.initialized || !state.soundEnabled) return;
                     const now = this.ctx.currentTime;
                     [
-                        { f: 261.63, t: 0.0, d: 1.2 },
-                        { f: 329.63, t: 0.18, d: 1.2 },
-                        { f: 392.00, t: 0.36, d: 1.4 },
-                        { f: 523.25, t: 0.58, d: 2.0 },
-                        { f: 659.25, t: 0.85, d: 2.2 },
-                        { f: 783.99, t: 1.15, d: 2.6 }
+                        { f: 261.63, t: 0.0, d: 1.4 },
+                        { f: 329.63, t: 0.2, d: 1.4 },
+                        { f: 392.00, t: 0.4, d: 1.6 },
+                        { f: 523.25, t: 0.65, d: 2.2 },
+                        { f: 659.25, t: 0.95, d: 2.4 },
+                        { f: 783.99, t: 1.25, d: 2.8 }
                     ].forEach(n => {
                         const osc = this.ctx.createOscillator();
                         const gain = this.ctx.createGain();
                         osc.type = 'triangle';
                         osc.frequency.setValueAtTime(n.f, now + n.t);
                         gain.gain.setValueAtTime(0.001, now + n.t);
-                        gain.gain.exponentialRampToValueAtTime(0.14, now + n.t + 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.15, now + n.t + 0.1);
                         gain.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
                         osc.connect(gain);
                         gain.connect(this.ctx.destination);
@@ -1625,40 +1914,55 @@
             };
 
             /* =========================================================================
-               6. THREE.JS SCENE, RENDERER, LIGHTING, STARS & EARTH
+               6. THREE.JS SCENE, DYNAMIC SHADOWS, LIGHTING, STARS & EARTH
                ========================================================================= */
             const container = document.getElementById('game-container');
             const scene = new THREE.Scene();
             scene.background = new THREE.Color(0x000004);
-            scene.fog = new THREE.FogExp2(0x02040a, 0.00055);
+            scene.fog = new THREE.FogExp2(0x02040a, 0.0005);
 
             const initAspect = window.innerWidth / Math.max(1, window.innerHeight);
             state.baseFov = initAspect < 1 ? 66 : 54;
-            const camera = new THREE.PerspectiveCamera(state.baseFov, initAspect, 0.25, 2800);
+            const camera = new THREE.PerspectiveCamera(state.baseFov, initAspect, 0.25, 3200);
 
             const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.2));
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.0));
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.outputEncoding = THREE.sRGBEncoding;
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
             renderer.toneMappingExposure = 1.1;
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             container.appendChild(renderer.domElement);
 
             scene.add(new THREE.HemisphereLight(0xa3c9ff, 0x1b1e26, 0.42));
+
+            // Dynamic sun light that tracks the rover for crisp real-time shadows
             const sunLight = new THREE.DirectionalLight(0xfff7e8, 1.95);
-            sunLight.position.set(280, 210, 170);
+            sunLight.castShadow = true;
+            sunLight.shadow.mapSize.width = 2048;
+            sunLight.shadow.mapSize.height = 2048;
+            sunLight.shadow.camera.near = 10;
+            sunLight.shadow.camera.far = 260;
+            const dShadow = 70;
+            sunLight.shadow.camera.left = -dShadow;
+            sunLight.shadow.camera.right = dShadow;
+            sunLight.shadow.camera.top = dShadow;
+            sunLight.shadow.camera.bottom = -dShadow;
+            sunLight.shadow.bias = -0.0005;
             scene.add(sunLight);
+            scene.add(sunLight.target);
 
             const earthFill = new THREE.DirectionalLight(0x5da9ff, 0.42);
             earthFill.position.copy(EARTH_BASE_POS).normalize().multiplyScalar(200);
             scene.add(earthFill);
 
-            // Starfield
-            const starCount = 2600;
+            // Rich Starfield
+            const starCount = 2800;
             const starPos = new Float32Array(starCount * 3);
             const starCol = new Float32Array(starCount * 3);
             for (let i = 0; i < starCount; i++) {
-                const r = 1000 + Math.random() * 850;
+                const r = 1050 + Math.random() * 900;
                 const theta = Math.random() * Math.PI * 2;
                 const phi = Math.acos(2 * Math.random() - 1);
                 starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
@@ -1672,36 +1976,39 @@
             const starGeo = new THREE.BufferGeometry();
             starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
             starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
-            scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ size: 2.4, vertexColors: true, transparent: true, opacity: 0.92, fog: false })));
+            scene.add(new THREE.Points(starGeo, new THREE.PointsMaterial({ size: 2.5, vertexColors: true, transparent: true, opacity: 0.94, fog: false })));
 
-            // Rotating Earth
+            // Rotating Earth with Clouds & Atmospheric Halo
             const { earthTex, cloudTex } = createEarthTextures();
             const earthGroup = new THREE.Group();
             earthGroup.position.copy(EARTH_BASE_POS);
             scene.add(earthGroup);
 
             const earthMesh = new THREE.Mesh(
-                new THREE.SphereGeometry(72, 48, 48),
+                new THREE.SphereGeometry(76, 48, 48),
                 new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.76, metalness: 0.08, fog: false })
             );
             earthGroup.add(earthMesh);
 
             const cloudMesh = new THREE.Mesh(
-                new THREE.SphereGeometry(73.1, 48, 48),
+                new THREE.SphereGeometry(77.2, 48, 48),
                 new THREE.MeshStandardMaterial({ map: cloudTex, transparent: true, opacity: 0.88, depthWrite: false, roughness: 0.9, fog: false })
             );
             earthGroup.add(cloudMesh);
 
             earthGroup.add(new THREE.Mesh(
-                new THREE.SphereGeometry(77.5, 40, 40),
-                new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.16, side: THREE.BackSide, blending: THREE.AdditiveBlending, fog: false })
+                new THREE.SphereGeometry(82.0, 40, 40),
+                new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.17, side: THREE.BackSide, blending: THREE.AdditiveBlending, fog: false })
             ));
 
             /* =========================================================================
-               7. LUNAR TERRAIN (920m x 920m), ROCKS & SIGNS
+               7. LUNAR WORLD (TERRAIN, DISTANT MOUNTAIN RING, SOLID ROCKS & SIGNS)
                ========================================================================= */
+            const lunarWorldGroup = new THREE.Group();
+            scene.add(lunarWorldGroup);
+
             const regolith = createLunarRegolithTextures();
-            const terrainGeo = new THREE.PlaneGeometry(TERRAIN_SIZE, TERRAIN_SIZE, 170, 170);
+            const terrainGeo = new THREE.PlaneGeometry(TERRAIN_SIZE, TERRAIN_SIZE, 176, 176);
             terrainGeo.rotateX(-Math.PI / 2);
             const tPos = terrainGeo.attributes.position;
             for (let i = 0; i < tPos.count; i++) {
@@ -1709,33 +2016,206 @@
             }
             terrainGeo.computeVertexNormals();
 
-            scene.add(new THREE.Mesh(
+            const terrainMesh = new THREE.Mesh(
                 terrainGeo,
                 new THREE.MeshStandardMaterial({
                     map: regolith.albedo,
                     bumpMap: regolith.bump,
-                    bumpScale: 0.65,
+                    bumpScale: 0.68,
                     roughness: 0.95,
                     metalness: 0.02
                 })
-            ));
+            );
+            terrainMesh.receiveShadow = true;
+            lunarWorldGroup.add(terrainMesh);
 
+            // Distant Lunar Horizon Mountain Ring
+            const mtnMat = new THREE.MeshStandardMaterial({ color: 0x525763, roughness: 0.96, metalness: 0.02 });
+            for (let i = 0; i < 44; i++) {
+                const ang = (i / 44) * Math.PI * 2;
+                const dist = TERRAIN_HALF + 32 + (i % 3) * 14;
+                const h = 38 + (i % 5) * 18;
+                const r = 42 + (i % 4) * 16;
+                const peak = new THREE.Mesh(new THREE.ConeGeometry(r, h, 7), mtnMat);
+                peak.position.set(Math.cos(ang) * dist, h * 0.42 - 6, Math.sin(ang) * dist);
+                peak.rotation.y = i * 0.9;
+                lunarWorldGroup.add(peak);
+            }
+
+            // Spawn Pad Marker
             const padRing = new THREE.Mesh(
                 new THREE.RingGeometry(4.2, 4.9, 36),
                 new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42, side: THREE.DoubleSide })
             );
             padRing.rotation.x = -Math.PI / 2;
             padRing.position.set(0, getTerrainHeight(0, 0) + 0.1, 0);
-            scene.add(padRing);
+            lunarWorldGroup.add(padRing);
 
             const rocksGroup = new THREE.Group();
-            scene.add(rocksGroup);
+            lunarWorldGroup.add(rocksGroup);
             const signsGroup = new THREE.Group();
-            scene.add(signsGroup);
+            lunarWorldGroup.add(signsGroup);
+
             let signEntries = [];
+            let rockObstacles = []; // { x, z, radius }
 
             /* =========================================================================
-               8. 3D PERSEVERANCE-STYLE LUNAR ROVER
+               8. TINTIN-STYLE RED & WHITE CHECKERED ROCKET + LAUNCHPAD
+               ========================================================================= */
+            ROCKET_POS.y = getTerrainHeight(ROCKET_POS.x, ROCKET_POS.z);
+
+            const launchpadGroup = new THREE.Group();
+            launchpadGroup.position.copy(ROCKET_POS);
+            lunarWorldGroup.add(launchpadGroup);
+
+            const padDeck = new THREE.Mesh(
+                new THREE.CylinderGeometry(16, 17.5, 0.7, 32),
+                new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8, metalness: 0.35 })
+            );
+            padDeck.position.y = 0.25;
+            padDeck.receiveShadow = true;
+            launchpadGroup.add(padDeck);
+
+            const padHazardRing = new THREE.Mesh(
+                new THREE.RingGeometry(13.5, 15.2, 40),
+                new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.75, side: THREE.DoubleSide })
+            );
+            padHazardRing.rotation.x = -Math.PI / 2;
+            padHazardRing.position.y = 0.64;
+            launchpadGroup.add(padHazardRing);
+
+            const rocketBeaconMat = new THREE.MeshBasicMaterial({
+                color: 0xfbbf24,
+                transparent: true,
+                opacity: 0.0,
+                side: THREE.DoubleSide,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                fog: false
+            });
+            const rocketBeacon = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 3.8, 120, 16, 1, true), rocketBeaconMat);
+            rocketBeacon.position.y = 60;
+            rocketBeacon.visible = false;
+            launchpadGroup.add(rocketBeacon);
+
+            // Tintin Rocket 3D Model
+            const rocketGroup = new THREE.Group();
+            rocketGroup.position.copy(ROCKET_POS);
+            scene.add(rocketGroup);
+
+            const rocketTex = createTintinRocketTexture();
+            const rocketBodyMat = new THREE.MeshStandardMaterial({ map: rocketTex, roughness: 0.34, metalness: 0.25 });
+            const rocketRedMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.32, metalness: 0.28 });
+            const rocketWhiteMat = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.34, metalness: 0.22 });
+            const rocketMetalMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.25, metalness: 0.85 });
+            const portholeMat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x38bdf8, emissiveIntensity: 0.85, roughness: 0.1 });
+
+            // Smooth spindle-shaped fuselage via LatheGeometry
+            const lathePts = [];
+            for (let i = 0; i <= 24; i++) {
+                const t = i / 24; // 0 = bottom, 1 = nose tip
+                const y = 3.8 + t * 23.0;
+                const r = Math.sin(Math.pow(t, 0.72) * Math.PI) * 3.85;
+                lathePts.push(new THREE.Vector2(Math.max(0.01, r), y));
+            }
+            const fuselage = new THREE.Mesh(new THREE.LatheGeometry(lathePts, 32), rocketBodyMat);
+            fuselage.castShadow = true;
+            fuselage.receiveShadow = true;
+            rocketGroup.add(fuselage);
+
+            // Long metallic top antenna spire
+            const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.16, 6.2, 10), rocketMetalMat);
+            spire.position.y = 29.6;
+            spire.castShadow = true;
+            rocketGroup.add(spire);
+
+            const spireBall = new THREE.Mesh(new THREE.SphereGeometry(0.28, 12, 12), rocketRedMat);
+            spireBall.position.y = 32.7;
+            rocketGroup.add(spireBall);
+
+            // Luminous round portholes
+            for (let p = 0; p < 3; p++) {
+                const ang = (p / 3) * Math.PI * 2 + Math.PI / 3;
+                const rim = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.12, 10, 20), rocketMetalMat);
+                rim.position.set(Math.sin(ang) * 3.52, 16.5, Math.cos(ang) * 3.52);
+                rim.rotation.y = ang;
+                rocketGroup.add(rim);
+
+                const glass = new THREE.Mesh(new THREE.CircleGeometry(0.62, 18), portholeMat);
+                glass.position.set(Math.sin(ang) * 3.56, 16.5, Math.cos(ang) * 3.56);
+                glass.rotation.y = ang;
+                rocketGroup.add(glass);
+            }
+
+            // 3 Swept Tintin Fins + Red & White Landing Pods
+            const finShape = new THREE.Shape();
+            finShape.moveTo(0, 12.2);
+            finShape.quadraticCurveTo(5.6, 8.8, 6.4, 2.2);
+            finShape.lineTo(4.2, 2.2);
+            finShape.quadraticCurveTo(3.4, 5.2, 0, 5.8);
+            finShape.closePath();
+
+            const finGeo = new THREE.ExtrudeGeometry(finShape, { depth: 0.45, bevelEnabled: true, bevelThickness: 0.08, bevelSize: 0.08, bevelSegments: 2 });
+            finGeo.translate(0, 0, -0.225);
+
+            for (let f = 0; f < 3; f++) {
+                const ang = (f / 3) * Math.PI * 2;
+                const finPivot = new THREE.Group();
+                finPivot.rotation.y = ang;
+
+                const finMesh = new THREE.Mesh(finGeo, rocketRedMat);
+                finMesh.castShadow = true;
+                finPivot.add(finMesh);
+
+                // Pod at tip of each fin
+                const podUpper = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.82, 2.4, 16), rocketWhiteMat);
+                podUpper.position.set(5.45, 2.6, 0);
+                podUpper.castShadow = true;
+                finPivot.add(podUpper);
+
+                const podTip = new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.3, 16), rocketRedMat);
+                podTip.position.set(5.45, 4.45, 0);
+                finPivot.add(podTip);
+
+                const podFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.85, 1.05, 0.9, 16), rocketRedMat);
+                podFoot.position.set(5.45, 0.95, 0);
+                finPivot.add(podFoot);
+
+                rocketGroup.add(finPivot);
+            }
+
+            // Central engine bell & Liftoff flames
+            const mainNozzle = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.85, 1.8, 20), new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.8, roughness: 0.35 }));
+            mainNozzle.position.y = 3.2;
+            rocketGroup.add(mainNozzle);
+
+            const rocketFlameGroup = new THREE.Group();
+            rocketFlameGroup.position.y = 2.2;
+            rocketGroup.add(rocketFlameGroup);
+
+            const rOuterFlame = new THREE.Mesh(
+                new THREE.ConeGeometry(2.6, 16, 18, 1, true),
+                new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.82, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+            );
+            rOuterFlame.rotation.x = Math.PI;
+            rOuterFlame.position.y = -8;
+            rocketFlameGroup.add(rOuterFlame);
+
+            const rInnerFlame = new THREE.Mesh(
+                new THREE.ConeGeometry(1.4, 11, 16, 1, true),
+                new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.96, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
+            );
+            rInnerFlame.rotation.x = Math.PI;
+            rInnerFlame.position.y = -5.5;
+            rocketFlameGroup.add(rInnerFlame);
+            rocketFlameGroup.visible = false;
+
+            const rocketLight = new THREE.PointLight(0xff8c1a, 0, 95);
+            rocketLight.position.set(0, 1.5, 0);
+            rocketGroup.add(rocketLight);
+
+            /* =========================================================================
+               9. PERSEVERANCE-STYLE LUNAR ROVER (WITH BRAKE LIGHTS & SHADOWS)
                ========================================================================= */
             const kaptonTex = createKaptonTexture();
             const roverGroup = new THREE.Group();
@@ -1749,11 +2229,13 @@
             const darkStructMat = new THREE.MeshStandardMaterial({ color: 0x1e2530, metalness: 0.65, roughness: 0.42 });
             const aluMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.85, roughness: 0.28 });
             const lensMat = new THREE.MeshStandardMaterial({ color: 0x0ea5e9, emissive: 0x38bdf8, emissiveIntensity: 0.75, roughness: 0.1, metalness: 0.9 });
-            const greenLedMat = new THREE.MeshBasicMaterial({ color: 0x34d399 });
+            const brakeLightMat = new THREE.MeshStandardMaterial({ color: 0x7f1d1d, emissive: 0xef4444, emissiveIntensity: 0.15 });
             const headlightMat = new THREE.MeshBasicMaterial({ color: 0xfffbeb });
 
             const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.15, 0.92, 3.25), whiteThermalMat);
             chassis.position.set(0, 1.38, 0);
+            chassis.castShadow = true;
+            chassis.receiveShadow = true;
             roverBody.add(chassis);
 
             const belly = new THREE.Mesh(new THREE.BoxGeometry(1.98, 0.28, 3.05), goldKaptonMat);
@@ -1762,13 +2244,16 @@
 
             const topDeck = new THREE.Mesh(new THREE.BoxGeometry(2.26, 0.12, 3.35), darkStructMat);
             topDeck.position.set(0, 1.88, 0);
+            topDeck.castShadow = true;
             roverBody.add(topDeck);
 
             // Rear RTG Generator
             const rtgGroup = new THREE.Group();
             rtgGroup.position.set(0, 1.62, 1.88);
             rtgGroup.rotation.x = 0.34;
-            rtgGroup.add(new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 1.25, 12), darkStructMat));
+            const rtgCore = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 1.25, 12), darkStructMat);
+            rtgCore.castShadow = true;
+            rtgGroup.add(rtgCore);
             for (let f = 0; f < 8; f++) {
                 const fin = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.15, 0.32), goldKaptonMat);
                 const ang = (f / 8) * Math.PI * 2;
@@ -1778,6 +2263,13 @@
             }
             roverBody.add(rtgGroup);
 
+            // Rear Brake Lights
+            [-0.86, 0.86].forEach(bx => {
+                const bLamp = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.14, 0.1), brakeLightMat);
+                bLamp.position.set(bx, 1.54, 1.65);
+                roverBody.add(bLamp);
+            });
+
             // Twin Rear Plasma Turbo Thrusters
             const turboFlameGroup = new THREE.Group();
             roverBody.add(turboFlameGroup);
@@ -1785,7 +2277,7 @@
             [-0.62, 0.62].forEach(tx => {
                 const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.28, 0.55, 14), darkStructMat);
                 nozzle.rotation.x = Math.PI / 2;
-                nozzle.position.set(tx, 1.28, 1.82);
+                nozzle.position.set(tx, 1.24, 1.82);
                 roverBody.add(nozzle);
 
                 const outerCone = new THREE.Mesh(
@@ -1793,7 +2285,7 @@
                     new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.78, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
                 );
                 outerCone.rotation.x = Math.PI / 2;
-                outerCone.position.set(tx, 1.28, 3.35);
+                outerCone.position.set(tx, 1.24, 3.35);
                 turboFlameGroup.add(outerCone);
 
                 const innerCone = new THREE.Mesh(
@@ -1801,7 +2293,7 @@
                     new THREE.MeshBasicMaterial({ color: 0xfdba74, transparent: true, opacity: 0.95, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
                 );
                 innerCone.rotation.x = Math.PI / 2;
-                innerCone.position.set(tx, 1.28, 2.88);
+                innerCone.position.set(tx, 1.24, 2.88);
                 turboFlameGroup.add(innerCone);
             });
             turboFlameGroup.visible = false;
@@ -1810,13 +2302,15 @@
             turboLight.position.set(0, 1.3, 2.8);
             roverBody.add(turboLight);
 
-            // Mastcam-Z & SuperCam Head
+            // MastCam-Z & Antennas
             const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.13, 1.45, 12), whiteThermalMat);
             mast.position.set(0.45, 2.58, -0.82);
+            mast.castShadow = true;
             roverBody.add(mast);
 
             const camHead = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.42, 0.52), whiteThermalMat);
             camHead.position.set(0.45, 3.36, -0.82);
+            camHead.castShadow = true;
             roverBody.add(camHead);
 
             const superCam = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.1, 14), lensMat);
@@ -1824,18 +2318,10 @@
             superCam.position.set(0.45, 3.4, -1.08);
             roverBody.add(superCam);
 
-            [-0.22, 0.22].forEach(lx => {
-                const subLens = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.1, 10), darkStructMat);
-                subLens.rotation.x = Math.PI / 2;
-                subLens.position.set(0.45 + lx, 3.34, -1.07);
-                roverBody.add(subLens);
-            });
-
-            const statusLed = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), greenLedMat);
+            const statusLed = new THREE.Mesh(new THREE.SphereGeometry(0.06, 10, 10), new THREE.MeshBasicMaterial({ color: 0x34d399 }));
             statusLed.position.set(0.76, 3.55, -0.82);
             roverBody.add(statusLed);
 
-            // High-Gain Dish & UHF Antenna
             const dishPedestal = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.08, 0.48, 8), aluMat);
             dishPedestal.position.set(-0.55, 2.15, 0.72);
             roverBody.add(dishPedestal);
@@ -1846,11 +2332,7 @@
             hgaDish.rotation.x = Math.PI * 0.72;
             roverBody.add(hgaDish);
 
-            const uhfWhip = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 1.35, 6), aluMat);
-            uhfWhip.position.set(-0.82, 2.55, 1.28);
-            roverBody.add(uhfWhip);
-
-            // Front Robotic Arm
+            // Front Folded Robotic Arm & LED Headlights
             const armBase = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.32), darkStructMat);
             armBase.position.set(-0.55, 1.25, -1.72);
             roverBody.add(armBase);
@@ -1862,17 +2344,16 @@
             armTurret.position.set(0.52, 1.25, -1.92);
             roverBody.add(armTurret);
 
-            // Front LED Headlights illuminating regolith
             [-0.78, 0.78].forEach(hx => {
                 const lamp = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.16, 0.1), headlightMat);
                 lamp.position.set(hx, 1.48, -1.65);
                 roverBody.add(lamp);
             });
-            const headlightBeam = new THREE.PointLight(0xfffbeb, 1.5, 40);
+            const headlightBeam = new THREE.PointLight(0xfffbeb, 1.5, 42);
             headlightBeam.position.set(0, 1.8, -5.8);
             roverBody.add(headlightBeam);
 
-            // 6 Articulated Wheels + Rocker-Bogie Suspension
+            // 6 Articulated Wheels + Rocker-Bogie
             const wheelSpinGroups = [];
             const frontSteerPivots = [];
             const rearSteerPivots = [];
@@ -1883,13 +2364,6 @@
                 mainArm.rotation.x = Math.PI / 2;
                 mainArm.position.set(side * 1.38, 1.02, 0);
                 roverBody.add(mainArm);
-
-                [-0.72, 0.72].forEach(dz => {
-                    const diag = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 1.2, 8), aluMat);
-                    diag.position.set(side * 1.22, 1.22, dz);
-                    diag.rotation.z = side * 0.45;
-                    roverBody.add(diag);
-                });
 
                 wheelZPositions.forEach((wz, idx) => {
                     const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.62, 8), aluMat);
@@ -1907,6 +2381,7 @@
 
                     const tire = new THREE.Mesh(new THREE.CylinderGeometry(0.56, 0.56, 0.46, 18), darkStructMat);
                     tire.rotation.z = Math.PI / 2;
+                    tire.castShadow = true;
                     spinGroup.add(tire);
 
                     const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.5, 12), aluMat);
@@ -1924,17 +2399,10 @@
                 });
             });
 
-            const roverShadow = new THREE.Mesh(
-                new THREE.CircleGeometry(2.3, 24),
-                new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.46, depthWrite: false })
-            );
-            roverShadow.rotation.x = -Math.PI / 2;
-            scene.add(roverShadow);
-
             /* =========================================================================
-               9. PARTICLES (LUNAR DUST & FIREWORKS / VALIDATION BURST)
+               10. PARTICLES (LUNAR DUST & IMPACT / VALIDATION BURSTS)
                ========================================================================= */
-            const dustCount = 110;
+            const dustCount = 130;
             const dustPos = new Float32Array(dustCount * 3);
             const dustVel = [];
             const dustLife = new Float32Array(dustCount);
@@ -1946,16 +2414,16 @@
             }
             const dustGeo = new THREE.BufferGeometry();
             dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
-            scene.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xcbd5e1, size: 0.72, transparent: true, opacity: 0.52, depthWrite: false })));
+            lunarWorldGroup.add(new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xcbd5e1, size: 0.85, transparent: true, opacity: 0.55, depthWrite: false })));
 
-            function spawnWheelDust(wx, wy, wz, vx, vy, vz) {
+            function spawnDust(wx, wy, wz, vx, vy, vz) {
                 const idx = dustCursor;
                 dustCursor = (dustCursor + 1) % dustCount;
-                dustPos[idx * 3] = wx + (Math.random() - 0.5) * 0.6;
-                dustPos[idx * 3 + 1] = wy + 0.25;
-                dustPos[idx * 3 + 2] = wz + (Math.random() - 0.5) * 0.6;
-                dustVel[idx].set(vx + (Math.random() - 0.5) * 2.4, vy + 0.8 + Math.random() * 1.8, vz + (Math.random() - 0.5) * 2.4);
-                dustLife[idx] = 0.65 + Math.random() * 0.45;
+                dustPos[idx * 3] = wx + (Math.random() - 0.5) * 0.8;
+                dustPos[idx * 3 + 1] = wy + 0.3;
+                dustPos[idx * 3 + 2] = wz + (Math.random() - 0.5) * 0.8;
+                dustVel[idx].set(vx + (Math.random() - 0.5) * 3.0, vy + 0.9 + Math.random() * 2.0, vz + (Math.random() - 0.5) * 3.0);
+                dustLife[idx] = 0.7 + Math.random() * 0.5;
             }
 
             const burstCount = 120;
@@ -1968,26 +2436,29 @@
             }
             const burstGeo = new THREE.BufferGeometry();
             burstGeo.setAttribute('position', new THREE.BufferAttribute(burstPos, 3));
-            const burstMat = new THREE.PointsMaterial({ color: 0x34d399, size: 0.98, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false });
-            scene.add(new THREE.Points(burstGeo, burstMat));
+            const burstMat = new THREE.PointsMaterial({ color: 0x34d399, size: 1.0, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false });
+            lunarWorldGroup.add(new THREE.Points(burstGeo, burstMat));
 
             function triggerBurst(origin, colorHex) {
                 burstMat.color.setHex(colorHex || 0x34d399);
-                burstTimer = 1.75;
+                burstTimer = 1.65;
                 for (let i = 0; i < burstCount; i++) {
                     burstPos[i * 3] = origin.x;
-                    burstPos[i * 3 + 1] = origin.y + 3.2;
+                    burstPos[i * 3 + 1] = origin.y + 2.6;
                     burstPos[i * 3 + 2] = origin.z;
                     const ang = Math.random() * Math.PI * 2;
                     const spd = 3.5 + Math.random() * 9.5;
-                    burstVel[i].set(Math.cos(ang) * spd, 4.5 + Math.random() * 8.5, Math.sin(ang) * spd);
+                    burstVel[i].set(Math.cos(ang) * spd, 4.2 + Math.random() * 8.0, Math.sin(ang) * spd);
                 }
                 burstGeo.attributes.position.needsUpdate = true;
             }
 
             /* =========================================================================
-               10. UI REFERENCES, LOCAL STORAGE & SIGNPOST GENERATION
+               11. UI REFERENCES, MAP GENERATION (SIGNS + 140 SOLID ROCKS)
                ========================================================================= */
+            const elIntroOverlay = document.getElementById('intro-overlay');
+            const elCountdownOverlay = document.getElementById('countdown-overlay');
+            const elCountdownText = document.getElementById('countdown-text');
             const elHudTop = document.getElementById('hud-top');
             const elControlsLeft = document.getElementById('controls-left');
             const elControlsRight = document.getElementById('controls-right');
@@ -2007,34 +2478,32 @@
             const elBannerText = document.getElementById('banner-text');
             const elBannerCount = document.getElementById('banner-count');
             const elWarningToast = document.getElementById('warning-toast');
+            const elCaption = document.getElementById('cinematic-caption');
 
-            const modalStart = document.getElementById('modal-start');
+            const modalConfig = document.getElementById('modal-config');
             const modalBooks = document.getElementById('modal-books');
             const modalVictory = document.getElementById('modal-victory');
             const elBooksGrid = document.getElementById('books-grid');
             const elModalProgressPill = document.getElementById('modal-progress-pill');
             const elModalProgressFill = document.getElementById('modal-progress-fill');
             const elBtnModalAssist = document.getElementById('btn-modal-assist');
-            const btnAssistGuided = document.getElementById('btn-assist-guided');
-            const btnAssistMemory = document.getElementById('btn-assist-memory');
+
+            const optModeQuick = document.getElementById('opt-mode-quick');
+            const optModeFull = document.getElementById('opt-mode-full');
+            const optDiffGuided = document.getElementById('opt-diff-guided');
+            const optDiffMemory = document.getElementById('opt-diff-memory');
 
             const joyBase = document.getElementById('joy-drive');
             const joyKnob = document.getElementById('knob-drive');
             const btnTurbo = document.getElementById('btn-turbo');
             const btnBrakeJump = document.getElementById('btn-brake-jump');
 
-            let driveTouchId = null;
-            let turboTouchId = null;
-            let brakeTouchId = null;
-            let turboMouse = false;
-            let brakeMouse = false;
+            let driveTouchId = null, turboTouchId = null, brakeTouchId = null;
+            let turboMouse = false, brakeMouse = false;
 
             function clearAllInputs() {
-                driveTouchId = null;
-                turboTouchId = null;
-                brakeTouchId = null;
-                turboMouse = false;
-                brakeMouse = false;
+                driveTouchId = turboTouchId = brakeTouchId = null;
+                turboMouse = brakeMouse = false;
                 state.turboActive = false;
                 state.brakeJumpActive = false;
                 state.driveInput.x = 0;
@@ -2053,40 +2522,34 @@
 
             function saveStateToStorage() {
                 try {
-                    const payload = {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify({
                         mode: state.mode,
                         assistMode: state.assistMode,
                         currentIndex: state.currentIndex,
                         errors: state.errors,
-                        elapsedSeconds: Math.floor(state.elapsedSeconds),
-                        coords: signEntries.map(e => ({ x: e.pos.x, z: e.pos.z }))
-                    };
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+                        rockHits: state.rockHits,
+                        elapsedSeconds: Math.floor(state.elapsedSeconds)
+                    }));
                 } catch (e) {}
             }
 
-            function loadSavedState(mode) {
-                try {
-                    const raw = localStorage.getItem(STORAGE_KEY);
-                    if (!raw) return null;
-                    const data = JSON.parse(raw);
-                    if (data && data.mode === mode && Array.isArray(data.coords) && data.coords.length === getBookListForMode(mode).length) {
-                        return data;
-                    }
-                } catch (e) {}
-                return null;
+            function updateConfigSelectionUI() {
+                optModeQuick.classList.toggle('selected', state.selectedMode === 'quick');
+                optModeFull.classList.toggle('selected', state.selectedMode === 'full');
+                optDiffGuided.classList.toggle('selected-red', state.selectedAssist === 'guided');
+                optDiffMemory.classList.toggle('selected-blue', state.selectedAssist === 'memory');
             }
 
             function updateAssistUI() {
-                const isGuided = state.assistMode === 'guided';
+                const isRocketPhase = state.phase === 'rocket_return';
                 const redActive = isRedHintActive();
-                btnAssistGuided.classList.toggle('active-guided', isGuided);
-                btnAssistMemory.classList.toggle('active-memory', !isGuided);
-                elTargetPill.classList.toggle('memory-mode', !redActive);
-                elRadarWidget.classList.toggle('memory-mode', !redActive);
-                elBtnHint.classList.toggle('visible', !isGuided);
+                elTargetPill.classList.toggle('memory-mode', !redActive && !isRocketPhase);
+                elTargetPill.classList.toggle('rocket-phase', isRocketPhase);
+                elRadarWidget.classList.toggle('memory-mode', !redActive && !isRocketPhase);
+                elRadarWidget.classList.toggle('rocket-phase', isRocketPhase);
+                elBtnHint.classList.toggle('visible', state.assistMode === 'memory' && !isRocketPhase);
                 elBtnHint.classList.toggle('active', state.hintTimer > 0);
-                elBtnModalAssist.textContent = isGuided ? '🧠 Passer en Mode Mémoire' : '🔴 Passer en Mode Guidé';
+                elBtnModalAssist.textContent = state.assistMode === 'guided' ? '🧠 Passer en Mode Mémoire' : '🔴 Passer en Mode Guidé';
             }
 
             function getSignVisualState(idx) {
@@ -2140,48 +2603,60 @@
                 for (let i = 0; i < signEntries.length; i++) refreshSignVisual(signEntries[i]);
             }
 
-            function buildMapAndSigns(savedCoords) {
+            // Build irregular textured rock geometry
+            function createIrregularRockGeo() {
+                const geo = new THREE.DodecahedronGeometry(1, 1);
+                const pos = geo.attributes.position;
+                for (let i = 0; i < pos.count; i++) {
+                    const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
+                    const n = 0.82 + 0.32 * Math.sin(vx * 3.1 + vy * 2.3) * Math.cos(vz * 2.7);
+                    pos.setXYZ(i, vx * n, vy * n * 0.78, vz * n);
+                }
+                geo.computeVertexNormals();
+                return geo;
+            }
+
+            function buildMapSignsAndRocks() {
                 while (signsGroup.children.length > 0) signsGroup.remove(signsGroup.children[0]);
                 while (rocksGroup.children.length > 0) rocksGroup.remove(rocksGroup.children[0]);
                 signEntries = [];
+                rockObstacles = [];
 
                 const books = state.books;
                 const placedCoords = [];
-                const maxRadius = books.length <= 12 ? 245 : (books.length <= 39 ? 360 : 415);
+                const maxRadius = books.length <= 12 ? 235 : 410;
 
-                if (savedCoords && savedCoords.length === books.length) {
-                    savedCoords.forEach(c => placedCoords.push({ x: c.x, z: c.z }));
-                } else {
-                    for (let i = 0; i < books.length; i++) {
-                        let chosenX = 0, chosenZ = 0;
-                        let minSpacing = SIGN_MIN_SPACING;
-                        let found = false;
+                // 1. Place signs randomly with minimum spacing & clear of spawn/rocket
+                for (let i = 0; i < books.length; i++) {
+                    let cx = 0, cz = 0;
+                    let minSpacing = SIGN_MIN_SPACING;
+                    let okFound = false;
 
-                        for (let attempt = 0; attempt < 260; attempt++) {
-                            if (attempt === 160) minSpacing = 36;
-                            if (attempt === 220) minSpacing = 28;
-                            const x = (Math.random() * 2 - 1) * maxRadius;
-                            const z = (Math.random() * 2 - 1) * maxRadius;
-                            if (Math.hypot(x, z) < SPAWN_CLEAR_RADIUS) continue;
+                    for (let attempt = 0; attempt < 260; attempt++) {
+                        if (attempt === 160) minSpacing = 36;
+                        if (attempt === 220) minSpacing = 28;
+                        const x = (Math.random() * 2 - 1) * maxRadius;
+                        const z = (Math.random() * 2 - 1) * maxRadius;
+                        if (Math.hypot(x, z) < SPAWN_CLEAR_RADIUS) continue;
+                        if (Math.hypot(x - ROCKET_POS.x, z - ROCKET_POS.z) < 34) continue;
 
-                            let ok = true;
-                            for (let j = 0; j < placedCoords.length; j++) {
-                                if (Math.hypot(x - placedCoords[j].x, z - placedCoords[j].z) < minSpacing) {
-                                    ok = false;
-                                    break;
-                                }
+                        let ok = true;
+                        for (let j = 0; j < placedCoords.length; j++) {
+                            if (Math.hypot(x - placedCoords[j].x, z - placedCoords[j].z) < minSpacing) {
+                                ok = false;
+                                break;
                             }
-                            if (ok) { chosenX = x; chosenZ = z; found = true; break; }
                         }
-
-                        if (!found) {
-                            const ang = i * 2.39996;
-                            const r = 45 + i * 5.2;
-                            chosenX = Math.cos(ang) * Math.min(r, maxRadius);
-                            chosenZ = Math.sin(ang) * Math.min(r, maxRadius);
-                        }
-                        placedCoords.push({ x: chosenX, z: chosenZ });
+                        if (ok) { cx = x; cz = z; okFound = true; break; }
                     }
+
+                    if (!okFound) {
+                        const ang = i * 2.39996;
+                        const r = 48 + i * 5.2;
+                        cx = Math.cos(ang) * Math.min(r, maxRadius);
+                        cz = Math.sin(ang) * Math.min(r, maxRadius);
+                    }
+                    placedCoords.push({ x: cx, z: cz });
                 }
 
                 const poleMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.8, roughness: 0.28 });
@@ -2198,6 +2673,7 @@
 
                     const pole = new THREE.Mesh(poleGeo, poleMat);
                     pole.position.y = 3.1;
+                    pole.castShadow = true;
                     group.add(pole);
 
                     const plaqueMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
@@ -2225,45 +2701,61 @@
                     group.add(ring);
 
                     signsGroup.add(group);
-                    const entry = {
-                        book,
-                        orderIdx: idx,
-                        group,
-                        plaque,
-                        plaqueMat,
-                        beacon,
-                        beaconMat,
-                        ring,
-                        ringMat,
-                        pos: new THREE.Vector3(x, y, z),
-                        isNextRed: false
-                    };
+                    const entry = { book, orderIdx: idx, group, plaque, plaqueMat, beacon, beaconMat, ring, ringMat, pos: new THREE.Vector3(x, y, z), isNextRed: false };
                     refreshSignVisual(entry);
                     signEntries.push(entry);
                 });
 
-                // Decorative lunar rocks
-                const rockMat = new THREE.MeshStandardMaterial({ color: 0x6f747e, roughness: 0.92, metalness: 0.04 });
-                const rockGeo = new THREE.DodecahedronGeometry(1, 0);
+                // 2. Place ~140 SOLID Lunar Rocks (1.8m to 6.0m radius) with shadows & collision spheres
+                const rockMat = new THREE.MeshStandardMaterial({
+                    map: regolith.albedo,
+                    bumpMap: regolith.bump,
+                    bumpScale: 0.4,
+                    color: 0x9aa0ab,
+                    roughness: 0.94,
+                    metalness: 0.04
+                });
+                const rockGeo = createIrregularRockGeo();
                 let placedRocks = 0;
-                for (let tries = 0; tries < 500 && placedRocks < 200; tries++) {
-                    const rx = (Math.random() * 2 - 1) * (TERRAIN_HALF - 22);
-                    const rz = (Math.random() * 2 - 1) * (TERRAIN_HALF - 22);
-                    if (Math.hypot(rx, rz) < 22) continue;
 
+                for (let tries = 0; tries < 600 && placedRocks < 140; tries++) {
+                    const rx = (Math.random() * 2 - 1) * (TERRAIN_HALF - 26);
+                    const rz = (Math.random() * 2 - 1) * (TERRAIN_HALF - 26);
+                    const radius = 1.8 + Math.random() * 4.2; // 1.8m to 6.0m
+
+                    // Keep clear of rover spawn and rocket launchpad
+                    if (Math.hypot(rx, rz) < 24 + radius) continue;
+                    if (Math.hypot(rx - ROCKET_POS.x, rz - ROCKET_POS.z) < 28 + radius) continue;
+
+                    // Keep at least 11m away from every biblical sign
                     let clear = true;
                     for (let j = 0; j < placedCoords.length; j++) {
-                        if (Math.hypot(rx - placedCoords[j].x, rz - placedCoords[j].z) < 15) { clear = false; break; }
+                        if (Math.hypot(rx - placedCoords[j].x, rz - placedCoords[j].z) < 11.5 + radius) {
+                            clear = false;
+                            break;
+                        }
+                    }
+                    if (!clear) continue;
+
+                    // Avoid overlapping other rocks
+                    for (let k = 0; k < rockObstacles.length; k++) {
+                        if (Math.hypot(rx - rockObstacles[k].x, rz - rockObstacles[k].z) < rockObstacles[k].radius + radius + 3.0) {
+                            clear = false;
+                            break;
+                        }
                     }
                     if (!clear) continue;
 
                     const ry = getTerrainHeight(rx, rz);
                     const rock = new THREE.Mesh(rockGeo, rockMat);
-                    const s = 0.7 + Math.random() * 2.2;
-                    rock.scale.set(s * 1.25, s * 0.68, s);
-                    rock.position.set(rx, ry + s * 0.22, rz);
+                    rock.scale.set(radius, radius * (0.75 + Math.random() * 0.3), radius);
+                    rock.position.set(rx, ry + radius * 0.35, rz);
                     rock.rotation.set(Math.random() * 3, Math.random() * 3, Math.random() * 3);
+                    rock.castShadow = true;
+                    rock.receiveShadow = true;
                     rocksGroup.add(rock);
+
+                    rockObstacles.push({ x: rx, z: rz, radius: radius * 0.92 });
                     placedRocks++;
                 }
             }
@@ -2273,6 +2765,11 @@
                 elValProg.textContent = String(state.currentIndex);
                 elValTotal.textContent = `/${total}`;
 
+                if (state.phase === 'rocket_return') {
+                    elTargetText.textContent = '🚀 TOUS LES LIVRES TROUVÉS ! REJOIGNEZ LA FUSÉE !';
+                    return;
+                }
+
                 if (state.currentIndex >= total) {
                     elTargetText.textContent = '✓ Tous les livres validés !';
                     return;
@@ -2281,11 +2778,9 @@
                 const num = state.currentIndex + 1;
                 const nextBook = state.books[state.currentIndex];
                 if (state.hideTargetName) {
-                    if (state.currentIndex === 0) {
-                        elTargetText.textContent = `Livre #1 : ???`;
-                    } else {
-                        elTargetText.textContent = `Livre #${num} : ??? (après ${state.books[state.currentIndex - 1].name})`;
-                    }
+                    elTargetText.textContent = state.currentIndex === 0
+                        ? 'Livre #1 : ???'
+                        : `Livre #${num} : ??? (après ${state.books[state.currentIndex - 1].name})`;
                     elBtnEye.textContent = '🙈';
                 } else {
                     elTargetText.textContent = `Livre #${num} : ${nextBook.name}`;
@@ -2315,7 +2810,6 @@
                         statusIcon = '★';
                         if (state.hideTargetName) displayName = '???';
                     }
-
                     div.className = cls;
                     div.innerHTML = `<span><span class="book-num">#${idx + 1}</span> ${displayName}</span><span class="status-icon">${statusIcon}</span>`;
                     elBooksGrid.appendChild(div);
@@ -2327,37 +2821,63 @@
                 elBannerCount.textContent = countStr;
                 elBanner.classList.add('visible');
                 if (state.bannerTimer) clearTimeout(state.bannerTimer);
-                state.bannerTimer = setTimeout(() => elBanner.classList.remove('visible'), 2800);
+                state.bannerTimer = setTimeout(() => elBanner.classList.remove('visible'), 3000);
             }
 
             function showWarningToast(msg) {
                 elWarningToast.textContent = msg;
                 elWarningToast.classList.add('visible');
                 if (state.warningTimer) clearTimeout(state.warningTimer);
-                state.warningTimer = setTimeout(() => elWarningToast.classList.remove('visible'), 2600);
+                state.warningTimer = setTimeout(() => elWarningToast.classList.remove('visible'), 2500);
             }
 
-            function startGame(mode, forceReset) {
+            /* =========================================================================
+               12. INTRO -> CONFIG -> COUNTDOWN (3, 2, 1, GO!) -> GAME -> ROCKET LIFTOFF
+               ========================================================================= */
+            function openConfigModal() {
+                if (state.introAutoTimer) {
+                    clearTimeout(state.introAutoTimer);
+                    state.introAutoTimer = null;
+                }
+                elIntroOverlay.classList.add('hidden');
+                state.phase = 'config';
+                state.paused = true;
                 clearAllInputs();
-                state.mode = mode;
-                state.books = getBookListForMode(mode);
+                audio.updateDrive(0, false);
+                audio.updateRocket(0);
+                updateConfigSelectionUI();
+                modalConfig.classList.add('open');
+            }
+
+            function resetWorldTransform() {
+                lunarWorldGroup.position.set(0, 0, 0);
+                lunarWorldGroup.scale.set(1, 1, 1);
+                earthGroup.position.copy(EARTH_BASE_POS);
+                earthGroup.scale.set(1, 1, 1);
+                rocketGroup.position.copy(ROCKET_POS);
+                rocketGroup.rotation.set(0, 0, 0);
+                rocketFlameGroup.visible = false;
+                rocketLight.intensity = 0;
+                rocketBeacon.visible = false;
+                roverGroup.visible = true;
+            }
+
+            function launchMissionWithCountdown() {
+                audio.init();
+                clearAllInputs();
+                resetWorldTransform();
+
+                state.mode = state.selectedMode;
+                state.assistMode = state.selectedAssist;
+                state.books = getBookListForMode(state.mode);
+                state.currentIndex = 0;
+                state.errors = 0;
+                state.rockHits = 0;
+                state.elapsedSeconds = 0;
                 state.hintTimer = 0;
-                state.victoryActive = false;
-                state.victoryTime = 0;
                 state.lastWrongSignIndex = -1;
 
-                const saved = !forceReset ? loadSavedState(mode) : null;
-                if (saved && saved.currentIndex < state.books.length) {
-                    state.currentIndex = saved.currentIndex;
-                    state.errors = saved.errors || 0;
-                    state.elapsedSeconds = saved.elapsedSeconds || 0;
-                    buildMapAndSigns(saved.coords);
-                } else {
-                    state.currentIndex = 0;
-                    state.errors = 0;
-                    state.elapsedSeconds = 0;
-                    buildMapAndSigns(null);
-                }
+                buildMapSignsAndRocks();
 
                 state.pos.set(0, getTerrainHeight(0, 0), 0);
                 state.velY = 0;
@@ -2369,18 +2889,47 @@
                 state.camPitch = 0.24;
                 state.targetCamDist = 17.5;
 
+                modalConfig.classList.remove('open');
+                modalBooks.classList.remove('open');
+                modalVictory.classList.remove('open');
+                elCaption.classList.remove('visible');
+
                 elHudTop.classList.remove('hidden-ui');
                 elControlsLeft.classList.remove('hidden-ui');
                 elControlsRight.classList.remove('hidden-ui');
-                modalStart.classList.remove('open');
-                modalBooks.classList.remove('open');
-                modalVictory.classList.remove('open');
 
                 updateAssistUI();
                 updateTargetPillUI();
                 updateOrderModalUI();
-                saveStateToStorage();
+
+                // Start 3, 2, 1, GO! countdown (3.5s)
+                state.phase = 'countdown';
                 state.paused = false;
+                elCountdownOverlay.classList.add('active');
+
+                const steps = [
+                    { text: '3', delay: 0, isGo: false },
+                    { text: '2', delay: 880, isGo: false },
+                    { text: '1', delay: 1760, isGo: false },
+                    { text: 'GO !', delay: 2640, isGo: true }
+                ];
+
+                steps.forEach(step => {
+                    setTimeout(() => {
+                        if (state.phase !== 'countdown') return;
+                        elCountdownText.textContent = step.text;
+                        elCountdownText.classList.remove('pop', 'go-style');
+                        void elCountdownText.offsetWidth;
+                        if (step.isGo) elCountdownText.classList.add('go-style');
+                        elCountdownText.classList.add('pop');
+                        audio.playCountdownBeep(step.isGo);
+
+                        if (step.isGo) {
+                            state.phase = 'playing';
+                            setTimeout(() => elCountdownOverlay.classList.remove('active'), 850);
+                        }
+                    }, step.delay);
+                });
             }
 
             function validateCurrentBook(entry) {
@@ -2396,43 +2945,157 @@
 
                 triggerBurst(entry.pos, 0x34d399);
                 audio.playValidateChime();
+                saveStateToStorage();
+
+                if (state.currentIndex >= total) {
+                    // Activate Rocket Return Finale Phase
+                    state.phase = 'rocket_return';
+                    rocketBeacon.visible = true;
+                    rocketBeaconMat.opacity = 0.42;
+                    showBanner('🚀 TOUS LES LIVRES TROUVÉS ! REJOIGNEZ LA FUSÉE !', `${total} / ${total}`);
+                } else {
+                    showBanner(`✓ #${num} ${entry.book.name} validé !`, `${state.currentIndex} / ${total}`);
+                }
+
                 updateAssistUI();
                 updateTargetPillUI();
                 updateOrderModalUI();
-                saveStateToStorage();
-                showBanner(`✓ #${num} ${entry.book.name} validé !`, `${state.currentIndex} / ${total}`);
-
-                if (state.currentIndex >= total) {
-                    launchVictoryCinematic();
-                }
             }
 
-            function launchVictoryCinematic() {
+            function startRocketLiftoffCinematic() {
                 clearAllInputs();
-                state.victoryActive = true;
-                state.victoryTime = 0;
+                state.phase = 'liftoff';
+                state.liftoffTime = 0;
+                state.fanfarePlayed = false;
                 audio.updateDrive(0, false);
-                audio.playVictoryFanfare();
-                triggerBurst(state.pos, 0xfcd34d);
 
                 elHudTop.classList.add('hidden-ui');
                 elControlsLeft.classList.add('hidden-ui');
                 elControlsRight.classList.add('hidden-ui');
+                elBanner.classList.remove('visible');
                 elWarningToast.classList.remove('visible');
+                modalVictory.classList.remove('open');
 
-                const total = state.books.length;
-                const accuracy = Math.round((total / (total + state.errors)) * 100);
-                document.getElementById('vic-books').textContent = `${total} / ${total}`;
-                document.getElementById('vic-time').textContent = formatTime(state.elapsedSeconds);
-                document.getElementById('vic-accuracy').textContent = `${accuracy}%`;
-                document.getElementById('btn-vic-memory').style.display = state.assistMode === 'guided' ? 'inline-block' : 'none';
-                document.getElementById('vic-badge').textContent = state.assistMode === 'memory'
-                    ? '🏆 Exploit — Mode Mémoire'
-                    : '🏆 Mission Accomplie';
+                rocketBeacon.visible = false;
+                roverGroup.visible = false; // Pilot boarded the rocket!
+
+                elCaption.textContent = 'EMBARQUEMENT TERMINÉ — ALLUMAGE DES MOTEURS';
+                elCaption.classList.add('visible');
+            }
+
+            function updateRocketLiftoffCinematic(dt) {
+                state.liftoffTime += dt;
+                const t = state.liftoffTime;
+
+                if (t < 3.4) {
+                    // Phase 1: Boarding & Ignition around the Tintin Rocket
+                    const p = t / 3.4;
+                    if (t > 1.0) {
+                        rocketFlameGroup.visible = true;
+                        const fl = 0.7 + Math.random() * 0.45;
+                        rocketFlameGroup.scale.set(1, fl * Math.min(1, (t - 1.0) * 1.4), 1);
+                        rocketLight.intensity = 6.0 * fl;
+                        audio.updateRocket(0.18);
+
+                        // Spawn lunar dust clouds around pad
+                        for (let k = 0; k < 3; k++) {
+                            const ang = Math.random() * Math.PI * 2;
+                            const spd = 6 + Math.random() * 10;
+                            spawnDust(ROCKET_POS.x, ROCKET_POS.y + 0.5, ROCKET_POS.z, Math.cos(ang) * spd, 1.5, Math.sin(ang) * spd);
+                        }
+                    }
+
+                    const camAng = p * 1.65;
+                    const shake = t > 1.0 ? (Math.random() - 0.5) * 0.45 : 0;
+                    camera.position.set(
+                        ROCKET_POS.x + Math.sin(camAng) * 34 + shake,
+                        ROCKET_POS.y + 11 + p * 8 + shake,
+                        ROCKET_POS.z + Math.cos(camAng) * 34
+                    );
+                    camera.lookAt(ROCKET_POS.x, ROCKET_POS.y + 13, ROCKET_POS.z);
+                } else if (t < 8.4) {
+                    // Phase 2: Vertical Liftoff & Leaving Moon
+                    elCaption.textContent = 'DÉCOLLAGE LUNAIRE — CAP SUR LA TERRE !';
+                    const p = (t - 3.4) / 5.0;
+                    const ease = p * p;
+
+                    rocketFlameGroup.visible = true;
+                    const fl = 1.15 + Math.random() * 0.4;
+                    rocketFlameGroup.scale.set(1.2, 1.45 * fl, 1.2);
+                    rocketLight.intensity = 8.5 * fl;
+                    audio.updateRocket(0.22);
+
+                    rocketGroup.position.set(ROCKET_POS.x, ROCKET_POS.y + ease * 190, ROCKET_POS.z);
+                    rocketGroup.rotation.y = p * 0.6;
+
+                    lunarWorldGroup.position.y = -ease * 120;
+                    earthGroup.position.lerpVectors(EARTH_BASE_POS, new THREE.Vector3(-120, 210, -290), p);
+                    earthGroup.scale.setScalar(1 + p * 0.45);
+
+                    camera.position.set(
+                        rocketGroup.position.x + 28 + p * 18,
+                        rocketGroup.position.y + 6 - p * 14,
+                        rocketGroup.position.z + 36 + p * 16
+                    );
+                    camera.lookAt(rocketGroup.position.x, rocketGroup.position.y + 12, rocketGroup.position.z);
+                } else if (t < 13.0) {
+                    // Phase 3: Flying through space toward the big blue Earth
+                    elCaption.textContent = 'APPROCHE DE LA TERRE — MISSION ACCOMPLIE';
+                    if (!state.fanfarePlayed) {
+                        state.fanfarePlayed = true;
+                        audio.playVictoryFanfare();
+                    }
+                    const p = (t - 8.4) / 4.6;
+                    const ease = 1 - Math.pow(1 - p, 2.6);
+
+                    rocketFlameGroup.visible = true;
+                    const fl = 0.9 + Math.random() * 0.35;
+                    rocketFlameGroup.scale.set(1.0, 1.2 * fl, 1.0);
+                    rocketLight.intensity = 5.5 * fl;
+                    audio.updateRocket(0.12 * (1 - p * 0.7));
+
+                    lunarWorldGroup.position.y = -120 - ease * 320;
+                    earthGroup.position.lerpVectors(new THREE.Vector3(-120, 210, -290), new THREE.Vector3(0, 195, -180), ease);
+                    earthGroup.scale.setScalar(1.45 + ease * 0.65);
+
+                    rocketGroup.position.set(
+                        THREE.MathUtils.lerp(ROCKET_POS.x, 0, ease),
+                        ROCKET_POS.y + 190 + Math.sin(p * 2.5) * 3,
+                        THREE.MathUtils.lerp(ROCKET_POS.z, -52, ease)
+                    );
+                    rocketGroup.rotation.set(-0.95 * ease, 0.6 + p * 0.5, 0);
+
+                    camera.position.set(
+                        rocketGroup.position.x + 24 - ease * 8,
+                        rocketGroup.position.y + 8,
+                        rocketGroup.position.z + 34 - ease * 10
+                    );
+                    camera.lookAt(
+                        THREE.MathUtils.lerp(rocketGroup.position.x, 0, ease),
+                        rocketGroup.position.y + 6,
+                        THREE.MathUtils.lerp(rocketGroup.position.z, -120, ease)
+                    );
+                } else {
+                    // Phase 4: Victory Modal
+                    rocketFlameGroup.visible = false;
+                    rocketLight.intensity = 0;
+                    audio.updateRocket(0);
+                    elCaption.classList.remove('visible');
+                    state.phase = 'victory';
+
+                    const total = state.books.length;
+                    const accuracy = Math.round((total / (total + state.errors)) * 100);
+                    document.getElementById('vic-books').textContent = `${total} / ${total}`;
+                    document.getElementById('vic-time').textContent = formatTime(state.elapsedSeconds);
+                    document.getElementById('vic-accuracy').textContent = `${accuracy}%`;
+                    document.getElementById('vic-hits').textContent = String(state.rockHits);
+                    document.getElementById('btn-vic-66').style.display = state.mode === 'quick' ? 'inline-block' : 'none';
+                    modalVictory.classList.add('open');
+                }
             }
 
             /* =========================================================================
-               11. MULTI-TOUCH JOYSTICK, TURBO, BRAKE/JUMP, CAMERA & KEYBOARD
+               13. MULTI-TOUCH JOYSTICK, TURBO, BRAKE/JUMP, CAMERA & KEYBOARD
                ========================================================================= */
             function setupDriveJoystick() {
                 let mouseActive = false;
@@ -2500,7 +3163,6 @@
 
             setupDriveJoystick();
 
-            // Turbo button
             const setTurbo = (active) => { state.turboActive = active; btnTurbo.classList.toggle('active', active); };
             btnTurbo.addEventListener('touchstart', (e) => {
                 e.preventDefault(); e.stopPropagation();
@@ -2517,16 +3179,14 @@
             btnTurbo.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); turboMouse = true; setTurbo(true); });
             window.addEventListener('mouseup', () => { if (turboMouse) { turboMouse = false; setTurbo(false); } });
 
-            // Brake / Lunar Jump button (tap while moving to hop, hold to brake)
             function triggerLunarHop() {
-                if (state.grounded && !state.paused && !state.victoryActive) {
+                if (state.grounded && (state.phase === 'playing' || state.phase === 'rocket_return') && !state.paused) {
                     state.grounded = false;
                     state.velY = 4.6;
-                    for (let k = 0; k < 6; k++) {
-                        spawnWheelDust(state.pos.x, state.pos.y, state.pos.z, (Math.random() - 0.5) * 4, 1.2, (Math.random() - 0.5) * 4);
-                    }
+                    for (let k = 0; k < 6; k++) spawnDust(state.pos.x, state.pos.y, state.pos.z, (Math.random() - 0.5) * 4, 1.2, (Math.random() - 0.5) * 4);
                 }
             }
+
             const setBrakeJump = (active) => {
                 if (active && !state.brakeJumpActive && Math.abs(state.speed) > 4) triggerLunarHop();
                 state.brakeJumpActive = active;
@@ -2546,18 +3206,16 @@
             window.addEventListener('touchcancel', endBrake);
             btnBrakeJump.addEventListener('mousedown', (e) => { e.preventDefault(); e.stopPropagation(); brakeMouse = true; setBrakeJump(true); });
             window.addEventListener('mouseup', () => { if (brakeMouse) { brakeMouse = false; setBrakeJump(false); } });
-
             window.addEventListener('blur', () => { clearAllInputs(); audio.updateDrive(0, false); });
 
             // 360° Screen Touch Drag Orbit & Pinch Zoom
             const canvasEl = renderer.domElement;
             const camTouches = new Map();
             let lastPinchDist = null;
-            let mouseDrag = false;
-            let lastMX = 0, lastMY = 0;
+            let mouseDrag = false, lastMX = 0, lastMY = 0;
 
             canvasEl.addEventListener('touchstart', (e) => {
-                if (state.paused || state.victoryActive) return;
+                if (state.paused || (state.phase !== 'playing' && state.phase !== 'rocket_return')) return;
                 e.preventDefault();
                 for (let i = 0; i < e.changedTouches.length; i++) {
                     const t = e.changedTouches[i];
@@ -2572,7 +3230,7 @@
             }, { passive: false });
 
             canvasEl.addEventListener('touchmove', (e) => {
-                if (state.paused || state.victoryActive || camTouches.size === 0) return;
+                if (state.paused || camTouches.size === 0) return;
                 e.preventDefault();
                 if (camTouches.size === 1) {
                     for (let i = 0; i < e.changedTouches.length; i++) {
@@ -2581,8 +3239,7 @@
                         if (prev) {
                             state.camYawOffset -= (t.clientX - prev.x) * 0.0065;
                             state.camPitch = THREE.MathUtils.clamp(state.camPitch + (t.clientY - prev.y) * 0.0055, 0.04, 1.15);
-                            prev.x = t.clientX;
-                            prev.y = t.clientY;
+                            prev.x = t.clientX; prev.y = t.clientY;
                         }
                     }
                 } else {
@@ -2609,33 +3266,29 @@
             window.addEventListener('touchcancel', endCamTouch);
 
             canvasEl.addEventListener('mousedown', (e) => {
-                if (state.paused || state.victoryActive) return;
-                mouseDrag = true;
-                state.camDragging = true;
-                lastMX = e.clientX;
-                lastMY = e.clientY;
+                if (state.paused || (state.phase !== 'playing' && state.phase !== 'rocket_return')) return;
+                mouseDrag = true; state.camDragging = true; lastMX = e.clientX; lastMY = e.clientY;
             });
             window.addEventListener('mousemove', (e) => {
                 if (!mouseDrag) return;
                 state.camYawOffset -= (e.clientX - lastMX) * 0.006;
                 state.camPitch = THREE.MathUtils.clamp(state.camPitch + (e.clientY - lastMY) * 0.005, 0.04, 1.15);
-                lastMX = e.clientX;
-                lastMY = e.clientY;
+                lastMX = e.clientX; lastMY = e.clientY;
             });
             window.addEventListener('mouseup', () => { mouseDrag = false; state.camDragging = false; });
             canvasEl.addEventListener('wheel', (e) => {
-                if (state.paused || state.victoryActive) return;
+                if (state.paused || (state.phase !== 'playing' && state.phase !== 'rocket_return')) return;
                 e.preventDefault();
                 state.targetCamDist = THREE.MathUtils.clamp(state.targetCamDist + e.deltaY * 0.015, 9, 42);
             }, { passive: false });
 
-            // Keyboard
+            // Keyboard (Shift = Turbo, Space = Brake/Jump, R = Reset Camera)
             window.addEventListener('keydown', (e) => {
-                if (!state.keys[e.code] && (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyB')) {
-                    if (Math.abs(state.speed) > 4) triggerLunarHop();
+                if (e.code === 'Space') {
+                    e.preventDefault();
+                    if (!state.keys['Space'] && Math.abs(state.speed) > 4) triggerLunarHop();
                 }
                 state.keys[e.code] = true;
-                if (e.code === 'Space') e.preventDefault();
                 if (e.code === 'KeyR') {
                     state.camYawOffset = 0;
                     state.camPitch = 0.24;
@@ -2645,15 +3298,16 @@
             window.addEventListener('keyup', (e) => { state.keys[e.code] = false; });
 
             /* =========================================================================
-               12. UI BUTTON EVENTS
+               14. BUTTON EVENTS
                ========================================================================= */
-            btnAssistGuided.addEventListener('click', () => { state.assistMode = 'guided'; state.hintTimer = 0; updateAssistUI(); });
-            btnAssistMemory.addEventListener('click', () => { state.assistMode = 'memory'; state.hintTimer = 0; updateAssistUI(); });
+            document.getElementById('btn-skip-intro').addEventListener('click', openConfigModal);
 
-            document.getElementById('btn-mode-full').addEventListener('click', () => { audio.init(); startGame('full', false); });
-            document.getElementById('btn-mode-quick').addEventListener('click', () => { audio.init(); startGame('quick', false); });
-            document.getElementById('btn-mode-at').addEventListener('click', () => { audio.init(); startGame('at', false); });
-            document.getElementById('btn-mode-nt').addEventListener('click', () => { audio.init(); startGame('nt', false); });
+            optModeQuick.addEventListener('click', () => { state.selectedMode = 'quick'; updateConfigSelectionUI(); });
+            optModeFull.addEventListener('click', () => { state.selectedMode = 'full'; updateConfigSelectionUI(); });
+            optDiffGuided.addEventListener('click', () => { state.selectedAssist = 'guided'; updateConfigSelectionUI(); });
+            optDiffMemory.addEventListener('click', () => { state.selectedAssist = 'memory'; updateConfigSelectionUI(); });
+
+            document.getElementById('btn-start-mission').addEventListener('click', launchMissionWithCountdown);
 
             elBtnEye.addEventListener('click', () => {
                 state.hideTargetName = !state.hideTargetName;
@@ -2661,7 +3315,6 @@
                 updateOrderModalUI();
             });
 
-            // 4-second Hint Button in Memory Mode
             elBtnHint.addEventListener('click', () => {
                 if (state.assistMode !== 'memory' || state.currentIndex >= signEntries.length) return;
                 state.hintTimer = 4.0;
@@ -2674,7 +3327,7 @@
                 state.soundEnabled = !state.soundEnabled;
                 document.getElementById('sound-icon').textContent = state.soundEnabled ? '🔊' : '🔇';
                 document.getElementById('btn-sound').classList.toggle('active', state.soundEnabled);
-                if (!state.soundEnabled) audio.updateDrive(0, false);
+                if (!state.soundEnabled) { audio.updateDrive(0, false); audio.updateRocket(0); }
             });
 
             document.getElementById('btn-cam-reset').addEventListener('click', () => {
@@ -2683,13 +3336,7 @@
                 state.targetCamDist = 17.5;
             });
 
-            document.getElementById('btn-menu').addEventListener('click', () => {
-                state.paused = true;
-                clearAllInputs();
-                audio.updateDrive(0, false);
-                updateAssistUI();
-                modalStart.classList.add('open');
-            });
+            document.getElementById('btn-menu').addEventListener('click', openConfigModal);
 
             document.getElementById('btn-books').addEventListener('click', () => {
                 state.paused = true;
@@ -2701,7 +3348,7 @@
 
             document.getElementById('btn-close-books').addEventListener('click', () => {
                 modalBooks.classList.remove('open');
-                if (!modalStart.classList.contains('open') && !state.victoryActive) state.paused = false;
+                if (state.phase === 'playing' || state.phase === 'rocket_return') state.paused = false;
             });
 
             document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -2715,55 +3362,47 @@
 
             elBtnModalAssist.addEventListener('click', () => {
                 state.assistMode = state.assistMode === 'guided' ? 'memory' : 'guided';
+                state.selectedAssist = state.assistMode;
                 state.hintTimer = 0;
                 updateAssistUI();
                 refreshAllSignsVisuals();
                 updateOrderModalUI();
-                saveStateToStorage();
             });
 
-            document.getElementById('btn-modal-switch').addEventListener('click', () => {
-                modalBooks.classList.remove('open');
-                updateAssistUI();
-                modalStart.classList.add('open');
+            document.getElementById('btn-modal-restart').addEventListener('click', launchMissionWithCountdown);
+
+            document.getElementById('btn-vic-replay-launch').addEventListener('click', () => {
+                resetWorldTransform();
+                startRocketLiftoffCinematic();
             });
-
-            document.getElementById('btn-modal-restart').addEventListener('click', () => startGame(state.mode, true));
-
-            document.getElementById('btn-vic-replay').addEventListener('click', () => startGame(state.mode, true));
-            document.getElementById('btn-vic-memory').addEventListener('click', () => {
-                state.assistMode = 'memory';
-                startGame(state.mode, true);
+            document.getElementById('btn-vic-66').addEventListener('click', () => {
+                state.selectedMode = 'full';
+                launchMissionWithCountdown();
             });
             document.getElementById('btn-vic-menu').addEventListener('click', () => {
                 modalVictory.classList.remove('open');
-                state.victoryActive = false;
-                updateAssistUI();
-                modalStart.classList.add('open');
+                resetWorldTransform();
+                openConfigModal();
             });
 
             /* =========================================================================
-               13. ROVER PHYSICS, HINT TIMER & ANIMATION LOOP
+               15. ROVER PHYSICS + SOLID ROCK COLLISIONS + RENDER LOOP
                ========================================================================= */
             const clock = new THREE.Clock();
 
             function updateRoverPhysics(dt) {
                 state.elapsedSeconds += dt;
 
-                // Update 4-second hint countdown in Memory Mode
                 if (state.hintTimer > 0) {
                     state.hintTimer = Math.max(0, state.hintTimer - dt);
                     if (state.hintTimer === 0 && state.assistMode === 'memory') {
                         updateAssistUI();
-                        if (state.currentIndex < signEntries.length) {
-                            refreshSignVisual(signEntries[state.currentIndex]);
-                        }
+                        if (state.currentIndex < signEntries.length) refreshSignVisual(signEntries[state.currentIndex]);
                     }
                 }
 
                 let throttle = -state.driveInput.y;
                 let steer = -state.driveInput.x;
-
                 if (state.keys['KeyW'] || state.keys['ArrowUp']) throttle += 1;
                 if (state.keys['KeyS'] || state.keys['ArrowDown']) throttle -= 1;
                 if (state.keys['KeyA'] || state.keys['ArrowLeft']) steer += 1;
@@ -2772,16 +3411,19 @@
                 throttle = THREE.MathUtils.clamp(throttle, -1, 1);
                 steer = THREE.MathUtils.clamp(steer, -1, 1);
 
-                const isTurbo = state.turboActive || Boolean(state.keys['Space']);
-                const isBraking = state.brakeJumpActive || Boolean(state.keys['ShiftLeft']) || Boolean(state.keys['ShiftRight']) || Boolean(state.keys['KeyB']);
+                const isTurbo = state.turboActive || Boolean(state.keys['ShiftLeft']) || Boolean(state.keys['ShiftRight']);
+                const isBraking = state.brakeJumpActive || Boolean(state.keys['Space']);
 
                 if (isTurbo && throttle < 0.8 && !isBraking) throttle = 1.0;
+
+                // Rear brake lights glow
+                brakeLightMat.emissiveIntensity = (isBraking || throttle < -0.1) ? 1.8 : 0.15;
 
                 const maxSpeed = isTurbo ? TURBO_MAX_SPEED : NORMAL_MAX_SPEED;
                 const accelRate = isTurbo ? 26.0 : 16.5;
 
                 if (isBraking) {
-                    state.speed *= Math.exp(-5.5 * dt);
+                    state.speed *= Math.exp(-5.8 * dt);
                     if (Math.abs(state.speed) < 0.2) state.speed = 0;
                 } else if (throttle > 0.05) {
                     state.speed += throttle * accelRate * dt;
@@ -2794,10 +3436,7 @@
                 }
                 state.speed = THREE.MathUtils.clamp(state.speed, REVERSE_MAX_SPEED, maxSpeed);
 
-                // Smooth steering + controlled drift feel
-                const steerTarget = steer * 0.44;
-                state.steerAngle += (steerTarget - state.steerAngle) * Math.min(1, dt * 11);
-
+                state.steerAngle += (steer * 0.44 - state.steerAngle) * Math.min(1, dt * 11);
                 const reverseSign = state.speed < -0.5 ? -1 : 1;
                 const turnRate = Math.abs(state.speed) < 2.0 ? 1.95 : (isTurbo ? 1.6 : 2.15);
                 state.heading += steer * turnRate * reverseSign * dt;
@@ -2807,11 +3446,45 @@
                 state.pos.x += fwdX * state.speed * dt;
                 state.pos.z += fwdZ * state.speed * dt;
 
-                const limit = TERRAIN_HALF - 18;
+                // STRICT SOLID ROCK COLLISIONS
+                const now = clock.elapsedTime;
+                for (let i = 0; i < rockObstacles.length; i++) {
+                    const rock = rockObstacles[i];
+                    const dx = state.pos.x - rock.x;
+                    const dz = state.pos.z - rock.z;
+                    const minDist = rock.radius + ROVER_RADIUS;
+                    const distSq = dx * dx + dz * dz;
+                    if (distSq < minDist * minDist) {
+                        const dist = Math.sqrt(distSq) || 0.001;
+                        const nx = dx / dist;
+                        const nz = dz / dist;
+                        // Push strictly outside the rock
+                        state.pos.x = rock.x + nx * (minDist + 0.05);
+                        state.pos.z = rock.z + nz * (minDist + 0.05);
+
+                        // Deflect/absorb velocity smoothly so rover slides around without sticking
+                        const impactDot = fwdX * state.speed * nx + fwdZ * state.speed * nz;
+                        if (impactDot < -1.5) {
+                            state.speed *= 0.35;
+                            if (now - state.lastRockHitTime > 0.6) {
+                                state.lastRockHitTime = now;
+                                state.rockHits++;
+                                state.shakeTime = 0.28;
+                                audio.playRockImpact();
+                                triggerBurst(new THREE.Vector3(rock.x + nx * rock.radius, state.pos.y, rock.z + nz * rock.radius), 0xfbbf24);
+                            }
+                        } else {
+                            state.speed *= 0.78;
+                        }
+                    }
+                }
+
+                // Terrain boundaries
+                const limit = TERRAIN_HALF - 20;
                 if (Math.abs(state.pos.x) > limit) { state.pos.x = Math.sign(state.pos.x) * limit; state.speed *= 0.4; }
                 if (Math.abs(state.pos.z) > limit) { state.pos.z = Math.sign(state.pos.z) * limit; state.speed *= 0.4; }
 
-                // Terrain following & lunar bounces over crater rims
+                // Terrain following & lunar hops
                 const groundY = getTerrainHeight(state.pos.x, state.pos.z);
                 if (state.grounded) {
                     const prevY = state.pos.y;
@@ -2828,17 +3501,11 @@
                     state.pos.y += state.velY * dt;
                     if (state.pos.y <= groundY) {
                         state.pos.y = groundY;
-                        if (state.velY < -2.4) {
-                            state.suspensionDip = Math.min(0.32, -state.velY * 0.035);
-                            for (let k = 0; k < 8; k++) {
-                                spawnWheelDust(state.pos.x, groundY, state.pos.z, (Math.random() - 0.5) * 4, 1.4, (Math.random() - 0.5) * 4);
-                            }
-                        }
+                        if (state.velY < -2.4) state.suspensionDip = Math.min(0.32, -state.velY * 0.035);
                         state.velY = 0;
                         state.grounded = true;
                     }
                 }
-
                 state.suspensionDip *= Math.exp(-9 * dt);
 
                 // Slope pitch & roll
@@ -2855,13 +3522,13 @@
                 state.pitch += (targetPitch - state.pitch) * Math.min(1, dt * 8);
                 state.roll += (targetRoll - state.roll) * Math.min(1, dt * 8);
 
-                // Spin 6 wheels & steer front/rear pivots
+                // Wheel spin & steering
                 state.wheelSpin -= (state.speed / 0.56) * dt;
                 for (let i = 0; i < wheelSpinGroups.length; i++) wheelSpinGroups[i].rotation.x = state.wheelSpin;
                 for (let i = 0; i < frontSteerPivots.length; i++) frontSteerPivots[i].rotation.y = state.steerAngle;
                 for (let i = 0; i < rearSteerPivots.length; i++) rearSteerPivots[i].rotation.y = -state.steerAngle * 0.6;
 
-                // Turbo plasma flames
+                // Turbo flames & dust
                 if (isTurbo && !isBraking) {
                     turboFlameGroup.visible = true;
                     const fl = 0.85 + Math.random() * 0.4;
@@ -2872,14 +3539,11 @@
                     turboLight.intensity = 0;
                 }
 
-                // Lunar dust plumes behind rear wheels
                 if (state.grounded && Math.abs(state.speed) > 7) {
                     const dustRate = isTurbo ? 3 : 1;
                     for (let k = 0; k < dustRate; k++) {
                         const side = k % 2 === 0 ? -1.4 : 1.4;
-                        const wx = state.pos.x - fwdX * 1.6 + rightX * side;
-                        const wz = state.pos.z - fwdZ * 1.6 + rightZ * side;
-                        spawnWheelDust(wx, groundY, wz, -fwdX * state.speed * 0.25, 0.8, -fwdZ * state.speed * 0.25);
+                        spawnDust(state.pos.x - fwdX * 1.6 + rightX * side, groundY, state.pos.z - fwdZ * 1.6 + rightZ * side, -fwdX * state.speed * 0.25, 0.8, -fwdZ * state.speed * 0.25);
                     }
                 }
 
@@ -2895,24 +3559,30 @@
                     camera.updateProjectionMatrix();
                 }
 
-                // Validate signs in exact canonical order
-                const now = clock.elapsedTime;
-                for (let i = state.currentIndex; i < signEntries.length; i++) {
-                    const entry = signEntries[i];
-                    const dist = Math.hypot(state.pos.x - entry.pos.x, state.pos.z - entry.pos.z);
-                    if (i === state.currentIndex) {
-                        if (dist < SIGN_VALIDATE_RADIUS) {
-                            validateCurrentBook(entry);
-                            break;
+                // Check Biblical Signs or Rocket Boarding Zone
+                if (state.phase === 'playing') {
+                    for (let i = state.currentIndex; i < signEntries.length; i++) {
+                        const entry = signEntries[i];
+                        const dist = Math.hypot(state.pos.x - entry.pos.x, state.pos.z - entry.pos.z);
+                        if (i === state.currentIndex) {
+                            if (dist < SIGN_VALIDATE_RADIUS) {
+                                validateCurrentBook(entry);
+                                break;
+                            }
+                        } else if (dist < SIGN_WRONG_RADIUS) {
+                            if (state.lastWrongSignIndex !== i || now - state.lastWrongTime > 4.0) {
+                                state.lastWrongSignIndex = i;
+                                state.lastWrongTime = now;
+                                state.errors++;
+                                audio.playWrongBuzz();
+                                showWarningToast(`⚠️ ${entry.book.name} n'est pas le suivant ! Trouvez le livre #${state.currentIndex + 1}`);
+                            }
                         }
-                    } else if (dist < SIGN_WRONG_RADIUS) {
-                        if (state.lastWrongSignIndex !== i || now - state.lastWrongTime > 4.0) {
-                            state.lastWrongSignIndex = i;
-                            state.lastWrongTime = now;
-                            state.errors++;
-                            audio.playWrongBuzz();
-                            showWarningToast(`⚠️ ${entry.book.name} n'est pas le suivant ! Trouvez le livre #${state.currentIndex + 1}`);
-                        }
+                    }
+                } else if (state.phase === 'rocket_return') {
+                    const distRocket = Math.hypot(state.pos.x - ROCKET_POS.x, state.pos.z - ROCKET_POS.z);
+                    if (distRocket < ROCKET_BOARD_RADIUS) {
+                        startRocketLiftoffCinematic();
                     }
                 }
             }
@@ -2940,7 +3610,7 @@
                         burstPos[i * 3 + 2] += burstVel[i].z * dt;
                         burstVel[i].y -= 3.2 * dt;
                     }
-                    burstMat.opacity = Math.max(0, burstTimer / 1.75);
+                    burstMat.opacity = Math.max(0, burstTimer / 1.65);
                     burstGeo.attributes.position.needsUpdate = true;
                     if (burstTimer <= 0) {
                         for (let i = 0; i < burstCount; i++) burstPos[i * 3 + 1] = -999;
@@ -2953,7 +3623,6 @@
                 const kmh = Math.round(Math.abs(state.speed) * 3.6);
                 elValSpeed.textContent = String(kmh);
                 elWrapSpeed.classList.toggle('turbo-speed', kmh > 82);
-
                 statusLed.visible = Math.sin(t * 5.0) > -0.2;
 
                 const camX = camera.position.x;
@@ -2969,7 +3638,17 @@
                     }
                 }
 
-                if (state.currentIndex < signEntries.length) {
+                if (state.phase === 'rocket_return') {
+                    rocketBeaconMat.opacity = 0.34 + Math.sin(t * 4.5) * 0.12;
+                    const dx = ROCKET_POS.x - state.pos.x;
+                    const dz = ROCKET_POS.z - state.pos.z;
+                    elRadarLabel.textContent = '🚀 Fusée';
+                    elRadarDist.textContent = `${Math.round(Math.hypot(dx, dz))} m`;
+                    const worldBearing = Math.atan2(dx, -dz);
+                    const camTotalYaw = state.heading + state.camYawOffset;
+                    elCompassArrow.style.transform = `rotate(${((worldBearing + camTotalYaw) * 180) / Math.PI}deg)`;
+                    elCompassArrow.style.opacity = '1';
+                } else if (state.currentIndex < signEntries.length) {
                     if (isRedHintActive()) {
                         const target = signEntries[state.currentIndex];
                         const dx = target.pos.x - state.pos.x;
@@ -2978,7 +3657,6 @@
                             ? `Indice (${Math.ceil(state.hintTimer)}s)`
                             : `Cible #${state.currentIndex + 1}`;
                         elRadarDist.textContent = `${Math.round(Math.hypot(dx, dz))} m`;
-
                         const worldBearing = Math.atan2(dx, -dz);
                         const camTotalYaw = state.heading + state.camYawOffset;
                         elCompassArrow.style.transform = `rotate(${((worldBearing + camTotalYaw) * 180) / Math.PI}deg)`;
@@ -2988,10 +3666,6 @@
                         elRadarDist.textContent = 'Sans indice';
                         elCompassArrow.style.opacity = '0.18';
                     }
-                } else {
-                    elRadarLabel.textContent = 'Parcours';
-                    elRadarDist.textContent = 'Terminé ✓';
-                    elCompassArrow.style.opacity = '0.2';
                 }
             }
 
@@ -3003,24 +3677,29 @@
                 earthMesh.rotation.y += dt * 0.014;
                 cloudMesh.rotation.y += dt * 0.021;
 
-                if (state.victoryActive) {
-                    state.victoryTime += dt;
-                    if (state.victoryTime > 1.5 && burstTimer <= 0.1) {
-                        triggerBurst(new THREE.Vector3(
-                            state.pos.x + (Math.random() - 0.5) * 14,
-                            state.pos.y + 4,
-                            state.pos.z + (Math.random() - 0.5) * 14
-                        ), Math.random() > 0.5 ? 0xfcd34d : 0x34d399);
-                    }
-                    if (state.victoryTime > 3.0 && !modalVictory.classList.contains('open')) {
-                        modalVictory.classList.add('open');
-                    }
-                    const orbAng = state.heading + state.victoryTime * 0.55;
-                    camera.position.set(state.pos.x + Math.sin(orbAng) * 18, state.pos.y + 6.5, state.pos.z + Math.cos(orbAng) * 18);
-                    camera.lookAt(state.pos.x, state.pos.y + 2.2, state.pos.z);
+                // Keep dynamic shadow frustum centered on the rover (or rocket during intro/liftoff)
+                const focusTarget = (state.phase === 'liftoff' || state.phase === 'victory') ? rocketGroup.position : state.pos;
+                sunLight.position.set(focusTarget.x + 85, focusTarget.y + 72, focusTarget.z + 58);
+                sunLight.target.position.copy(focusTarget);
+
+                if (state.phase === 'intro' || state.phase === 'config') {
+                    // Slow cinematic pan over lunar landscape, Tintin rocket & Earth in the sky
+                    const panAng = t * 0.055;
+                    camera.position.set(
+                        Math.sin(panAng) * 58 + 20,
+                        22 + Math.sin(t * 0.15) * 3,
+                        Math.cos(panAng) * 58 + 30
+                    );
+                    camera.lookAt(ROCKET_POS.x * 0.35, 28, ROCKET_POS.z * 0.55);
+                } else if (state.phase === 'liftoff') {
+                    updateRocketLiftoffCinematic(dt);
                     updateParticles(dt);
+                } else if (state.phase === 'victory') {
+                    rocketGroup.rotation.y += dt * 0.25;
                 } else {
-                    if (!state.paused) updateRoverPhysics(dt);
+                    if ((state.phase === 'playing' || state.phase === 'rocket_return') && !state.paused) {
+                        updateRoverPhysics(dt);
+                    }
                     updateParticles(dt);
 
                     roverGroup.position.copy(state.pos);
@@ -3028,17 +3707,23 @@
                     roverBody.position.y = -state.suspensionDip;
                     roverBody.rotation.set(state.pitch, 0, state.roll);
 
-                    roverShadow.position.set(state.pos.x, getTerrainHeight(state.pos.x, state.pos.z) + 0.12, state.pos.z);
-
                     state.camDist += (state.targetCamDist - state.camDist) * Math.min(1, dt * 8);
                     const totalYaw = state.heading + state.camYawOffset;
                     const hDist = Math.cos(state.camPitch) * state.camDist;
-                    const camX = state.pos.x + Math.sin(totalYaw) * hDist;
-                    const camZ = state.pos.z + Math.cos(totalYaw) * hDist;
+                    let camX = state.pos.x + Math.sin(totalYaw) * hDist;
+                    let camZ = state.pos.z + Math.cos(totalYaw) * hDist;
                     let camY = state.pos.y + Math.sin(state.camPitch) * state.camDist + 2.4;
 
                     const camGround = getTerrainHeight(camX, camZ);
                     if (camY < camGround + 1.8) camY = camGround + 1.8;
+
+                    if (state.shakeTime > 0) {
+                        state.shakeTime = Math.max(0, state.shakeTime - dt);
+                        const s = state.shakeTime * 1.6;
+                        camX += (Math.random() - 0.5) * s;
+                        camY += (Math.random() - 0.5) * s;
+                        camZ += (Math.random() - 0.5) * s;
+                    }
 
                     camera.position.set(camX, camY, camZ);
                     camera.lookAt(state.pos.x, state.pos.y + 1.9, state.pos.z);
@@ -3049,7 +3734,7 @@
             }
 
             /* =========================================================================
-               14. FULL HORIZONTAL & VERTICAL RESPONSIVE RESIZE
+               16. RESPONSIVE RESIZE (HORIZONTAL & VERTICAL)
                ========================================================================= */
             function onResize() {
                 const w = window.innerWidth;
@@ -3059,7 +3744,7 @@
                 state.baseFov = aspect < 1 ? 66 : 54;
                 camera.fov = state.baseFov;
                 camera.updateProjectionMatrix();
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.2));
+                renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.0));
                 renderer.setSize(w, h);
             }
 
@@ -3069,15 +3754,19 @@
                 setTimeout(onResize, 350);
             });
 
-            // Initialize background scene behind start modal
-            state.books = getBookListForMode('full');
-            buildMapAndSigns(null);
+            // Initialize 3D scene immediately for the Star Wars intro background
+            state.books = getBookListForMode('quick');
+            buildMapSignsAndRocks();
             state.pos.set(0, getTerrainHeight(0, 0), 0);
-            updateAssistUI();
-            updateTargetPillUI();
-            updateOrderModalUI();
+            roverGroup.position.copy(state.pos);
+            updateConfigSelectionUI();
             onResize();
             animate();
+
+            // Automatically open configuration modal when the Star Wars crawl finishes
+            state.introAutoTimer = setTimeout(() => {
+                if (state.phase === 'intro') openConfigModal();
+            }, 24500);
         };
     </script>
 </body>
