@@ -39,7 +39,7 @@
             width: 100dvw;
             height: 100dvh;
             overflow: hidden;
-            background-color: #000004;
+            background-color: #000003;
             font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, sans-serif;
             color: var(--text);
             touch-action: none;
@@ -79,7 +79,7 @@
             align-items: center;
             justify-content: flex-end;
             overflow: hidden;
-            background: linear-gradient(180deg, rgba(0,0,6,0.22) 0%, rgba(0,0,8,0.12) 45%, rgba(0,0,10,0.68) 100%);
+            background: linear-gradient(180deg, rgba(0,0,5,0.18) 0%, rgba(0,0,8,0.08) 45%, rgba(0,0,10,0.68) 100%);
             transition: opacity 0.6s ease;
         }
 
@@ -106,7 +106,7 @@
             transform-origin: 50% 100%;
             color: #facc15;
             text-align: center;
-            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9), 0 0 24px rgba(250, 204, 21, 0.35);
+            text-shadow: 0 2px 14px rgba(0, 0, 0, 0.92), 0 0 24px rgba(250, 204, 21, 0.35);
             animation: starWarsCrawl 22s linear forwards;
         }
 
@@ -137,17 +137,11 @@
             text-align-last: center;
         }
 
-        .crawl-body p {
-            margin-bottom: 22px;
-        }
+        .crawl-body p { margin-bottom: 22px; }
 
         @keyframes starWarsCrawl {
-            0% {
-                transform: translateX(-50%) rotateX(24deg) translateY(72vh) translateZ(0px);
-            }
-            100% {
-                transform: translateX(-50%) rotateX(24deg) translateY(-165vh) translateZ(-260px);
-            }
+            0% { transform: translateX(-50%) rotateX(24deg) translateY(72vh) translateZ(0px); }
+            100% { transform: translateX(-50%) rotateX(24deg) translateY(-165vh) translateZ(-260px); }
         }
 
         #btn-skip-intro {
@@ -156,8 +150,8 @@
             margin-bottom: calc(22px + var(--safe-bottom));
             padding: 12px 26px;
             border-radius: 999px;
-            background: rgba(10, 16, 30, 0.82);
-            border: 1.5px solid rgba(250, 204, 21, 0.7);
+            background: rgba(10, 16, 30, 0.84);
+            border: 1.5px solid rgba(250, 204, 21, 0.72);
             color: #fef08a;
             font-size: 14px;
             font-weight: 800;
@@ -167,12 +161,10 @@
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
             box-shadow: 0 10px 28px rgba(0, 0, 0, 0.6), 0 0 20px rgba(250, 204, 21, 0.2);
-            transition: transform 0.12s ease, background 0.15s ease;
+            transition: transform 0.12s ease;
         }
 
-        #btn-skip-intro:active {
-            transform: scale(0.95);
-        }
+        #btn-skip-intro:active { transform: scale(0.95); }
 
         /* ================= 3, 2, 1, GO COUNTDOWN ================= */
         #countdown-overlay {
@@ -186,9 +178,7 @@
             background: radial-gradient(circle, rgba(2, 6, 18, 0.35), rgba(2, 6, 18, 0.05));
         }
 
-        #countdown-overlay.visible {
-            display: flex;
-        }
+        #countdown-overlay.visible { display: flex; }
 
         #countdown-text {
             font-size: clamp(78px, 18vw, 150px);
@@ -200,10 +190,7 @@
             opacity: 0;
         }
 
-        #countdown-text.pop {
-            animation: countPop 0.88s cubic-bezier(0.2, 0.85, 0.3, 1.1) forwards;
-        }
-
+        #countdown-text.pop { animation: countPop 0.88s cubic-bezier(0.2, 0.85, 0.3, 1.1) forwards; }
         #countdown-text.go {
             color: #34d399;
             text-shadow: 0 0 45px rgba(52, 211, 153, 0.9), 0 10px 30px rgba(0, 0, 0, 0.8);
@@ -253,12 +240,7 @@
             pointer-events: auto;
         }
 
-        .metric {
-            display: flex;
-            flex-direction: column;
-            min-width: 46px;
-        }
-
+        .metric { display: flex; flex-direction: column; min-width: 46px; }
         .metric-label {
             font-size: 8px;
             font-weight: 700;
@@ -267,7 +249,6 @@
             color: var(--muted);
             line-height: 1.1;
         }
-
         .metric-value {
             font-size: 13.5px;
             font-weight: 800;
@@ -275,13 +256,7 @@
             color: #f8fafc;
             line-height: 1.2;
         }
-
-        .metric-unit {
-            font-size: 9px;
-            font-weight: 600;
-            color: var(--muted);
-            margin-left: 2px;
-        }
+        .metric-unit { font-size: 9px; font-weight: 600; color: var(--muted); margin-left: 2px; }
 
         /* Target Book & Red Radar Widget */
         .radar-widget {
@@ -289,8 +264,8 @@
             align-items: center;
             gap: 9px;
             padding: 6px 12px;
-            background: rgba(24, 10, 14, 0.78);
-            border: 1.5px solid rgba(239, 68, 68, 0.55);
+            background: rgba(24, 10, 14, 0.8);
+            border: 1.5px solid rgba(239, 68, 68, 0.58);
             border-radius: 14px;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
@@ -301,7 +276,7 @@
 
         .radar-widget.rocket-mode {
             background: rgba(28, 18, 8, 0.84);
-            border-color: rgba(245, 185, 66, 0.75);
+            border-color: rgba(245, 185, 66, 0.78);
             box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 20px rgba(245, 185, 66, 0.28);
         }
 
@@ -339,12 +314,7 @@
             filter: drop-shadow(0 0 6px rgba(245, 185, 66, 0.95));
         }
 
-        .radar-info {
-            display: flex;
-            flex-direction: column;
-            min-width: 112px;
-        }
-
+        .radar-info { display: flex; flex-direction: column; min-width: 112px; }
         .radar-label {
             font-size: 8.5px;
             font-weight: 800;
@@ -352,34 +322,11 @@
             text-transform: uppercase;
             color: #fca5a5;
         }
-
-        .radar-widget.rocket-mode .radar-label {
-            color: #fde68a;
-        }
-
-        .radar-target-row {
-            display: flex;
-            align-items: baseline;
-            gap: 6px;
-        }
-
-        .radar-book {
-            font-size: 13.5px;
-            font-weight: 800;
-            color: #ffffff;
-            white-space: nowrap;
-        }
-
-        .radar-dist {
-            font-size: 11.5px;
-            font-weight: 700;
-            font-variant-numeric: tabular-nums;
-            color: #fca5a5;
-        }
-
-        .radar-widget.rocket-mode .radar-dist {
-            color: #fcd34d;
-        }
+        .radar-widget.rocket-mode .radar-label { color: #fde68a; }
+        .radar-target-row { display: flex; align-items: baseline; gap: 6px; }
+        .radar-book { font-size: 13.5px; font-weight: 800; color: #ffffff; white-space: nowrap; }
+        .radar-dist { font-size: 11.5px; font-weight: 700; font-variant-numeric: tabular-nums; color: #fca5a5; }
+        .radar-widget.rocket-mode .radar-dist { color: #fcd34d; }
 
         .mini-eye-btn {
             background: rgba(255, 255, 255, 0.08);
@@ -396,12 +343,7 @@
             flex-shrink: 0;
         }
 
-        .hud-actions {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            pointer-events: auto;
-        }
+        .hud-actions { display: flex; align-items: center; gap: 6px; pointer-events: auto; }
 
         .hud-btn {
             background: var(--hud-bg);
@@ -425,26 +367,19 @@
         }
 
         .hud-btn:active { transform: scale(0.94); }
-
         .hud-btn.books-btn {
             background: linear-gradient(135deg, rgba(245, 185, 66, 0.22), rgba(180, 120, 20, 0.28));
             border-color: rgba(245, 185, 66, 0.55);
             color: #fef3c7;
         }
-
         .hud-btn.hint-btn {
             background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(153, 27, 27, 0.34));
             border-color: rgba(248, 113, 113, 0.6);
             color: #fee2e2;
             display: none;
         }
-
         .hud-btn.hint-btn.visible { display: inline-flex; }
-
-        .hud-btn.active {
-            border-color: rgba(56, 189, 248, 0.7);
-            color: #7dd3fc;
-        }
+        .hud-btn.active { border-color: rgba(56, 189, 248, 0.72); color: #7dd3fc; }
 
         /* ================= FEEDBACK BANNERS ================= */
         #feedback-banner {
@@ -475,17 +410,12 @@
             gap: 8px;
         }
 
-        #feedback-banner.visible {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
+        #feedback-banner.visible { opacity: 1; transform: translateX(-50%) translateY(0); }
         #feedback-banner.warn {
             background: linear-gradient(135deg, rgba(48, 14, 18, 0.94), rgba(32, 10, 14, 0.95));
             border-color: rgba(248, 113, 113, 0.78);
             color: #fee2e2;
         }
-
         #feedback-banner.gold {
             background: linear-gradient(135deg, rgba(42, 28, 8, 0.94), rgba(28, 18, 6, 0.95));
             border-color: rgba(245, 185, 66, 0.8);
@@ -586,13 +516,7 @@
             box-shadow: inset 0 0 22px rgba(56, 189, 248, 0.22), 0 0 20px rgba(56, 189, 248, 0.3);
         }
 
-        .action-btn-wrap {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 5px;
-            pointer-events: auto;
-        }
+        .action-btn-wrap { display: flex; flex-direction: column; align-items: center; gap: 5px; pointer-events: auto; }
 
         .round-ctrl-btn {
             border-radius: 50%;
@@ -616,7 +540,6 @@
             color: #e0f2fe;
             box-shadow: 0 8px 22px rgba(0, 0, 0, 0.52);
         }
-
         #btn-jump.active {
             transform: scale(0.92);
             background: radial-gradient(circle at 35% 30%, rgba(125, 211, 252, 0.85), rgba(2, 132, 199, 0.92));
@@ -631,7 +554,6 @@
             color: #fef3c7;
             box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.28), 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 18px rgba(245, 158, 11, 0.25);
         }
-
         #btn-turbo.active {
             transform: scale(0.93);
             background: radial-gradient(circle at 35% 30%, rgba(253, 224, 71, 0.9), rgba(217, 119, 6, 0.96));
@@ -721,11 +643,7 @@
             margin-top: 2px;
         }
 
-        .choice-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 9px;
-        }
+        .choice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
 
         .choice-btn {
             background: rgba(15, 23, 42, 0.72);
@@ -750,12 +668,7 @@
             gap: 6px;
         }
 
-        .choice-btn small {
-            font-size: 11px;
-            color: #94a3b8;
-            line-height: 1.35;
-        }
-
+        .choice-btn small { font-size: 11px; color: #94a3b8; line-height: 1.35; }
         .choice-pill {
             font-size: 10px;
             padding: 2px 7px;
@@ -781,13 +694,7 @@
         .choice-btn.selected strong { color: #fde68a; }
         .choice-btn.selected-red strong { color: #fca5a5; }
 
-        /* BIG START BUTTON */
-        .start-cta-row {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: 4px;
-        }
+        .start-cta-row { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
 
         #btn-big-start {
             width: 100%;
@@ -804,21 +711,13 @@
             box-shadow: 0 12px 30px rgba(16, 185, 129, 0.35), 0 0 24px rgba(56, 189, 248, 0.25);
             transition: transform 0.12s ease, box-shadow 0.15s ease;
         }
-
         #btn-big-start:hover {
             transform: translateY(-2px);
             box-shadow: 0 16px 36px rgba(16, 185, 129, 0.45), 0 0 30px rgba(56, 189, 248, 0.35);
         }
-
         #btn-big-start:active { transform: scale(0.97); }
 
-        .secondary-start-row {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
+        .secondary-start-row { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
         .ghost-btn {
             padding: 8px 14px;
             border-radius: 10px;
@@ -849,20 +748,8 @@
             gap: 10px;
             flex-shrink: 0;
         }
-
-        .modal-title-group {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .modal-header h2 {
-            font-size: 15.5px;
-            font-weight: 800;
-            color: #f8fafc;
-        }
-
+        .modal-title-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .modal-header h2 { font-size: 15.5px; font-weight: 800; color: #f8fafc; }
         .progress-pill {
             background: rgba(52, 211, 153, 0.16);
             border: 1px solid rgba(52, 211, 153, 0.45);
@@ -872,7 +759,6 @@
             font-size: 11.5px;
             font-weight: 700;
         }
-
         .close-btn {
             width: 34px;
             height: 34px;
@@ -890,20 +776,8 @@
         }
 
         .progress-bar-wrap { padding: 10px 16px 8px; flex-shrink: 0; }
-        .progress-track {
-            width: 100%;
-            height: 8px;
-            background: rgba(148, 163, 184, 0.18);
-            border-radius: 999px;
-            overflow: hidden;
-        }
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #ef4444, #f5b942, #34d399);
-            border-radius: 999px;
-            transition: width 0.35s ease;
-        }
+        .progress-track { width: 100%; height: 8px; background: rgba(148, 163, 184, 0.18); border-radius: 999px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ef4444, #f5b942, #34d399); border-radius: 999px; transition: width 0.35s ease; }
 
         .tabs-row {
             display: flex;
@@ -914,7 +788,6 @@
             gap: 8px;
             flex-shrink: 0;
         }
-
         .tab-buttons { display: flex; gap: 5px; flex-wrap: wrap; }
         .tab-btn {
             padding: 6px 10px;
@@ -926,11 +799,7 @@
             font-weight: 700;
             cursor: pointer;
         }
-        .tab-btn.active {
-            background: rgba(56, 189, 248, 0.2);
-            border-color: rgba(56, 189, 248, 0.6);
-            color: #e0f2fe;
-        }
+        .tab-btn.active { background: rgba(56, 189, 248, 0.2); border-color: rgba(56, 189, 248, 0.6); color: #e0f2fe; }
 
         .modal-controls-inline { display: flex; gap: 6px; flex-wrap: wrap; }
         .small-action-btn {
@@ -943,25 +812,10 @@
             font-weight: 700;
             cursor: pointer;
         }
-        .small-action-btn.danger {
-            border-color: rgba(248, 113, 113, 0.45);
-            color: #fca5a5;
-        }
+        .small-action-btn.danger { border-color: rgba(248, 113, 113, 0.45); color: #fca5a5; }
 
-        .books-scroll {
-            padding: 4px 16px 16px;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-            flex: 1;
-            touch-action: pan-y;
-        }
-
-        .books-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(134px, 1fr));
-            gap: 7px;
-        }
-
+        .books-scroll { padding: 4px 16px 16px; overflow-y: auto; -webkit-overflow-scrolling: touch; flex: 1; touch-action: pan-y; }
+        .books-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(134px, 1fr)); gap: 7px; }
         .book-item {
             padding: 7px 9px;
             border-radius: 10px;
@@ -975,25 +829,17 @@
             justify-content: space-between;
             gap: 6px;
         }
-
         .book-item.found {
             background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(245, 185, 66, 0.14));
             border-color: rgba(52, 211, 153, 0.55);
             color: #ecfdf5;
         }
-
         .book-item.current {
             background: linear-gradient(135deg, rgba(239, 68, 68, 0.28), rgba(153, 27, 27, 0.24));
             border-color: rgba(248, 113, 113, 0.75);
             color: #fef2f2;
         }
-
-        .book-num {
-            font-size: 10px;
-            opacity: 0.7;
-            margin-right: 4px;
-            font-variant-numeric: tabular-nums;
-        }
+        .book-num { font-size: 10px; opacity: 0.7; margin-right: 4px; font-variant-numeric: tabular-nums; }
 
         /* Cinematic Caption & Victory */
         #cinematic-caption {
@@ -1018,25 +864,10 @@
             text-align: center;
             max-width: calc(100vw - 24px);
         }
-
         #cinematic-caption.visible { opacity: 1; }
 
-        .victory-card {
-            max-width: 560px;
-            padding: 22px;
-            text-align: center;
-            gap: 13px;
-            overflow-y: auto;
-        }
-
-        .victory-stats {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin: 2px 0;
-        }
-
+        .victory-card { max-width: 560px; padding: 22px; text-align: center; gap: 13px; overflow-y: auto; }
+        .victory-stats { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: 2px 0; }
         .v-stat {
             background: rgba(15, 23, 42, 0.74);
             border: 1px solid rgba(148, 185, 255, 0.24);
@@ -1046,30 +877,9 @@
             flex: 1 1 112px;
             max-width: 165px;
         }
-
-        .v-stat-label {
-            font-size: 9.5px;
-            text-transform: uppercase;
-            letter-spacing: 0.08em;
-            color: var(--muted);
-            font-weight: 700;
-        }
-
-        .v-stat-val {
-            font-size: 19px;
-            font-weight: 900;
-            color: #fcd34d;
-            margin-top: 2px;
-        }
-
-        .victory-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 9px;
-            margin-top: 4px;
-        }
-
+        .v-stat-label { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 700; }
+        .v-stat-val { font-size: 19px; font-weight: 900; color: #fcd34d; margin-top: 2px; }
+        .victory-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; margin-top: 4px; }
         .v-btn {
             padding: 10px 15px;
             border-radius: 12px;
@@ -1080,15 +890,8 @@
             background: rgba(30, 41, 59, 0.85);
             color: #f8fafc;
         }
-        .v-btn.primary {
-            background: linear-gradient(135deg, #0284c7, #2563eb);
-            border-color: rgba(125, 211, 252, 0.65);
-        }
-        .v-btn.gold {
-            background: linear-gradient(135deg, #d97706, #b45309);
-            border-color: rgba(253, 230, 138, 0.6);
-            color: #fffbeb;
-        }
+        .v-btn.primary { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: rgba(125, 211, 252, 0.65); }
+        .v-btn.gold { background: linear-gradient(135deg, #d97706, #b45309); border-color: rgba(253, 230, 138, 0.6); color: #fffbeb; }
 
         /* ================= RESPONSIVE PORTRAIT & COMPACT LANDSCAPE ================= */
         @media (orientation: portrait), (max-width: 720px) {
@@ -1157,6 +960,9 @@
                     <span class="metric-value"><span id="val-order">1</span><span class="metric-unit" id="val-order-max">/66</span></span>
                 </div>
             </div>
+            <button id="btn-lights" class="hud-btn active" aria-label="Phares du rover" title="Phares ON/OFF">
+                <span>🔦</span>
+            </button>
             <button id="btn-sound" class="hud-btn" aria-label="Son" title="Son ON/OFF">
                 <span id="sound-icon">🔇</span>
             </button>
@@ -1235,7 +1041,7 @@
     <!-- Mission Configuration Modal -->
     <div id="modal-start" class="modal-backdrop">
         <div class="modal-card start-card">
-            <span class="start-badge">Mission Lunaire 3D</span>
+            <span class="start-badge">Mission Lunaire 3D • Édition Réaliste</span>
             <h1>Rover Lunaire : Mission Biblique</h1>
             <p>Retrouvez les livres de la Bible dans l'ordre exact en évitant les rochers lunaires, puis rejoignez la fusée rouge et blanche pour décoller vers la Terre.</p>
 
@@ -1375,21 +1181,22 @@
             ];
             const QUICK_BOOKS = ALL_BOOKS.filter(b => QUICK_NAMES.includes(b.name));
 
-            const STORAGE_KEY = 'rover_lunaire_mission_biblique_v3';
+            const STORAGE_KEY = 'rover_lunaire_mission_biblique_v4';
 
             /* =========================================================================
                2. CONSTANTS & GAME STATE
                ========================================================================= */
             const TERRAIN_SIZE = 920;
             const TERRAIN_HALF = TERRAIN_SIZE / 2;
-            const LUNAR_GRAVITY = 3.8;        // Snappy lunar jump feel
-            const MAX_SPEED = 29;             // m/s (~104 km/h)
-            const TURBO_SPEED = 45;           // m/s (~162 km/h)
+            const LUNAR_GRAVITY = 3.8;
+            const MAX_SPEED = 29;
+            const TURBO_SPEED = 45;
             const ROVER_RADIUS = 2.05;
             const SIGN_TRIGGER_RADIUS = 8.8;
             const ROCKET_POS_XZ = new THREE.Vector2(0, -108);
             const ROCKET_TRIGGER_RADIUS = 12.5;
             const EARTH_BASE_POS = new THREE.Vector3(-280, 215, -560);
+            const SUN_DIR = new THREE.Vector3(88, 62, 54).normalize();
 
             const state = {
                 phase: 'intro',        // 'intro' | 'menu' | 'countdown' | 'playing' | 'cinematic' | 'victory'
@@ -1408,12 +1215,13 @@
                 // Rover Physics
                 pos: new THREE.Vector3(0, 0, 0),
                 vel: new THREE.Vector3(0, 0, 0),
-                heading: Math.PI, // Facing -Z (towards Earth & Rocket)
+                heading: Math.PI,
                 forwardSpeed: 0,
                 grounded: true,
                 wheelSpin: 0,
                 steerAngle: 0,
                 shakeTime: 0,
+                headlightsOn: true,
 
                 // Inputs
                 joy: { x: 0, y: 0 },
@@ -1442,7 +1250,7 @@
                ========================================================================= */
             const CRATERS = [
                 { x: 0,    z: 0,    r: 24, d: 0.35, rim: 0.15 },
-                { x: 0,    z: -108, r: 28, d: 0.3,  rim: 0.2  }, // Flat pad for Tintin rocket
+                { x: 0,    z: -108, r: 28, d: 0.3,  rim: 0.2  },
                 { x: 95,   z: -80,  r: 44, d: 5.5,  rim: 1.9  },
                 { x: -110, z: -65,  r: 38, d: 4.8,  rim: 1.6  },
                 { x: 85,   z: 105,  r: 48, d: 5.8,  rim: 2.0  },
@@ -1462,24 +1270,17 @@
             ];
 
             function getTerrainHeight(x, z) {
-                // Smooth gentle hills + craters, flattened gently near launch pad & rocket pad
                 let h =
                     Math.sin(x * 0.013) * Math.cos(z * 0.012) * 3.8 +
                     Math.sin(x * 0.032 + 1.1) * Math.sin(z * 0.029 + 0.6) * 1.45 +
-                    Math.cos((x - z) * 0.058) * 0.35;
+                    Math.cos((x - z) * 0.058) * 0.35 +
+                    Math.sin(x * 0.11 + z * 0.09) * 0.12;
 
-                // Flatten Rocket pad zone cleanly
                 const dRocket = Math.hypot(x - ROCKET_POS_XZ.x, z - ROCKET_POS_XZ.y);
-                if (dRocket < 26) {
-                    const f = THREE.MathUtils.smoothstep(dRocket, 12, 26);
-                    h *= f;
-                }
-                // Flatten Rover spawn zone gently
+                if (dRocket < 26) h *= THREE.MathUtils.smoothstep(dRocket, 12, 26);
+
                 const dSpawn = Math.hypot(x, z);
-                if (dSpawn < 18) {
-                    const f = THREE.MathUtils.smoothstep(dSpawn, 8, 18);
-                    h *= f;
-                }
+                if (dSpawn < 18) h *= THREE.MathUtils.smoothstep(dSpawn, 8, 18);
 
                 for (let i = 0; i < CRATERS.length; i++) {
                     const c = CRATERS[i];
@@ -1510,186 +1311,448 @@
             }
 
             /* =========================================================================
-               4. THREE.JS SCENE, RENDERER & OPTIMIZED SHADOWS
+               4. THREE.JS SCENE, RENDERER, PMREM ENVIRONMENT & DYNAMIC SHADOWS
                ========================================================================= */
             const container = document.getElementById('game-container');
             const scene = new THREE.Scene();
-            scene.background = new THREE.Color(0x000004);
-            scene.fog = new THREE.FogExp2(0x03050a, 0.00125);
+            scene.background = new THREE.Color(0x000003);
+            // Subtle distant horizon fade without hiding crisp Apollo vacuum contrast
+            scene.fog = new THREE.FogExp2(0x020306, 0.00088);
 
             const initialAspect = window.innerWidth / Math.max(1, window.innerHeight);
-            const camera = new THREE.PerspectiveCamera(initialAspect < 1 ? 66 : 54, initialAspect, 0.25, 3200);
+            const camera = new THREE.PerspectiveCamera(initialAspect < 1 ? 66 : 54, initialAspect, 0.25, 3400);
 
             const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
             renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2.0));
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.outputEncoding = THREE.sRGBEncoding;
             renderer.toneMapping = THREE.ACESFilmicToneMapping;
-            renderer.toneMappingExposure = 1.08;
+            renderer.toneMappingExposure = 1.06;
             renderer.shadowMap.enabled = true;
             renderer.shadowMap.type = THREE.PCFSoftShadowMap;
             container.appendChild(renderer.domElement);
 
-            // Anisotropy cap (optimized for mobile + desktop sharpness)
             const MAX_ANISO = Math.min(renderer.capabilities.getMaxAnisotropy() || 1, 8);
-            const isMobileOrTouch = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent) || (navigator.maxTouchPoints && navigator.maxTouchPoints > 1);
 
-            // Lighting + Dynamic Rover-Following Shadow Frustum
-            const hemiLight = new THREE.HemisphereLight(0xa3c9ff, 0x161922, 0.34);
+            // Procedural PBR Environment Map (Sun + Earthshine + Lunar Ground Bounce)
+            (function buildSpaceEnvironment() {
+                const pmrem = new THREE.PMREMGenerator(renderer);
+                pmrem.compileEquirectangularShader();
+                const envScene = new THREE.Scene();
+                envScene.background = new THREE.Color(0x02040a);
+
+                // Bright Sun reflection hotspot
+                const envSun = new THREE.Mesh(
+                    new THREE.SphereGeometry(4, 16, 16),
+                    new THREE.MeshBasicMaterial({ color: new THREE.Color(6.0, 5.7, 5.2) })
+                );
+                envSun.position.copy(SUN_DIR).multiplyScalar(28);
+                envScene.add(envSun);
+
+                // Soft blue Earthshine reflection
+                const envEarth = new THREE.Mesh(
+                    new THREE.SphereGeometry(7, 16, 16),
+                    new THREE.MeshBasicMaterial({ color: new THREE.Color(0.55, 1.05, 1.9) })
+                );
+                envEarth.position.copy(EARTH_BASE_POS).normalize().multiplyScalar(26);
+                envScene.add(envEarth);
+
+                // Subtle dusty grey lunar regolith bounce underneath
+                const envFloor = new THREE.Mesh(
+                    new THREE.PlaneGeometry(80, 80),
+                    new THREE.MeshBasicMaterial({ color: 0x22242a })
+                );
+                envFloor.rotation.x = -Math.PI / 2;
+                envFloor.position.y = -12;
+                envScene.add(envFloor);
+
+                const envRT = pmrem.fromScene(envScene, 0.04);
+                scene.environment = envRT.texture;
+                pmrem.dispose();
+            })();
+
+            // Authentic Harsh Lunar Sunlight + Subtle Blue Earthshine
+            const hemiLight = new THREE.HemisphereLight(0x8bb8ff, 0x16181e, 0.24);
             scene.add(hemiLight);
 
-            const sunLight = new THREE.DirectionalLight(0xfff5e4, 1.95);
+            const sunLight = new THREE.DirectionalLight(0xfff6ea, 2.35);
             sunLight.castShadow = true;
-            const SHADOW_MAP_SIZE = isMobileOrTouch ? 2048 : 2048;
-            const SHADOW_HALF_EXTENT = 56;
+            const SHADOW_MAP_SIZE = 2048;
+            const SHADOW_HALF_EXTENT = 54;
             sunLight.shadow.mapSize.set(SHADOW_MAP_SIZE, SHADOW_MAP_SIZE);
             sunLight.shadow.normalBias = 0.04;
-            sunLight.shadow.bias = -0.0003;
+            sunLight.shadow.bias = -0.00025;
             sunLight.shadow.camera.near = 10;
             sunLight.shadow.camera.far = 260;
             sunLight.shadow.camera.left = -SHADOW_HALF_EXTENT;
             sunLight.shadow.camera.right = SHADOW_HALF_EXTENT;
             sunLight.shadow.camera.top = SHADOW_HALF_EXTENT;
             sunLight.shadow.camera.bottom = -SHADOW_HALF_EXTENT;
-            sunLight.position.set(85, 76, 58);
+            sunLight.position.copy(SUN_DIR).multiplyScalar(115);
             scene.add(sunLight);
             scene.add(sunLight.target);
 
-            const earthFill = new THREE.DirectionalLight(0x5da9ff, 0.38);
+            const earthFill = new THREE.DirectionalLight(0x4f9aff, 0.34);
             earthFill.position.copy(EARTH_BASE_POS).normalize().multiplyScalar(150);
             scene.add(earthFill);
 
             /* =========================================================================
-               5. PROCEDURAL TEXTURES (ANISOTROPY & 1.5x CRISP SIGNS)
+               5. PROCEDURAL PBR TEXTURES (NORMAL MAPS, ROUGHNESS, KAPTON, EARTH)
                ========================================================================= */
-            function createLunarRegolithTextures() {
+            // Convert grayscale height array into a real tangent-space Normal Map CanvasTexture
+            function heightFieldToNormalTexture(heightData, size, strength, repeat) {
+                const canvas = document.createElement('canvas');
+                canvas.width = canvas.height = size;
+                const ctx = canvas.getContext('2d');
+                const img = ctx.createImageData(size, size);
+                const d = img.data;
+
+                for (let y = 0; y < size; y++) {
+                    const yUp = (y - 1 + size) & (size - 1);
+                    const yDn = (y + 1) & (size - 1);
+                    for (let x = 0; x < size; x++) {
+                        const xLt = (x - 1 + size) & (size - 1);
+                        const xRt = (x + 1) & (size - 1);
+
+                        const hL = heightData[y * size + xLt];
+                        const hR = heightData[y * size + xRt];
+                        const hU = heightData[yUp * size + x];
+                        const hD = heightData[yDn * size + x];
+
+                        let nx = (hL - hR) * strength;
+                        let ny = (hU - hD) * strength;
+                        let nz = 1.0;
+                        const invLen = 1 / Math.sqrt(nx * nx + ny * ny + nz * nz);
+                        nx *= invLen; ny *= invLen; nz *= invLen;
+
+                        const idx = (y * size + x) * 4;
+                        d[idx]     = Math.round((nx * 0.5 + 0.5) * 255);
+                        d[idx + 1] = Math.round((ny * 0.5 + 0.5) * 255);
+                        d[idx + 2] = Math.round((nz * 0.5 + 0.5) * 255);
+                        d[idx + 3] = 255;
+                    }
+                }
+                ctx.putImageData(img, 0, 0);
+                const tex = new THREE.CanvasTexture(canvas);
+                tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+                if (repeat) tex.repeat.set(repeat, repeat);
+                tex.anisotropy = MAX_ANISO;
+                return tex;
+            }
+
+            // Realistic Lunar Regolith: Albedo + Tangent Normal Map + Roughness Map
+            function createLunarRegolithPBR() {
                 const size = 512;
-                const cA = document.createElement('canvas');
-                const cB = document.createElement('canvas');
-                cA.width = cB.width = size;
-                cA.height = cB.height = size;
-                const ctxA = cA.getContext('2d');
-                const ctxB = cB.getContext('2d');
+                const height = new Float32Array(size * size);
 
-                ctxA.fillStyle = '#7c8087';
-                ctxA.fillRect(0, 0, size, size);
-                ctxB.fillStyle = '#808080';
-                ctxB.fillRect(0, 0, size, size);
-
-                for (let i = 0; i < 12000; i++) {
-                    const x = Math.random() * size;
-                    const y = Math.random() * size;
-                    const s = 1 + Math.random() * 2.4;
-                    const v = 90 + Math.floor(Math.random() * 72);
-                    ctxA.fillStyle = `rgba(${v},${v},${v + 3},0.36)`;
-                    ctxA.fillRect(x, y, s, s);
-                    const bv = 64 + Math.floor(Math.random() * 128);
-                    ctxB.fillStyle = `rgba(${bv},${bv},${bv},0.48)`;
-                    ctxB.fillRect(x, y, s, s);
+                // Base fine gritty regolith grain
+                for (let i = 0; i < size * size; i++) {
+                    height[i] = 0.5 + (Math.random() - 0.5) * 0.16;
                 }
 
-                for (let i = 0; i < 160; i++) {
+                // Multi-frequency tileable undulations
+                for (let y = 0; y < size; y++) {
+                    const fy = (y / size) * Math.PI * 2;
+                    for (let x = 0; x < size; x++) {
+                        const fx = (x / size) * Math.PI * 2;
+                        const wave =
+                            Math.sin(fx * 2 + Math.cos(fy * 2)) * 0.10 +
+                            Math.cos(fx * 5 - fy * 4) * 0.06 +
+                            Math.sin(fx * 11 + fy * 13) * 0.035;
+                        height[y * size + x] += wave;
+                    }
+                }
+
+                // Micro-craters stamped tileably into heightmap
+                for (let c = 0; c < 135; c++) {
+                    const cx = Math.floor(Math.random() * size);
+                    const cy = Math.floor(Math.random() * size);
+                    const rad = 4 + Math.random() * 20;
+                    const depth = 0.14 + Math.random() * 0.24;
+                    const ir = Math.ceil(rad * 1.45);
+                    for (let dy = -ir; dy <= ir; dy++) {
+                        const py = (cy + dy + size) & (size - 1);
+                        for (let dx = -ir; dx <= ir; dx++) {
+                            const px = (cx + dx + size) & (size - 1);
+                            const nr = Math.sqrt(dx * dx + dy * dy) / rad;
+                            if (nr < 1.45) {
+                                let delta = 0;
+                                if (nr < 1.0) delta = (nr * nr - 1.0) * depth + Math.pow(nr, 4) * depth * 0.35;
+                                else {
+                                    const t = (nr - 1.0) / 0.45;
+                                    delta = 0.5 * (1 + Math.cos(Math.PI * t)) * depth * 0.35;
+                                }
+                                height[py * size + px] += delta;
+                            }
+                        }
+                    }
+                }
+
+                // Albedo & Roughness canvases derived from heightmap
+                const cA = document.createElement('canvas');
+                const cR = document.createElement('canvas');
+                cA.width = cR.width = size;
+                cA.height = cR.height = size;
+                const ctxA = cA.getContext('2d');
+                const ctxR = cR.getContext('2d');
+                const imgA = ctxA.createImageData(size, size);
+                const imgR = ctxR.createImageData(size, size);
+
+                for (let i = 0; i < size * size; i++) {
+                    const h = THREE.MathUtils.clamp(height[i], 0.05, 1.0);
+                    const grain = (Math.random() - 0.5) * 16;
+                    // Realistic neutral dusty charcoal-grey Apollo regolith
+                    const base = THREE.MathUtils.clamp(Math.round(78 + h * 92 + grain), 42, 198);
+                    const idx = i * 4;
+                    imgA.data[idx]     = base;
+                    imgA.data[idx + 1] = base;
+                    imgA.data[idx + 2] = Math.min(255, base + 3);
+                    imgA.data[idx + 3] = 255;
+
+                    // Very matte powdery dust (roughness 0.86 - 0.99)
+                    const rough = THREE.MathUtils.clamp(Math.round(238 - h * 18 + grain * 0.4), 210, 252);
+                    imgR.data[idx] = imgR.data[idx + 1] = imgR.data[idx + 2] = rough;
+                    imgR.data[idx + 3] = 255;
+                }
+                ctxA.putImageData(imgA, 0, 0);
+                ctxR.putImageData(imgR, 0, 0);
+
+                const repeat = 54;
+                const albedo = new THREE.CanvasTexture(cA);
+                albedo.encoding = THREE.sRGBEncoding;
+                const roughness = new THREE.CanvasTexture(cR);
+                const normal = heightFieldToNormalTexture(height, size, 4.8, repeat);
+
+                [albedo, roughness].forEach(t => {
+                    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+                    t.repeat.set(repeat, repeat);
+                    t.anisotropy = MAX_ANISO;
+                });
+
+                return { albedo, normal, roughness };
+            }
+
+            // Realistic Fractured Lunar Basalt Rock PBR
+            function createBasaltRockPBR() {
+                const size = 256;
+                const height = new Float32Array(size * size);
+                for (let y = 0; y < size; y++) {
+                    const fy = (y / size) * Math.PI * 2;
+                    for (let x = 0; x < size; x++) {
+                        const fx = (x / size) * Math.PI * 2;
+                        height[y * size + x] =
+                            0.5 +
+                            Math.sin(fx * 3 + Math.sin(fy * 4)) * 0.18 +
+                            Math.cos(fx * 7 - fy * 6) * 0.11 +
+                            (Math.random() - 0.5) * 0.22;
+                    }
+                }
+                const cA = document.createElement('canvas');
+                cA.width = cA.height = size;
+                const ctxA = cA.getContext('2d');
+                const img = ctxA.createImageData(size, size);
+                for (let i = 0; i < size * size; i++) {
+                    const h = THREE.MathUtils.clamp(height[i], 0, 1);
+                    const v = Math.round(58 + h * 76 + (Math.random() - 0.5) * 18);
+                    const p = i * 4;
+                    img.data[p] = v;
+                    img.data[p + 1] = v + 1;
+                    img.data[p + 2] = v + 4;
+                    img.data[p + 3] = 255;
+                }
+                ctxA.putImageData(img, 0, 0);
+                const albedo = new THREE.CanvasTexture(cA);
+                albedo.encoding = THREE.sRGBEncoding;
+                albedo.wrapS = albedo.wrapT = THREE.RepeatWrapping;
+                albedo.anisotropy = MAX_ANISO;
+                const normal = heightFieldToNormalTexture(height, size, 6.0, 1);
+                return { albedo, normal };
+            }
+
+            // Crinkled Gold Kapton Foil PBR (for Rover Thermal Blankets)
+            function createKaptonPBR() {
+                const size = 256;
+                const height = new Float32Array(size * size);
+                const cA = document.createElement('canvas');
+                cA.width = cA.height = size;
+                const ctx = cA.getContext('2d');
+
+                const grad = ctx.createLinearGradient(0, 0, size, size);
+                grad.addColorStop(0, '#c98816');
+                grad.addColorStop(0.5, '#f6c449');
+                grad.addColorStop(1, '#a96c0e');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, size, size);
+
+                for (let i = 0; i < 420; i++) {
                     const x = Math.random() * size;
                     const y = Math.random() * size;
-                    const r = 3 + Math.random() * 16;
-                    const gA = ctxA.createRadialGradient(x, y, r * 0.1, x, y, r);
-                    gA.addColorStop(0, 'rgba(56,60,68,0.48)');
-                    gA.addColorStop(0.75, 'rgba(162,166,174,0.26)');
-                    gA.addColorStop(1, 'rgba(124,128,135,0)');
-                    ctxA.fillStyle = gA;
-                    ctxA.beginPath();
-                    ctxA.arc(x, y, r, 0, Math.PI * 2);
-                    ctxA.fill();
+                    const r = 6 + Math.random() * 18;
+                    const bright = Math.random() > 0.5;
+                    ctx.beginPath();
+                    ctx.moveTo(x, y);
+                    ctx.lineTo(x + (Math.random() - 0.5) * r * 2, y + (Math.random() - 0.5) * r * 2);
+                    ctx.lineTo(x + (Math.random() - 0.5) * r * 2, y + (Math.random() - 0.5) * r * 2);
+                    ctx.closePath();
+                    ctx.fillStyle = bright ? 'rgba(255,234,150,0.28)' : 'rgba(95,52,4,0.28)';
+                    ctx.fill();
+                }
+
+                const imgData = ctx.getImageData(0, 0, size, size).data;
+                for (let i = 0; i < size * size; i++) {
+                    height[i] = imgData[i * 4] / 255;
                 }
 
                 const albedo = new THREE.CanvasTexture(cA);
-                const bump = new THREE.CanvasTexture(cB);
                 albedo.encoding = THREE.sRGBEncoding;
-                [albedo, bump].forEach(t => {
-                    t.wrapS = t.wrapT = THREE.RepeatWrapping;
-                    t.repeat.set(56, 56);
-                    t.anisotropy = MAX_ANISO;
-                    t.minFilter = THREE.LinearMipmapLinearFilter;
-                });
-                return { albedo, bump };
+                albedo.wrapS = albedo.wrapT = THREE.RepeatWrapping;
+                const normal = heightFieldToNormalTexture(height, size, 7.5, 1);
+                return { albedo, normal };
             }
 
+            // Soft Circular Radial Texture (Stars, Dust Plume & Sun Glow)
+            function createSoftRadialTexture(innerColor, midColor, outerColor) {
+                const size = 128;
+                const c = document.createElement('canvas');
+                c.width = c.height = size;
+                const ctx = c.getContext('2d');
+                const g = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+                g.addColorStop(0.0, innerColor);
+                g.addColorStop(0.35, midColor);
+                g.addColorStop(1.0, outerColor);
+                ctx.fillStyle = g;
+                ctx.fillRect(0, 0, size, size);
+                const tex = new THREE.CanvasTexture(c);
+                tex.encoding = THREE.sRGBEncoding;
+                return tex;
+            }
+
+            // Tire Track Decal Texture (Chevron treads)
+            function createTireTrackTexture() {
+                const w = 128, h = 128;
+                const c = document.createElement('canvas');
+                c.width = w; c.height = h;
+                const ctx = c.getContext('2d');
+                ctx.clearRect(0, 0, w, h);
+
+                // Subtle depressed dust shadow
+                ctx.fillStyle = 'rgba(18, 20, 24, 0.34)';
+                ctx.fillRect(14, 4, w - 28, h - 8);
+
+                // Deep chevron treads
+                ctx.strokeStyle = 'rgba(8, 10, 14, 0.62)';
+                ctx.lineWidth = 7;
+                for (let y = 14; y < h; y += 26) {
+                    ctx.beginPath();
+                    ctx.moveTo(18, y);
+                    ctx.lineTo(w / 2, y + 10);
+                    ctx.lineTo(w - 18, y);
+                    ctx.stroke();
+                }
+                const tex = new THREE.CanvasTexture(c);
+                tex.anisotropy = MAX_ANISO;
+                return tex;
+            }
+
+            // Realistic Earth Textures: Albedo + Ocean/Land Roughness + Continent Relief Bump + Clouds
             function createEarthTextures() {
                 const w = 1024, h = 512;
                 const cE = document.createElement('canvas');
+                const cR = document.createElement('canvas');
+                const cB = document.createElement('canvas');
                 const cC = document.createElement('canvas');
-                cE.width = cC.width = w;
-                cE.height = cC.height = h;
+                cE.width = cR.width = cB.width = cC.width = w;
+                cE.height = cR.height = cB.height = cC.height = h;
                 const ctxE = cE.getContext('2d');
+                const ctxR = cR.getContext('2d');
+                const ctxB = cB.getContext('2d');
                 const ctxC = cC.getContext('2d');
 
+                // Deep realistic ocean gradient
                 const oceanGrad = ctxE.createLinearGradient(0, 0, 0, h);
-                oceanGrad.addColorStop(0, '#103e82');
-                oceanGrad.addColorStop(0.5, '#0a2b68');
-                oceanGrad.addColorStop(1, '#103e82');
+                oceanGrad.addColorStop(0, '#123e7d');
+                oceanGrad.addColorStop(0.5, '#072255');
+                oceanGrad.addColorStop(1, '#123e7d');
                 ctxE.fillStyle = oceanGrad;
                 ctxE.fillRect(0, 0, w, h);
 
+                // Oceans are glossy (low roughness = specular sun glint), land is matte
+                ctxR.fillStyle = '#4a4a4a';
+                ctxR.fillRect(0, 0, w, h);
+                ctxB.fillStyle = '#202020';
+                ctxB.fillRect(0, 0, w, h);
+
                 const continents = [
-                    { x: 540, y: 265, rx: 68, ry: 82, rot: 0.15, color: '#4d7c46' },
-                    { x: 550, y: 215, rx: 58, ry: 34, rot: -0.1, color: '#a89668' },
-                    { x: 530, y: 145, rx: 72, ry: 38, rot: -0.08, color: '#3f7044' },
-                    { x: 700, y: 165, rx: 125, ry: 68, rot: 0.06, color: '#497543' },
-                    { x: 685, y: 215, rx: 55, ry: 30, rot: 0.2, color: '#9c8d62' },
-                    { x: 245, y: 165, rx: 78, ry: 58, rot: -0.22, color: '#3e7042' },
-                    { x: 305, y: 315, rx: 46, ry: 85, rot: 0.18, color: '#3b6d3c' },
-                    { x: 825, y: 345, rx: 48, ry: 32, rot: -0.12, color: '#9e7c52' }
+                    { x: 540, y: 265, rx: 68, ry: 82, rot: 0.15, color: '#456f40', desert: '#a99364' },
+                    { x: 550, y: 215, rx: 58, ry: 34, rot: -0.1, color: '#b49b6b', desert: '#c5ad7a' },
+                    { x: 530, y: 145, rx: 72, ry: 38, rot: -0.08, color: '#3b663f', desert: '#687d56' },
+                    { x: 700, y: 165, rx: 125, ry: 68, rot: 0.06, color: '#466c41', desert: '#9d8c63' },
+                    { x: 685, y: 215, rx: 55, ry: 30, rot: 0.2, color: '#9c8b5f', desert: '#b5a171' },
+                    { x: 245, y: 165, rx: 78, ry: 58, rot: -0.22, color: '#3b683e', desert: '#788459' },
+                    { x: 305, y: 315, rx: 46, ry: 85, rot: 0.18, color: '#346336', desert: '#8a7c56' },
+                    { x: 825, y: 345, rx: 48, ry: 32, rot: -0.12, color: '#9f754a', desert: '#ba8d5c' }
                 ];
 
                 continents.forEach(c => {
-                    ctxE.save();
-                    ctxE.translate(c.x, c.y);
-                    ctxE.rotate(c.rot);
-                    ctxE.fillStyle = c.color;
-                    ctxE.beginPath();
-                    ctxE.ellipse(0, 0, c.rx, c.ry, 0, 0, Math.PI * 2);
-                    ctxE.fill();
-                    for (let i = 0; i < 24; i++) {
-                        const ang = Math.random() * Math.PI * 2;
-                        const dist = 0.55 + Math.random() * 0.45;
-                        ctxE.beginPath();
-                        ctxE.arc(Math.cos(ang) * c.rx * dist, Math.sin(ang) * c.ry * dist, 10 + Math.random() * 22, 0, Math.PI * 2);
-                        ctxE.fill();
-                    }
-                    ctxE.restore();
+                    [ctxE, ctxR, ctxB].forEach((ctx, idx) => {
+                        ctx.save();
+                        ctx.translate(c.x, c.y);
+                        ctx.rotate(c.rot);
+                        ctx.fillStyle = idx === 0 ? c.color : (idx === 1 ? '#d8d8d8' : '#858585');
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, c.rx, c.ry, 0, 0, Math.PI * 2);
+                        ctx.fill();
+                        for (let i = 0; i < 28; i++) {
+                            const ang = (i * 2.39996);
+                            const dist = 0.45 + ((i * 19) % 100) / 170;
+                            const rad = 10 + ((i * 31) % 24);
+                            if (idx === 0) ctx.fillStyle = i % 3 === 0 ? c.desert : c.color;
+                            if (idx === 2) ctx.fillStyle = i % 2 === 0 ? '#b8b8b8' : '#787878';
+                            ctx.beginPath();
+                            ctx.arc(Math.cos(ang) * c.rx * dist, Math.sin(ang) * c.ry * dist, rad, 0, Math.PI * 2);
+                            ctx.fill();
+                        }
+                        ctx.restore();
+                    });
                 });
 
-                ctxE.fillStyle = '#ebf3fc';
-                ctxE.fillRect(0, 0, w, 28);
-                ctxE.fillRect(0, h - 32, w, 32);
+                // Polar ice caps
+                ctxE.fillStyle = '#e8f2fc';
+                ctxE.fillRect(0, 0, w, 26);
+                ctxE.fillRect(0, h - 30, w, 30);
+                ctxR.fillStyle = '#c8c8c8';
+                ctxR.fillRect(0, 0, w, 26);
+                ctxR.fillRect(0, h - 30, w, 30);
 
+                // Swirling weather cloud bands
                 ctxC.clearRect(0, 0, w, h);
-                for (let i = 0; i < 380; i++) {
+                for (let i = 0; i < 420; i++) {
                     const cx = Math.random() * w;
-                    const cy = 35 + Math.random() * (h - 70);
-                    const rx = 20 + Math.random() * 75;
-                    const ry = 6 + Math.random() * 18;
+                    const cy = 28 + Math.random() * (h - 56);
+                    const rx = 20 + Math.random() * 78;
+                    const ry = 5 + Math.random() * 17;
                     const g = ctxC.createRadialGradient(cx, cy, 2, cx, cy, rx);
-                    g.addColorStop(0, `rgba(255,255,255,${0.34 + Math.random() * 0.35})`);
+                    g.addColorStop(0, `rgba(255,255,255,${0.32 + Math.random() * 0.36})`);
                     g.addColorStop(1, 'rgba(255,255,255,0)');
                     ctxC.fillStyle = g;
                     ctxC.beginPath();
-                    ctxC.ellipse(cx, cy, rx, ry, (Math.random() - 0.5) * 0.4, 0, Math.PI * 2);
+                    ctxC.ellipse(cx, cy, rx, ry, (Math.random() - 0.5) * 0.42, 0, Math.PI * 2);
                     ctxC.fill();
                 }
 
                 const earthTex = new THREE.CanvasTexture(cE);
+                const earthRough = new THREE.CanvasTexture(cR);
+                const earthBump = new THREE.CanvasTexture(cB);
                 const cloudTex = new THREE.CanvasTexture(cC);
                 earthTex.encoding = THREE.sRGBEncoding;
                 cloudTex.encoding = THREE.sRGBEncoding;
-                return { earthTex, cloudTex };
+                return { earthTex, earthRough, earthBump, cloudTex };
             }
 
             // Crisp 1.5x Resolution Sign Plaque Texture with Anisotropy
-            // status: 'normal' | 'target' (RED) | 'found' (GREEN)
             function createSignTexture(bookName, testament, status, orderNum) {
                 const w = 512, h = 256;
-                const scale = 1.5; // 768x384: crisp text without mobile VRAM overload
+                const scale = 1.5; // 768x384: crisp & mobile-friendly
                 const canvas = document.createElement('canvas');
                 canvas.width = Math.round(w * scale);
                 canvas.height = Math.round(h * scale);
@@ -1700,15 +1763,23 @@
                 const bg = ctx.createLinearGradient(0, 0, 0, h);
                 if (status === 'found') {
                     bg.addColorStop(0, '#093026');
-                    bg.addColorStop(1, '#051a15');
+                    bg.addColorStop(1, '#041612');
                 } else if (status === 'target') {
-                    bg.addColorStop(0, '#450a0a');
-                    bg.addColorStop(1, '#1e0505');
+                    bg.addColorStop(0, '#4a0b0b');
+                    bg.addColorStop(1, '#1d0404');
                 } else {
-                    bg.addColorStop(0, isAT ? '#1d1912' : '#0f1c2e');
-                    bg.addColorStop(1, '#070b14');
+                    bg.addColorStop(0, isAT ? '#1d1811' : '#0e1b2d');
+                    bg.addColorStop(1, '#060a12');
                 }
                 ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, w, h);
+
+                // Brushed metal sheen overlay
+                const sheen = ctx.createLinearGradient(0, 0, w, h);
+                sheen.addColorStop(0, 'rgba(255,255,255,0.09)');
+                sheen.addColorStop(0.5, 'rgba(255,255,255,0.0)');
+                sheen.addColorStop(1, 'rgba(255,255,255,0.05)');
+                ctx.fillStyle = sheen;
                 ctx.fillRect(0, 0, w, h);
 
                 // Outer frame
@@ -1719,12 +1790,14 @@
                     (isAT ? '#d9a441' : '#60a5fa');
                 ctx.strokeRect(10, 10, w - 20, h - 20);
 
-                // Inner subtle hairline
-                ctx.lineWidth = 2;
-                ctx.strokeStyle = 'rgba(255,255,255,0.16)';
-                ctx.strokeRect(22, 22, w - 44, h - 44);
+                // Corner rivets
+                ctx.fillStyle = 'rgba(226,232,240,0.45)';
+                [[28, 28], [w - 28, 28], [28, h - 28], [w - 28, h - 28]].forEach(([rx, ry]) => {
+                    ctx.beginPath();
+                    ctx.arc(rx, ry, 4, 0, Math.PI * 2);
+                    ctx.fill();
+                });
 
-                // Testament Header
                 ctx.fillStyle =
                     status === 'found' ? '#6ee7b7' :
                     status === 'target' ? '#fca5a5' :
@@ -1734,7 +1807,6 @@
                 ctx.textBaseline = 'middle';
                 ctx.fillText(isAT ? 'ANCIEN TESTAMENT' : 'NOUVEAU TESTAMENT', w / 2, 54);
 
-                // Book Title
                 let fontSize = 54;
                 if (bookName.length > 13) fontSize = 42;
                 if (bookName.length > 18) fontSize = 35;
@@ -1742,7 +1814,6 @@
                 ctx.font = `900 ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
                 ctx.fillText(bookName, w / 2, 134);
 
-                // Footer Status
                 ctx.font = '800 20px -apple-system, BlinkMacSystemFont, sans-serif';
                 if (status === 'found') {
                     ctx.fillStyle = '#34d399';
@@ -1761,23 +1832,22 @@
                 return tex;
             }
 
-            // Tintin Rocket Red & White Checkered Hull Texture
-            function createRocketCheckerTexture() {
+            // Detailed Tintin Rocket Checkered Hull with Panel Seams & Rivets
+            function createRocketCheckerPBR() {
                 const w = 512, h = 512;
-                const canvas = document.createElement('canvas');
-                canvas.width = w;
-                canvas.height = h;
-                const ctx = canvas.getContext('2d');
+                const cA = document.createElement('canvas');
+                const cB = document.createElement('canvas');
+                cA.width = cB.width = w;
+                cA.height = cB.height = h;
+                const ctx = cA.getContext('2d');
+                const ctxB = cB.getContext('2d');
 
-                ctx.fillStyle = '#f8fafc';
-                ctx.fillRect(0, 0, w, h);
+                ctxB.fillStyle = '#808080';
+                ctxB.fillRect(0, 0, w, h);
 
-                const cols = 8;
-                const rows = 8;
-                const cw = w / cols;
-                const ch = h / rows;
+                const cols = 8, rows = 8;
+                const cw = w / cols, ch = h / rows;
 
-                // Top nose solid red, middle checkerboard, bottom red ring
                 for (let r = 0; r < rows; r++) {
                     for (let c = 0; c < cols; c++) {
                         let isRed = false;
@@ -1785,25 +1855,38 @@
                         else if (r === 7) isRed = true;
                         else isRed = ((r + c) % 2 === 0);
 
-                        ctx.fillStyle = isRed ? '#dc2626' : '#f1f5f9';
+                        ctx.fillStyle = isRed ? '#c81e1e' : '#e8edf2';
                         ctx.fillRect(c * cw, r * ch, cw, ch);
                     }
                 }
 
-                // Subtle panel rivets/seams
-                ctx.strokeStyle = 'rgba(15,23,42,0.18)';
+                // Metallic panel lines, subtle weathering & rivets
+                ctx.strokeStyle = 'rgba(15, 23, 42, 0.28)';
                 ctx.lineWidth = 2;
+                ctxB.strokeStyle = '#383838';
+                ctxB.lineWidth = 3;
                 for (let r = 1; r < rows; r++) {
-                    ctx.beginPath();
-                    ctx.moveTo(0, r * ch);
-                    ctx.lineTo(w, r * ch);
-                    ctx.stroke();
+                    ctx.beginPath(); ctx.moveTo(0, r * ch); ctx.lineTo(w, r * ch); ctx.stroke();
+                    ctxB.beginPath(); ctxB.moveTo(0, r * ch); ctxB.lineTo(w, r * ch); ctxB.stroke();
+                }
+                for (let c = 1; c < cols; c++) {
+                    ctx.beginPath(); ctx.moveTo(c * cw, 0); ctx.lineTo(c * cw, h); ctx.stroke();
+                    ctxB.beginPath(); ctxB.moveTo(c * cw, 0); ctxB.lineTo(c * cw, h); ctxB.stroke();
                 }
 
-                const tex = new THREE.CanvasTexture(canvas);
-                tex.encoding = THREE.sRGBEncoding;
-                tex.anisotropy = MAX_ANISO;
-                return tex;
+                // Bottom exhaust scorch gradient
+                const scorch = ctx.createLinearGradient(0, h - 55, 0, h);
+                scorch.addColorStop(0, 'rgba(15, 18, 24, 0)');
+                scorch.addColorStop(1, 'rgba(15, 18, 24, 0.55)');
+                ctx.fillStyle = scorch;
+                ctx.fillRect(0, h - 55, w, 55);
+
+                const albedo = new THREE.CanvasTexture(cA);
+                const bump = new THREE.CanvasTexture(cB);
+                albedo.encoding = THREE.sRGBEncoding;
+                albedo.anisotropy = MAX_ANISO;
+                bump.anisotropy = MAX_ANISO;
+                return { albedo, bump };
             }
 
             /* =========================================================================
@@ -1824,7 +1907,6 @@
                     if (!AudioCtx) return;
                     this.ctx = new AudioCtx();
 
-                    // Electric rover hum
                     this.motorOsc = this.ctx.createOscillator();
                     this.motorOsc.type = 'triangle';
                     this.motorOsc.frequency.value = 65;
@@ -1838,7 +1920,6 @@
                     this.motorGain.connect(this.ctx.destination);
                     this.motorOsc.start();
 
-                    // Rocket roar noise
                     const bufferSize = this.ctx.sampleRate * 2;
                     const noiseBuffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
                     const out = noiseBuffer.getChannelData(0);
@@ -1864,10 +1945,8 @@
                         return;
                     }
                     const now = this.ctx.currentTime;
-                    const freq = 58 + speedRatio * (turbo ? 165 : 115);
-                    const vol = Math.min(0.08, speedRatio * (turbo ? 0.08 : 0.05));
-                    this.motorOsc.frequency.setTargetAtTime(freq, now, 0.05);
-                    this.motorGain.gain.setTargetAtTime(vol, now, 0.05);
+                    this.motorOsc.frequency.setTargetAtTime(58 + speedRatio * (turbo ? 165 : 115), now, 0.05);
+                    this.motorGain.gain.setTargetAtTime(Math.min(0.08, speedRatio * (turbo ? 0.08 : 0.05)), now, 0.05);
                 },
                 updateRocketRoar(level) {
                     if (!this.initialized || !state.soundEnabled) {
@@ -1886,10 +1965,8 @@
                     g.gain.setValueAtTime(0.001, now);
                     g.gain.exponentialRampToValueAtTime(vol || 0.14, now + 0.015);
                     g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-                    osc.connect(g);
-                    g.connect(this.ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + dur + 0.03);
+                    osc.connect(g); g.connect(this.ctx.destination);
+                    osc.start(now); osc.stop(now + dur + 0.03);
                 },
                 playSuccessChime() {
                     if (!this.initialized || !state.soundEnabled) return;
@@ -1902,10 +1979,8 @@
                         g.gain.setValueAtTime(0.001, now + idx * 0.075);
                         g.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.075 + 0.02);
                         g.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.45);
-                        osc.connect(g);
-                        g.connect(this.ctx.destination);
-                        osc.start(now + idx * 0.075);
-                        osc.stop(now + idx * 0.075 + 0.5);
+                        osc.connect(g); g.connect(this.ctx.destination);
+                        osc.start(now + idx * 0.075); osc.stop(now + idx * 0.075 + 0.5);
                     });
                 },
                 playWrongBuzz() {
@@ -1919,10 +1994,8 @@
                     g.gain.setValueAtTime(0.001, now);
                     g.gain.exponentialRampToValueAtTime(0.1, now + 0.02);
                     g.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
-                    osc.connect(g);
-                    g.connect(this.ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.3);
+                    osc.connect(g); g.connect(this.ctx.destination);
+                    osc.start(now); osc.stop(now + 0.3);
                 },
                 playRockThud() {
                     if (!this.initialized || !state.soundEnabled) return;
@@ -1934,10 +2007,8 @@
                     osc.frequency.exponentialRampToValueAtTime(42, now + 0.16);
                     g.gain.setValueAtTime(0.18, now);
                     g.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-                    osc.connect(g);
-                    g.connect(this.ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.2);
+                    osc.connect(g); g.connect(this.ctx.destination);
+                    osc.start(now); osc.stop(now + 0.2);
                 },
                 playFanfare() {
                     if (!this.initialized || !state.soundEnabled) return;
@@ -1957,145 +2028,267 @@
                         g.gain.setValueAtTime(0.001, now + n.t);
                         g.gain.exponentialRampToValueAtTime(0.14, now + n.t + 0.12);
                         g.gain.exponentialRampToValueAtTime(0.001, now + n.t + n.d);
-                        osc.connect(g);
-                        g.connect(this.ctx.destination);
-                        osc.start(now + n.t);
-                        osc.stop(now + n.t + n.d + 0.1);
+                        osc.connect(g); g.connect(this.ctx.destination);
+                        osc.start(now + n.t); osc.stop(now + n.t + n.d + 0.1);
                     });
                 }
             };
 
             /* =========================================================================
-               7. CALIBRATED STARFIELD & EARTH IN THE SKY
+               7. REALISTIC STARFIELD, SUN CORONA & FRESNEL EARTH
                ========================================================================= */
-            const starCount = 2600;
+            const starSpriteTex = createSoftRadialTexture('rgba(255,255,255,1)', 'rgba(240,248,255,0.55)', 'rgba(255,255,255,0)');
+            const dustSpriteTex = createSoftRadialTexture('rgba(210,214,220,0.75)', 'rgba(175,180,188,0.32)', 'rgba(150,155,162,0)');
+            const sunGlowTex = createSoftRadialTexture('rgba(255,252,240,1)', 'rgba(255,232,175,0.42)', 'rgba(255,200,120,0)');
+
+            // Layered Starfield + Subtle Milky Way band
+            const starCount = 3000;
             const starPos = new Float32Array(starCount * 3);
             const starCol = new Float32Array(starCount * 3);
             for (let i = 0; i < starCount; i++) {
-                const r = 1100 + Math.random() * 900;
-                const theta = Math.random() * Math.PI * 2;
-                const phi = Math.acos(2 * Math.random() - 1);
-                starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-                starPos[i * 3 + 1] = Math.abs(r * Math.cos(phi)) - 120; // mostly above horizon
-                starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+                const r = 1250 + Math.random() * 900;
+                let theta = Math.random() * Math.PI * 2;
+                let phi = Math.acos(2 * Math.random() - 1);
 
+                // Concentrate 30% of stars along a tilted Milky Way galactic band
+                if (i < starCount * 0.3) {
+                    const bandSpread = (Math.random() - 0.5) * 0.28 + (Math.random() - 0.5) * 0.18;
+                    const gx = r * Math.cos(theta);
+                    const gy = r * Math.sin(bandSpread);
+                    const gz = r * Math.sin(theta);
+                    // Tilt band 38 deg
+                    const tilt = 0.66;
+                    starPos[i * 3] = gx;
+                    starPos[i * 3 + 1] = Math.abs(gy * Math.cos(tilt) - gz * Math.sin(tilt)) - 80;
+                    starPos[i * 3 + 2] = gy * Math.sin(tilt) + gz * Math.cos(tilt);
+                } else {
+                    starPos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+                    starPos[i * 3 + 1] = Math.abs(r * Math.cos(phi)) - 120;
+                    starPos[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
+                }
+
+                const lum = 0.45 + Math.pow(Math.random(), 2.2) * 0.55;
                 const tint = Math.random();
-                if (tint < 0.22) { starCol[i * 3] = 0.78; starCol[i * 3 + 1] = 0.88; starCol[i * 3 + 2] = 1.0; }
-                else if (tint < 0.38) { starCol[i * 3] = 1.0; starCol[i * 3 + 1] = 0.91; starCol[i * 3 + 2] = 0.76; }
-                else { starCol[i * 3] = 0.96; starCol[i * 3 + 1] = 0.97; starCol[i * 3 + 2] = 1.0; }
+                if (tint < 0.22) { starCol[i * 3] = 0.78 * lum; starCol[i * 3 + 1] = 0.88 * lum; starCol[i * 3 + 2] = 1.0 * lum; }
+                else if (tint < 0.38) { starCol[i * 3] = 1.0 * lum; starCol[i * 3 + 1] = 0.90 * lum; starCol[i * 3 + 2] = 0.74 * lum; }
+                else { starCol[i * 3] = 0.96 * lum; starCol[i * 3 + 1] = 0.97 * lum; starCol[i * 3 + 2] = 1.0 * lum; }
             }
             const starGeo = new THREE.BufferGeometry();
             starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
             starGeo.setAttribute('color', new THREE.BufferAttribute(starCol, 3));
             const starMat = new THREE.PointsMaterial({
-                size: 1.45 * renderer.getPixelRatio(),
+                size: 2.3 * renderer.getPixelRatio(),
                 sizeAttenuation: false,
+                map: starSpriteTex,
+                alphaTest: 0.01,
                 vertexColors: true,
                 transparent: true,
-                opacity: 0.94,
+                opacity: 0.95,
+                depthWrite: false,
                 fog: false
             });
             scene.add(new THREE.Points(starGeo, starMat));
 
-            // Earth Group
-            const { earthTex, cloudTex } = createEarthTextures();
+            // Sun Disc & Corona in the exact direction of sunLight
+            const sunSprite = new THREE.Sprite(
+                new THREE.SpriteMaterial({ map: sunGlowTex, color: 0xfff8e7, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, fog: false })
+            );
+            sunSprite.position.copy(SUN_DIR).multiplyScalar(1400);
+            sunSprite.scale.set(220, 220, 1);
+            scene.add(sunSprite);
+
+            // Earth Group with Specular Ocean Glint, Continent Bump & Fresnel Atmosphere Shader
+            const { earthTex, earthRough, earthBump, cloudTex } = createEarthTextures();
             const earthGroup = new THREE.Group();
             earthGroup.position.copy(EARTH_BASE_POS);
             scene.add(earthGroup);
 
             const earthMesh = new THREE.Mesh(
-                new THREE.SphereGeometry(64, 52, 52),
-                new THREE.MeshStandardMaterial({ map: earthTex, roughness: 0.76, metalness: 0.06, fog: false })
+                new THREE.SphereGeometry(64, 56, 56),
+                new THREE.MeshStandardMaterial({
+                    map: earthTex,
+                    roughnessMap: earthRough,
+                    roughness: 0.92,
+                    metalness: 0.08,
+                    bumpMap: earthBump,
+                    bumpScale: 1.2,
+                    fog: false
+                })
             );
             earthGroup.add(earthMesh);
 
             const cloudMesh = new THREE.Mesh(
                 new THREE.SphereGeometry(65.1, 52, 52),
-                new THREE.MeshStandardMaterial({ map: cloudTex, transparent: true, opacity: 0.86, depthWrite: false, roughness: 0.9, fog: false })
+                new THREE.MeshStandardMaterial({
+                    map: cloudTex,
+                    transparent: true,
+                    opacity: 0.85,
+                    depthWrite: false,
+                    roughness: 0.94,
+                    metalness: 0.0,
+                    fog: false
+                })
             );
             earthGroup.add(cloudMesh);
 
-            const atmoMesh = new THREE.Mesh(
-                new THREE.SphereGeometry(69.5, 40, 40),
-                new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.17, side: THREE.BackSide, blending: THREE.AdditiveBlending, fog: false })
-            );
-            earthGroup.add(atmoMesh);
+            // Custom Fresnel Blue Atmospheric Scattering Halo
+            const earthAtmoMat = new THREE.ShaderMaterial({
+                uniforms: {
+                    glowColor: { value: new THREE.Color(0x4cb8ff) },
+                    sunDir: { value: SUN_DIR.clone() }
+                },
+                vertexShader: `
+                    varying vec3 vNormalWorld;
+                    varying vec3 vViewDir;
+                    void main() {
+                        vec4 worldPos = modelMatrix * vec4(position, 1.0);
+                        vNormalWorld = normalize(mat3(modelMatrix) * normal);
+                        vViewDir = normalize(cameraPosition - worldPos.xyz);
+                        gl_Position = projectionMatrix * viewMatrix * worldPos;
+                    }
+                `,
+                fragmentShader: `
+                    uniform vec3 glowColor;
+                    uniform vec3 sunDir;
+                    varying vec3 vNormalWorld;
+                    varying vec3 vViewDir;
+                    void main() {
+                        float rim = 1.0 - max(dot(vNormalWorld, vViewDir), 0.0);
+                        float sunMask = smoothstep(-0.35, 0.55, dot(vNormalWorld, sunDir));
+                        float intensity = pow(rim, 3.2) * (0.28 + 0.95 * sunMask);
+                        gl_FragColor = vec4(glowColor, intensity * 0.85);
+                    }
+                `,
+                transparent: true,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                side: THREE.FrontSide,
+                fog: false
+            });
+            earthGroup.add(new THREE.Mesh(new THREE.SphereGeometry(67.2, 48, 48), earthAtmoMat));
 
             /* =========================================================================
-               8. LUNAR TERRAIN & SOLID ROCK OBSTACLES
+               8. LUNAR TERRAIN (VERTEX COLORED MARIA + NORMAL MAP) & SCULPTED BASALT ROCKS
                ========================================================================= */
             const lunarWorldGroup = new THREE.Group();
             scene.add(lunarWorldGroup);
 
-            const regolith = createLunarRegolithTextures();
-            const terrainGeo = new THREE.PlaneGeometry(TERRAIN_SIZE, TERRAIN_SIZE, 180, 180);
+            const regolith = createLunarRegolithPBR();
+            const terrainGeo = new THREE.PlaneGeometry(TERRAIN_SIZE, TERRAIN_SIZE, 200, 200);
             terrainGeo.rotateX(-Math.PI / 2);
+
             const tPos = terrainGeo.attributes.position;
+            const tCol = new Float32Array(tPos.count * 3);
             for (let i = 0; i < tPos.count; i++) {
-                tPos.setY(i, getTerrainHeight(tPos.getX(i), tPos.getZ(i)));
+                const vx = tPos.getX(i);
+                const vz = tPos.getZ(i);
+                const vy = getTerrainHeight(vx, vz);
+                tPos.setY(i, vy);
+
+                // Realistic tonal variation: darker basaltic maria basins, lighter powdery ejecta ridges
+                const maria = Math.sin(vx * 0.0085 + 0.7) * Math.cos(vz * 0.0078 - 0.4);
+                const elevShade = THREE.MathUtils.clamp(0.78 + vy * 0.026 + maria * 0.12, 0.52, 1.08);
+                tCol[i * 3]     = elevShade;
+                tCol[i * 3 + 1] = elevShade;
+                tCol[i * 3 + 2] = Math.min(1.08, elevShade * 1.02);
             }
+            terrainGeo.setAttribute('color', new THREE.BufferAttribute(tCol, 3));
             terrainGeo.computeVertexNormals();
 
             const terrainMesh = new THREE.Mesh(
                 terrainGeo,
                 new THREE.MeshStandardMaterial({
                     map: regolith.albedo,
-                    bumpMap: regolith.bump,
-                    bumpScale: 0.65,
-                    roughness: 0.94,
-                    metalness: 0.02
+                    normalMap: regolith.normal,
+                    normalScale: new THREE.Vector2(1.15, 1.15),
+                    roughnessMap: regolith.roughness,
+                    roughness: 0.96,
+                    metalness: 0.02,
+                    vertexColors: true
                 })
             );
             terrainMesh.receiveShadow = true;
             lunarWorldGroup.add(terrainMesh);
 
-            // Spawn Pad Marker at (0, 0)
+            // Spawn Pad Ring at (0, 0)
             const spawnRing = new THREE.Mesh(
                 new THREE.RingGeometry(4.0, 4.7, 36),
-                new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.45, side: THREE.DoubleSide })
+                new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.42, side: THREE.DoubleSide })
             );
             spawnRing.rotation.x = -Math.PI / 2;
-            spawnRing.position.set(0, getTerrainHeight(0, 0) + 0.1, 0);
+            spawnRing.position.set(0, getTerrainHeight(0, 0) + 0.09, 0);
             lunarWorldGroup.add(spawnRing);
 
-            // Solid Rock Obstacles (deterministic placement, avoiding spawn & rocket pad)
+            // Sculpted Fractured Basalt Rock Obstacles (solid collision!)
             const rockObstacles = [];
             const rocksGroup = new THREE.Group();
             lunarWorldGroup.add(rocksGroup);
 
-            const rockMat1 = new THREE.MeshStandardMaterial({ color: 0x6c717a, roughness: 0.92, metalness: 0.05 });
-            const rockMat2 = new THREE.MeshStandardMaterial({ color: 0x575b63, roughness: 0.95, metalness: 0.04 });
-            const rockGeoA = new THREE.DodecahedronGeometry(1, 1);
-            const rockGeoB = new THREE.IcosahedronGeometry(1, 0);
+            const basaltPBR = createBasaltRockPBR();
+            const rockMat1 = new THREE.MeshStandardMaterial({
+                map: basaltPBR.albedo,
+                normalMap: basaltPBR.normal,
+                normalScale: new THREE.Vector2(1.3, 1.3),
+                color: 0x9aa0aa,
+                roughness: 0.94,
+                metalness: 0.04
+            });
+            const rockMat2 = new THREE.MeshStandardMaterial({
+                map: basaltPBR.albedo,
+                normalMap: basaltPBR.normal,
+                normalScale: new THREE.Vector2(1.4, 1.4),
+                color: 0x767c87,
+                roughness: 0.96,
+                metalness: 0.05
+            });
+
+            function createSculptedRockGeo(seedOffset) {
+                const geo = new THREE.IcosahedronGeometry(1, 2);
+                const pos = geo.attributes.position;
+                const v = new THREE.Vector3();
+                for (let i = 0; i < pos.count; i++) {
+                    v.fromBufferAttribute(pos, i);
+                    const n1 = Math.sin(v.x * 3.1 + seedOffset) * Math.cos(v.y * 2.7 - seedOffset) * Math.sin(v.z * 3.4);
+                    const n2 = Math.cos((v.x - v.z) * 5.2 + seedOffset) * 0.11;
+                    const disp = 0.86 + n1 * 0.22 + n2;
+                    v.multiplyScalar(disp);
+                    // Flatten rock underside slightly so it embeds naturally into lunar dust
+                    if (v.y < -0.35) v.y = -0.35 + (v.y + 0.35) * 0.35;
+                    pos.setXYZ(i, v.x, v.y, v.z);
+                }
+                geo.computeVertexNormals();
+                return geo;
+            }
+
+            const rockGeos = [createSculptedRockGeo(1.1), createSculptedRockGeo(4.7), createSculptedRockGeo(9.3)];
 
             function seededRand(seed) {
                 const x = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
                 return x - Math.floor(x);
             }
 
-            for (let i = 0; i < 230; i++) {
+            for (let i = 0; i < 235; i++) {
                 const a = seededRand(i * 3 + 1) * Math.PI * 2;
                 const dist = 24 + Math.sqrt(seededRand(i * 3 + 2)) * (TERRAIN_HALF - 42);
                 const rx = Math.cos(a) * dist;
                 const rz = Math.sin(a) * dist;
 
-                // Keep rocket pad & spawn clear
-                if (Math.hypot(rx - ROCKET_POS_XZ.x, rz - ROCKET_POS_XZ.y) < 28) continue;
+                if (Math.hypot(rx - ROCKET_POS_XZ.x, rz - ROCKET_POS_XZ.y) < 29) continue;
                 if (Math.hypot(rx, rz) < 22) continue;
 
                 const radius = 1.6 + seededRand(i * 3 + 3) * 3.1;
                 const ry = getTerrainHeight(rx, rz);
 
-                const mesh = new THREE.Mesh(i % 2 === 0 ? rockGeoA : rockGeoB, i % 3 === 0 ? rockMat2 : rockMat1);
-                const sy = radius * (0.62 + seededRand(i * 7) * 0.42);
-                mesh.scale.set(radius * 1.05, sy, radius * 0.95);
-                mesh.position.set(rx, ry + sy * 0.42, rz);
-                mesh.rotation.set(seededRand(i * 11) * 3, seededRand(i * 13) * 6, seededRand(i * 17) * 3);
+                const mesh = new THREE.Mesh(rockGeos[i % rockGeos.length], i % 3 === 0 ? rockMat2 : rockMat1);
+                const sy = radius * (0.58 + seededRand(i * 7) * 0.42);
+                mesh.scale.set(radius * 1.08, sy, radius * 0.94);
+                mesh.position.set(rx, ry + sy * 0.34, rz);
+                mesh.rotation.set((seededRand(i * 11) - 0.5) * 0.35, seededRand(i * 13) * 6.28, (seededRand(i * 17) - 0.5) * 0.35);
                 mesh.castShadow = true;
                 mesh.receiveShadow = true;
                 rocksGroup.add(mesh);
 
-                rockObstacles.push({ x: rx, z: rz, r: radius * 0.92 });
+                rockObstacles.push({ x: rx, z: rz, r: radius * 0.9 });
             }
 
             /* =========================================================================
@@ -2106,26 +2299,33 @@
             rocketGroup.position.set(ROCKET_POS_XZ.x, rocketPadY, ROCKET_POS_XZ.y);
             scene.add(rocketGroup);
 
-            // Launch Pad Concrete Base (stays on Moon)
             const rocketPadGroup = new THREE.Group();
             rocketPadGroup.position.set(ROCKET_POS_XZ.x, rocketPadY, ROCKET_POS_XZ.y);
             lunarWorldGroup.add(rocketPadGroup);
 
             const padSlab = new THREE.Mesh(
-                new THREE.CylinderGeometry(11.5, 13.0, 0.65, 32),
-                new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.85, metalness: 0.25 })
+                new THREE.CylinderGeometry(11.8, 13.4, 0.72, 36),
+                new THREE.MeshStandardMaterial({ color: 0x333c4a, roughness: 0.88, metalness: 0.25 })
             );
             padSlab.position.y = 0.25;
             padSlab.receiveShadow = true;
             rocketPadGroup.add(padSlab);
 
+            // Pad perimeter amber warning lamps
+            const lampMat = new THREE.MeshStandardMaterial({ color: 0xf5b942, emissive: 0xf59e0b, emissiveIntensity: 1.4, roughness: 0.2 });
+            for (let i = 0; i < 8; i++) {
+                const ang = (i * Math.PI * 2) / 8;
+                const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.18, 0.9, 8), lampMat);
+                post.position.set(Math.cos(ang) * 11.1, 0.9, Math.sin(ang) * 11.1);
+                rocketPadGroup.add(post);
+            }
+
             const padBeaconRingMat = new THREE.MeshBasicMaterial({ color: 0xf5b942, transparent: true, opacity: 0.35, side: THREE.DoubleSide });
             const padBeaconRing = new THREE.Mesh(new THREE.RingGeometry(10.2, 11.4, 36), padBeaconRingMat);
             padBeaconRing.rotation.x = -Math.PI / 2;
-            padBeaconRing.position.y = 0.62;
+            padBeaconRing.position.y = 0.65;
             rocketPadGroup.add(padBeaconRing);
 
-            // Tall Rocket Objective Beacon (lights up brightly when all books are found)
             const rocketBeaconMat = new THREE.MeshBasicMaterial({
                 color: 0xf5b942,
                 transparent: true,
@@ -2138,7 +2338,7 @@
             rocketBeacon.position.y = 55;
             rocketPadGroup.add(rocketBeacon);
 
-            // Rocket Hull Profile (Classic Tintin torpedo spindle)
+            // Rocket Hull Profile
             const hullPts = [
                 new THREE.Vector2(0.0, 3.0),
                 new THREE.Vector2(1.1, 3.2),
@@ -2151,49 +2351,50 @@
                 new THREE.Vector2(0.18, 26.8),
                 new THREE.Vector2(0.0, 27.0)
             ];
-            const rocketHullGeo = new THREE.LatheGeometry(hullPts, 32);
+            const rocketPBR = createRocketCheckerPBR();
             const rocketHullMat = new THREE.MeshStandardMaterial({
-                map: createRocketCheckerTexture(),
-                roughness: 0.32,
-                metalness: 0.25
+                map: rocketPBR.albedo,
+                bumpMap: rocketPBR.bump,
+                bumpScale: 0.08,
+                roughness: 0.28,
+                metalness: 0.35
             });
-            const rocketHull = new THREE.Mesh(rocketHullGeo, rocketHullMat);
+            const rocketHull = new THREE.Mesh(new THREE.LatheGeometry(hullPts, 36), rocketHullMat);
             rocketHull.castShadow = true;
             rocketHull.receiveShadow = true;
             rocketGroup.add(rocketHull);
 
-            // Nose Spire Antenna
-            const redPaintMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3, metalness: 0.22 });
-            const whitePaintMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.35, metalness: 0.18 });
-            const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45, metalness: 0.72 });
+            const redPaintMat = new THREE.MeshStandardMaterial({ color: 0xc81e1e, roughness: 0.26, metalness: 0.34 });
+            const whitePaintMat = new THREE.MeshStandardMaterial({ color: 0xe8edf2, roughness: 0.3, metalness: 0.25 });
+            const darkSteelMat = new THREE.MeshStandardMaterial({ color: 0x1e2633, roughness: 0.38, metalness: 0.82 });
 
-            const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.22, 4.2, 12), redPaintMat);
-            spire.position.y = 28.8;
+            const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.22, 4.4, 12), redPaintMat);
+            spire.position.y = 28.9;
             spire.castShadow = true;
             rocketGroup.add(spire);
 
-            // Circular Portholes
+            // Metallic Portholes with Interior Glow
             const portholeGlassMat = new THREE.MeshStandardMaterial({
-                color: 0x0ea5e9,
+                color: 0x0c4a6e,
                 emissive: 0x38bdf8,
-                emissiveIntensity: 0.65,
-                roughness: 0.12,
-                metalness: 0.85
+                emissiveIntensity: 0.85,
+                roughness: 0.08,
+                metalness: 0.92
             });
             for (let i = 0; i < 3; i++) {
                 const ang = (i * Math.PI * 2) / 3;
-                const frame = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.13, 10, 22), darkSteelMat);
+                const frame = new THREE.Mesh(new THREE.TorusGeometry(0.68, 0.14, 12, 24), darkSteelMat);
                 frame.position.set(Math.sin(ang) * 3.16, 15.8, Math.cos(ang) * 3.16);
                 frame.rotation.y = ang;
                 rocketGroup.add(frame);
 
                 const glass = new THREE.Mesh(new THREE.CircleGeometry(0.62, 20), portholeGlassMat);
-                glass.position.set(Math.sin(ang) * 3.18, 15.8, Math.cos(ang) * 3.18);
+                glass.position.set(Math.sin(ang) * 3.19, 15.8, Math.cos(ang) * 3.19);
                 glass.rotation.y = ang;
                 rocketGroup.add(glass);
             }
 
-            // 3 Swept Tintin Fins + Landing Pods
+            // 3 Swept Tintin Fins + Torpedo Landing Pods
             const finShape = new THREE.Shape();
             finShape.moveTo(2.4, 9.6);
             finShape.quadraticCurveTo(5.6, 8.0, 6.2, 2.2);
@@ -2213,8 +2414,7 @@
                 finMesh.receiveShadow = true;
                 finPivot.add(finMesh);
 
-                // Iconic torpedo-shaped landing pod at fin tip
-                const pod = new THREE.Mesh(new THREE.SphereGeometry(0.88, 16, 16), whitePaintMat);
+                const pod = new THREE.Mesh(new THREE.SphereGeometry(0.88, 18, 18), whitePaintMat);
                 pod.scale.set(0.85, 2.25, 0.85);
                 pod.position.set(5.65, 2.0, 0);
                 pod.castShadow = true;
@@ -2228,7 +2428,7 @@
             }
 
             // Central Nozzle & Launch Flame
-            const rocketNozzle = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.85, 1.9, 20, 1, true), darkSteelMat);
+            const rocketNozzle = new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.88, 1.95, 22, 1, true), darkSteelMat);
             rocketNozzle.material.side = THREE.DoubleSide;
             rocketNozzle.position.y = 2.4;
             rocketGroup.add(rocketNozzle);
@@ -2238,28 +2438,28 @@
             rocketGroup.add(rocketFlameGroup);
 
             const rFlameOuter = new THREE.Mesh(
-                new THREE.ConeGeometry(2.3, 14, 20, 1, true),
+                new THREE.ConeGeometry(2.35, 14.5, 22, 1, true),
                 new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: 0.78, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
             );
             rFlameOuter.rotation.x = Math.PI;
-            rFlameOuter.position.y = -7;
+            rFlameOuter.position.y = -7.2;
             rocketFlameGroup.add(rFlameOuter);
 
             const rFlameInner = new THREE.Mesh(
-                new THREE.ConeGeometry(1.15, 9, 16, 1, true),
+                new THREE.ConeGeometry(1.18, 9.5, 18, 1, true),
                 new THREE.MeshBasicMaterial({ color: 0xfef9c3, transparent: true, opacity: 0.95, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false })
             );
             rFlameInner.rotation.x = Math.PI;
-            rFlameInner.position.y = -4.5;
+            rFlameInner.position.y = -4.7;
             rocketFlameGroup.add(rFlameInner);
             rocketFlameGroup.visible = false;
 
-            const rocketLight = new THREE.PointLight(0xffa73b, 0, 80);
+            const rocketLight = new THREE.PointLight(0xffa73b, 0, 95);
             rocketLight.position.set(0, 1.0, 0);
             rocketGroup.add(rocketLight);
 
             /* =========================================================================
-               10. PERSEVERANCE-STYLE 6-WHEEL LUNAR ROVER 3D MODEL
+               10. HIGH-DETAIL PERSEVERANCE ROVER + HEADLIGHTS + TIRE TRACKS
                ========================================================================= */
             const roverGroup = new THREE.Group();
             scene.add(roverGroup);
@@ -2267,93 +2467,152 @@
             const roverTiltGroup = new THREE.Group();
             roverGroup.add(roverTiltGroup);
 
-            const chassisWhiteMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.36, metalness: 0.25 });
-            const goldFoilMat = new THREE.MeshStandardMaterial({ color: 0xeab308, roughness: 0.3, metalness: 0.8 });
-            const titaniumMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.32, metalness: 0.78 });
-            const wheelMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.78, metalness: 0.38 });
-            const hubMat = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.38, metalness: 0.75 });
+            const kaptonPBR = createKaptonPBR();
+            const chassisWhiteMat = new THREE.MeshStandardMaterial({ color: 0xe6ebf0, roughness: 0.34, metalness: 0.28 });
+            const goldFoilMat = new THREE.MeshStandardMaterial({
+                map: kaptonPBR.albedo,
+                normalMap: kaptonPBR.normal,
+                normalScale: new THREE.Vector2(1.4, 1.4),
+                roughness: 0.28,
+                metalness: 0.88
+            });
+            const titaniumMat = new THREE.MeshStandardMaterial({ color: 0xa6b2c2, roughness: 0.26, metalness: 0.86 });
+            const wheelMat = new THREE.MeshStandardMaterial({ color: 0x1b222e, roughness: 0.72, metalness: 0.48 });
+            const hubMat = new THREE.MeshStandardMaterial({ color: 0x7c8a9e, roughness: 0.3, metalness: 0.84 });
 
-            // Main Chassis Body
-            const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.85, 3.15), chassisWhiteMat);
+            // Main Chassis Body (Beveled NASA-style warm electronics box)
+            const chassis = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.84, 3.15), chassisWhiteMat);
             chassis.position.set(0, 1.18, 0);
             chassis.castShadow = true;
             chassis.receiveShadow = true;
             roverTiltGroup.add(chassis);
 
-            // Golden thermal foil side panels
-            const foilDeck = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.22, 2.4), goldFoilMat);
-            foilDeck.position.set(0, 1.66, 0.15);
+            // Lower Gold Thermal Belly
+            const lowerBelly = new THREE.Mesh(new THREE.BoxGeometry(1.88, 0.24, 2.75), goldFoilMat);
+            lowerBelly.position.set(0, 0.72, 0.05);
+            roverTiltGroup.add(lowerBelly);
+
+            // Top Gold Kapton Deck + Radiators
+            const foilDeck = new THREE.Mesh(new THREE.BoxGeometry(1.78, 0.22, 2.45), goldFoilMat);
+            foilDeck.position.set(0, 1.66, 0.14);
             foilDeck.castShadow = true;
             roverTiltGroup.add(foilDeck);
 
-            // Rear RTG Nuclear Power Source (angled fins)
-            const rtg = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.38, 1.2, 12), darkSteelMat);
-            rtg.position.set(0, 1.48, 1.75);
-            rtg.rotation.x = 0.58;
-            rtg.castShadow = true;
-            roverTiltGroup.add(rtg);
+            // Rear MMRTG Nuclear Generator with Cooling Fins
+            const rtgGroup = new THREE.Group();
+            rtgGroup.position.set(0, 1.48, 1.76);
+            rtgGroup.rotation.x = 0.56;
+            const rtgCore = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 1.25, 14), darkSteelMat);
+            rtgCore.castShadow = true;
+            rtgGroup.add(rtgCore);
+            for (let f = 0; f < 6; f++) {
+                const fin = new THREE.Mesh(new THREE.BoxGeometry(0.05, 1.1, 0.72), darkSteelMat);
+                fin.rotation.y = (f * Math.PI) / 3;
+                rtgGroup.add(fin);
+            }
+            roverTiltGroup.add(rtgGroup);
 
-            // High-Gain Dish Antenna
-            const hgaMast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.65, 8), titaniumMat);
-            hgaMast.position.set(-0.62, 1.95, 0.95);
+            // High-Gain Parabolic Dish Antenna
+            const hgaMast = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.68, 8), titaniumMat);
+            hgaMast.position.set(-0.62, 1.96, 0.95);
             roverTiltGroup.add(hgaMast);
 
-            const hgaDish = new THREE.Mesh(new THREE.SphereGeometry(0.45, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.42), chassisWhiteMat);
+            const hgaDish = new THREE.Mesh(new THREE.SphereGeometry(0.46, 18, 12, 0, Math.PI * 2, 0, Math.PI * 0.42), chassisWhiteMat);
             hgaDish.material.side = THREE.DoubleSide;
-            hgaDish.position.set(-0.62, 2.32, 0.95);
+            hgaDish.position.set(-0.62, 2.34, 0.95);
             hgaDish.rotation.x = Math.PI * 0.78;
             roverTiltGroup.add(hgaDish);
 
-            // Front Camera Mast (Perseverance "Head")
-            const camMast = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 1.15, 10), titaniumMat);
-            camMast.position.set(0.48, 2.15, -0.95);
+            // Folded Robotic Sampling Arm on Front Deck
+            const armBase = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.25, 10), titaniumMat);
+            armBase.position.set(-0.62, 1.32, -1.58);
+            armBase.rotation.x = Math.PI / 2;
+            roverTiltGroup.add(armBase);
+            const armBar = new THREE.Mesh(new THREE.BoxGeometry(1.15, 0.11, 0.11), titaniumMat);
+            armBar.position.set(-0.1, 1.32, -1.72);
+            roverTiltGroup.add(armBar);
+            const armTurret = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.26, 10), goldFoilMat);
+            armTurret.position.set(0.48, 1.32, -1.72);
+            armTurret.rotation.z = Math.PI / 2;
+            roverTiltGroup.add(armTurret);
+
+            // Perseverance Remote Sensing Mast (Head with SuperCam + Stereo Mastcam-Z)
+            const camMast = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.095, 1.18, 10), titaniumMat);
+            camMast.position.set(0.48, 2.16, -0.95);
             camMast.castShadow = true;
             roverTiltGroup.add(camMast);
 
-            const camHead = new THREE.Mesh(new THREE.BoxGeometry(0.68, 0.34, 0.42), chassisWhiteMat);
-            camHead.position.set(0.48, 2.75, -0.98);
+            const camHead = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.34, 0.44), chassisWhiteMat);
+            camHead.position.set(0.48, 2.76, -0.98);
             camHead.castShadow = true;
             roverTiltGroup.add(camHead);
 
             const camLens = new THREE.Mesh(
-                new THREE.CylinderGeometry(0.11, 0.11, 0.12, 14),
-                new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x38bdf8, emissiveIntensity: 0.9, roughness: 0.1 })
+                new THREE.CylinderGeometry(0.11, 0.11, 0.12, 16),
+                new THREE.MeshStandardMaterial({ color: 0x0284c7, emissive: 0x38bdf8, emissiveIntensity: 1.0, roughness: 0.08, metalness: 0.9 })
             );
             camLens.rotation.x = Math.PI / 2;
-            camLens.position.set(0.48, 2.75, -1.2);
+            camLens.position.set(0.48, 2.76, -1.21);
             roverTiltGroup.add(camLens);
 
-            // Front LED Headlights & Rear Red Taillights
-            const headLightMat = new THREE.MeshBasicMaterial({ color: 0xe0f2fe });
+            [-0.22, 0.22].forEach(ex => {
+                const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.08, 12), darkSteelMat);
+                eye.rotation.x = Math.PI / 2;
+                eye.position.set(0.48 + ex, 2.76, -1.21);
+                roverTiltGroup.add(eye);
+            });
+
+            // Front LED Headlights, Volumetric Light Cones & Real SpotLight
+            const headLightMat = new THREE.MeshBasicMaterial({ color: 0xeef8ff });
             const tailLightMat = new THREE.MeshBasicMaterial({ color: 0xef4444 });
+            const coneMat = new THREE.MeshBasicMaterial({
+                color: 0xd8f0ff,
+                transparent: true,
+                opacity: 0.11,
+                blending: THREE.AdditiveBlending,
+                depthWrite: false,
+                side: THREE.DoubleSide
+            });
+            const headlightCones = [];
             [-0.68, 0.68].forEach(lx => {
                 const hl = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.14, 0.08), headLightMat);
                 hl.position.set(lx, 1.2, -1.6);
                 roverTiltGroup.add(hl);
+
+                const cone = new THREE.Mesh(new THREE.ConeGeometry(2.6, 13.5, 16, 1, true), coneMat);
+                cone.rotation.x = Math.PI / 2 + 0.12;
+                cone.position.set(lx, 0.4, -8.3);
+                roverTiltGroup.add(cone);
+                headlightCones.push(cone);
 
                 const tl = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.12, 0.08), tailLightMat);
                 tl.position.set(lx, 1.2, 1.6);
                 roverTiltGroup.add(tl);
             });
 
-            // Rocker-Bogie Suspension & 6 Articulated Wheels
+            const roverSpotLight = new THREE.SpotLight(0xdff4ff, 2.2, 48, Math.PI * 0.28, 0.55, 1.4);
+            roverSpotLight.position.set(0, 1.45, -1.55);
+            roverSpotLight.target.position.set(0, -0.8, -16);
+            roverTiltGroup.add(roverSpotLight);
+            roverTiltGroup.add(roverSpotLight.target);
+
+            // Rocker-Bogie Suspension & 6 Metallic Cleated Wheels
             const roverWheels = [];
             const frontWheelPivots = [];
-            const wheelGeo = new THREE.CylinderGeometry(0.54, 0.54, 0.42, 18);
+            const wheelGeo = new THREE.CylinderGeometry(0.54, 0.54, 0.44, 22);
             wheelGeo.rotateZ(Math.PI / 2);
-            const hubGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.45, 10);
+            const hubGeo = new THREE.CylinderGeometry(0.24, 0.24, 0.47, 12);
             hubGeo.rotateZ(Math.PI / 2);
 
             const wheelZPositions = [-1.42, 0.05, 1.48];
             [-1.36, 1.36].forEach(sideX => {
-                // Side Rocker Bar
                 const bar = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, 2.95), titaniumMat);
                 bar.position.set(sideX * 0.86, 0.92, 0.02);
                 bar.castShadow = true;
                 roverTiltGroup.add(bar);
 
                 wheelZPositions.forEach((wz, idx) => {
-                    const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.65, 8), titaniumMat);
+                    const strut = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, 0.66, 8), titaniumMat);
                     strut.position.set(sideX * 0.94, 0.72, wz);
                     strut.rotation.z = sideX > 0 ? -0.22 : 0.22;
                     roverTiltGroup.add(strut);
@@ -2367,12 +2626,12 @@
                     tire.castShadow = true;
                     tire.receiveShadow = true;
                     wheelSpinGroup.add(tire);
-                    const hub = new THREE.Mesh(hubGeo, hubMat);
-                    wheelSpinGroup.add(hub);
+                    wheelSpinGroup.add(new THREE.Mesh(hubGeo, hubMat));
 
-                    // Tread spokes so rotation is clearly visible
-                    const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.46, 0.88, 0.1), titaniumMat);
-                    wheelSpinGroup.add(spoke);
+                    // Dual crossed titanium rim spokes
+                    const spoke1 = new THREE.Mesh(new THREE.BoxGeometry(0.47, 0.94, 0.09), titaniumMat);
+                    const spoke2 = new THREE.Mesh(new THREE.BoxGeometry(0.47, 0.09, 0.94), titaniumMat);
+                    wheelSpinGroup.add(spoke1, spoke2);
 
                     steerPivot.add(wheelSpinGroup);
                     roverWheels.push(wheelSpinGroup);
@@ -2380,24 +2639,74 @@
                 });
             });
 
-            // Rear Turbo Thruster Flame
-            const turboFlameMat = new THREE.MeshBasicMaterial({
-                color: 0x38bdf8,
-                transparent: true,
-                opacity: 0.82,
-                blending: THREE.AdditiveBlending,
-                depthWrite: false
-            });
-            const turboFlame = new THREE.Mesh(new THREE.ConeGeometry(0.36, 2.1, 12, 1, true), turboFlameMat);
+            // Rear Turbo Plasma Flame
+            const turboFlame = new THREE.Mesh(
+                new THREE.ConeGeometry(0.36, 2.2, 14, 1, true),
+                new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })
+            );
             turboFlame.rotation.x = Math.PI / 2;
             turboFlame.position.set(0, 1.05, 2.55);
             turboFlame.visible = false;
             roverTiltGroup.add(turboFlame);
 
+            // Persistent Pooled Lunar Tire Tracks
+            const MAX_TRACKS = 160;
+            const trackGeo = new THREE.PlaneGeometry(0.62, 1.45);
+            trackGeo.rotateX(-Math.PI / 2);
+            const trackMat = new THREE.MeshBasicMaterial({
+                map: createTireTrackTexture(),
+                transparent: true,
+                opacity: 0.62,
+                depthWrite: false,
+                polygonOffset: true,
+                polygonOffsetFactor: -2
+            });
+            const trackPool = [];
+            let trackCursor = 0;
+            let lastTrackPos = new THREE.Vector3(9999, 0, 9999);
+            const trackNorm = new THREE.Vector3();
+            const trackQuat = new THREE.Quaternion();
+            const trackHeadQuat = new THREE.Quaternion();
+            const upVec = new THREE.Vector3(0, 1, 0);
+
+            for (let i = 0; i < MAX_TRACKS; i++) {
+                const m = new THREE.Mesh(trackGeo, trackMat);
+                m.visible = false;
+                lunarWorldGroup.add(m);
+                trackPool.push(m);
+            }
+
+            function clearTireTracks() {
+                trackPool.forEach(m => { m.visible = false; });
+                trackCursor = 0;
+                lastTrackPos.set(9999, 0, 9999);
+            }
+
+            function stampTireTrackPair(cx, cz, heading) {
+                const fwdX = -Math.sin(heading), fwdZ = -Math.cos(heading);
+                const rightX = Math.cos(heading), rightZ = -Math.sin(heading);
+
+                [-1.32, 1.32].forEach(side => {
+                    const tx = cx - fwdX * 1.1 + rightX * side;
+                    const tz = cz - fwdZ * 1.1 + rightZ * side;
+                    const ty = getTerrainHeight(tx, tz) + 0.05;
+                    const m = trackPool[trackCursor];
+                    trackCursor = (trackCursor + 1) % MAX_TRACKS;
+
+                    m.position.set(tx, ty, tz);
+                    getTerrainNormal(tx, tz, trackNorm);
+                    trackQuat.setFromUnitVectors(upVec, trackNorm);
+                    trackHeadQuat.setFromAxisAngle(upVec, heading);
+                    trackQuat.multiply(trackHeadQuat);
+                    m.quaternion.copy(trackQuat);
+                    m.visible = true;
+                });
+            }
+
             /* =========================================================================
-               11. PARTICLES (WHEEL DUST & CELEBRATION BURST)
+               11. SOFT TEXTURED PARTICLES (WHEEL DUST & DISCOVERY BURST)
                ========================================================================= */
-            const dustCount = 90;
+            const dustCount = 110;
             const dustPos = new Float32Array(dustCount * 3);
             const dustVel = [];
             const dustLife = new Float32Array(dustCount);
@@ -2409,7 +2718,14 @@
             dustGeo.setAttribute('position', new THREE.BufferAttribute(dustPos, 3));
             const dustPoints = new THREE.Points(
                 dustGeo,
-                new THREE.PointsMaterial({ color: 0xcbd5e1, size: 0.72, transparent: true, opacity: 0.55, depthWrite: false })
+                new THREE.PointsMaterial({
+                    map: dustSpriteTex,
+                    color: 0xd0d4dc,
+                    size: 2.1,
+                    transparent: true,
+                    opacity: 0.52,
+                    depthWrite: false
+                })
             );
             lunarWorldGroup.add(dustPoints);
 
@@ -2424,8 +2740,9 @@
             const burstGeo = new THREE.BufferGeometry();
             burstGeo.setAttribute('position', new THREE.BufferAttribute(burstPos, 3));
             const burstMat = new THREE.PointsMaterial({
+                map: starSpriteTex,
                 color: 0x34d399,
-                size: 0.85,
+                size: 1.4,
                 transparent: true,
                 opacity: 0.95,
                 blending: THREE.AdditiveBlending,
@@ -2454,9 +2771,7 @@
             lunarWorldGroup.add(signsGroup);
             let signEntries = [];
 
-            function getActiveBooks() {
-                return state.mode === 'quick' ? QUICK_BOOKS : ALL_BOOKS;
-            }
+            function getActiveBooks() { return state.mode === 'quick' ? QUICK_BOOKS : ALL_BOOKS; }
 
             function disposeSigns() {
                 signEntries.forEach(e => {
@@ -2477,7 +2792,8 @@
                 const maxRadius = isQuick ? 175 : 385;
                 const minSignSpacing = isQuick ? 32 : 34;
 
-                const poleMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.78, roughness: 0.3 });
+                const poleMat = new THREE.MeshStandardMaterial({ color: 0xb8c4d4, metalness: 0.85, roughness: 0.28 });
+                const frameMat = new THREE.MeshStandardMaterial({ color: 0x263142, metalness: 0.78, roughness: 0.35 });
                 const placedCoords = [];
 
                 books.forEach((book, idx) => {
@@ -2488,26 +2804,21 @@
                         sx = Math.cos(ang) * r;
                         sz = Math.sin(ang) * r;
 
-                        // Keep away from Rocket pad & Spawn
                         if (Math.hypot(sx - ROCKET_POS_XZ.x, sz - ROCKET_POS_XZ.y) < 30) continue;
                         if (Math.hypot(sx, sz) < 28) continue;
 
-                        // Keep clear of solid rocks
                         let hitsRock = false;
                         for (let k = 0; k < rockObstacles.length; k++) {
                             if (Math.hypot(sx - rockObstacles[k].x, sz - rockObstacles[k].z) < rockObstacles[k].r + 6.5) {
-                                hitsRock = true;
-                                break;
+                                hitsRock = true; break;
                             }
                         }
                         if (hitsRock) continue;
 
-                        // Keep signs spaced apart
                         let tooClose = false;
                         for (let p = 0; p < placedCoords.length; p++) {
                             if (Math.hypot(sx - placedCoords[p].x, sz - placedCoords[p].z) < minSignSpacing) {
-                                tooClose = true;
-                                break;
+                                tooClose = true; break;
                             }
                         }
                         if (!tooClose) { valid = true; break; }
@@ -2525,16 +2836,36 @@
                     const group = new THREE.Group();
                     group.position.set(sx, sy, sz);
 
+                    // Ground footing + twin struts + metallic backing frame
+                    const baseFoot = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.9, 0.45, 10), frameMat);
+                    baseFoot.position.y = 0.2;
+                    group.add(baseFoot);
+
                     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 5.2, 8), poleMat);
                     pole.position.y = 2.6;
                     pole.castShadow = true;
                     group.add(pole);
 
+                    const faceYaw = Math.atan2(-sx, -sz);
+                    const boardPivot = new THREE.Group();
+                    boardPivot.position.y = 4.4;
+                    boardPivot.rotation.y = faceYaw;
+                    group.add(boardPivot);
+
+                    // Slim metallic housing
+                    const housing = new THREE.Mesh(new THREE.BoxGeometry(7.05, 3.62, 0.16), frameMat);
+                    housing.castShadow = true;
+                    boardPivot.add(housing);
+
                     const plaqueMat = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
-                    const plaque = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 3.4), plaqueMat);
-                    plaque.position.y = 4.4;
-                    plaque.rotation.y = Math.atan2(-sx, -sz);
-                    group.add(plaque);
+                    const frontPlaque = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 3.4), plaqueMat);
+                    frontPlaque.position.z = 0.095;
+                    boardPivot.add(frontPlaque);
+
+                    const backPlaque = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 3.4), plaqueMat);
+                    backPlaque.rotation.y = Math.PI;
+                    backPlaque.position.z = -0.095;
+                    boardPivot.add(backPlaque);
 
                     const beaconMat = new THREE.MeshBasicMaterial({
                         color: 0x38bdf8,
@@ -2564,7 +2895,6 @@
                         index: idx,
                         book,
                         group,
-                        plaque,
                         plaqueMat,
                         beacon,
                         beaconMat,
@@ -2595,7 +2925,6 @@
                     }
 
                     if (desiredStatus === 'target') {
-                        // NEXT BOOK IDENTIFIED IN RED
                         e.beaconMat.color.setHex(0xef4444);
                         e.beaconMat.opacity = 0.46;
                         e.beacon.scale.set(1.35, 1.55, 1.35);
@@ -2620,7 +2949,6 @@
                     }
                 }
 
-                // Rocket beacon lights up strongly once all books are completed
                 rocketBeaconMat.opacity = state.rocketObjective ? 0.48 : 0.0;
                 padBeaconRingMat.opacity = state.rocketObjective ? 0.95 : 0.32;
             }
@@ -2690,8 +3018,7 @@
             function loadSavedProgress() {
                 try {
                     const raw = localStorage.getItem(STORAGE_KEY);
-                    if (!raw) return null;
-                    return JSON.parse(raw);
+                    return raw ? JSON.parse(raw) : null;
                 } catch (e) { return null; }
             }
 
@@ -2724,7 +3051,6 @@
                 elModalProgressFill.style.width = `${pct}%`;
 
                 elBtnHint.classList.toggle('visible', state.difficulty === 'memory' && !state.rocketObjective);
-
                 const btnModalReplay = document.getElementById('btn-modal-replay');
                 if (btnModalReplay) btnModalReplay.style.display = state.rocketObjective ? 'inline-block' : 'none';
 
@@ -2761,6 +3087,7 @@
                 state.camPitch = 0.27;
                 state.targetCamDist = 16.5;
                 roverGroup.visible = true;
+                clearTireTracks();
             }
 
             function openConfigMenu() {
@@ -2786,7 +3113,6 @@
                 elControlsRight.classList.add('hidden-ui');
                 elIntro.classList.remove('hidden');
 
-                // Restart CSS crawl animation cleanly
                 elCrawl.style.animation = 'none';
                 void elCrawl.offsetWidth;
                 elCrawl.style.animation = 'starWarsCrawl 22s linear forwards';
@@ -2834,7 +3160,6 @@
                 elControlsLeft.classList.remove('hidden-ui');
                 elControlsRight.classList.remove('hidden-ui');
 
-                // 3, 2, 1, GO!
                 state.phase = 'countdown';
                 state.paused = false;
                 elCountdown.classList.add('visible');
@@ -2853,15 +3178,11 @@
                         void elCountdownText.offsetWidth;
                         elCountdownText.classList.add('pop');
                         audio.playBeep(step.freq, step.go ? 0.35 : 0.16, 0.16);
-                        if (step.go) {
-                            state.phase = 'playing';
-                        }
+                        if (step.go) state.phase = 'playing';
                     }, step.delay));
                 });
 
-                countdownTimers.push(setTimeout(() => {
-                    elCountdown.classList.remove('visible');
-                }, 3550));
+                countdownTimers.push(setTimeout(() => { elCountdown.classList.remove('visible'); }, 3550));
             }
 
             /* =========================================================================
@@ -2874,7 +3195,7 @@
                 state.paused = false;
 
                 audio.updateRoverMotor(0, false);
-                roverGroup.visible = false; // Astronaut boarded the rocket!
+                roverGroup.visible = false;
                 rocketBeaconMat.opacity = 0;
 
                 elHudTop.classList.add('hidden-ui');
@@ -2894,10 +3215,9 @@
                 rocketFlameGroup.visible = true;
                 const fl = 0.88 + Math.random() * 0.38;
                 rocketFlameGroup.scale.set(1.0 + Math.random() * 0.12, 1.25 * fl, 1.0 + Math.random() * 0.12);
-                rocketLight.intensity = 6.5 * fl;
+                rocketLight.intensity = 7.2 * fl;
 
                 if (t < 2.2) {
-                    // Phase 1: Ignition rumble & dust cloud on pad
                     const p = t / 2.2;
                     audio.updateRocketRoar(0.08 + p * 0.14);
                     const jitter = p * 0.25;
@@ -2906,14 +3226,9 @@
                         rocketPadY,
                         ROCKET_POS_XZ.y + (Math.random() - 0.5) * jitter
                     );
-                    camera.position.set(
-                        ROCKET_POS_XZ.x + 28 - p * 4,
-                        rocketPadY + 9 + p * 2,
-                        ROCKET_POS_XZ.y + 34
-                    );
+                    camera.position.set(ROCKET_POS_XZ.x + 28 - p * 4, rocketPadY + 9 + p * 2, ROCKET_POS_XZ.y + 34);
                     camera.lookAt(ROCKET_POS_XZ.x, rocketPadY + 13, ROCKET_POS_XZ.y);
 
-                    // Spawn pad smoke/dust
                     for (let k = 0; k < 4; k++) {
                         const idx = Math.floor(Math.random() * dustCount);
                         const ang = Math.random() * Math.PI * 2;
@@ -2924,7 +3239,6 @@
                         dustLife[idx] = 0.9 + Math.random() * 0.5;
                     }
                 } else if (t < 6.4) {
-                    // Phase 2: Majestic Liftoff
                     elCaption.textContent = 'DÉCOLLAGE ! DIRECTION LA PLANÈTE TERRE';
                     audio.updateRocketRoar(0.22);
                     const p = (t - 2.2) / 4.2;
@@ -2932,14 +3246,9 @@
                     rocketGroup.position.set(ROCKET_POS_XZ.x, rocketPadY + lift, ROCKET_POS_XZ.y);
                     rocketGroup.rotation.set(0, p * 0.8, 0);
 
-                    camera.position.set(
-                        ROCKET_POS_XZ.x + 24 + p * 14,
-                        rocketPadY + 11 + lift * 0.88,
-                        ROCKET_POS_XZ.y + 34 + p * 12
-                    );
+                    camera.position.set(ROCKET_POS_XZ.x + 24 + p * 14, rocketPadY + 11 + lift * 0.88, ROCKET_POS_XZ.y + 34 + p * 12);
                     camera.lookAt(rocketGroup.position.x, rocketGroup.position.y + 11, rocketGroup.position.z);
                 } else if (t < 11.4) {
-                    // Phase 3: Leaving Moon behind, arcing toward Earth
                     elCaption.textContent = 'SORTIE DE L’ORBITE LUNAIRE — CAP SUR LA TERRE';
                     if (!state.fanfarePlayed) {
                         state.fanfarePlayed = true;
@@ -2961,7 +3270,6 @@
                         THREE.MathUtils.lerp(ROCKET_POS_XZ.y, -135, ease)
                     );
                     rocketGroup.position.copy(rPos);
-                    // Tilt nose smoothly toward Earth
                     rocketGroup.rotation.set(-ease * 0.95, 0.8 + ease * 0.65, ease * 0.25);
 
                     camera.position.set(rPos.x + 22 - ease * 6, rPos.y + 8, rPos.z + 30 - ease * 6);
@@ -2971,7 +3279,6 @@
                         THREE.MathUtils.lerp(rPos.z, earthGroup.position.z * 0.45, ease)
                     );
                 } else {
-                    // Phase 4: Victory Overlay
                     audio.updateRocketRoar(0);
                     elCaption.classList.remove('visible');
                     rocketGroup.rotation.y += dt * 0.35;
@@ -3016,13 +3323,11 @@
                     mouseActive = false;
                     baseEl.classList.remove('active');
                     knobEl.style.transform = 'translate3d(0px, 0px, 0)';
-                    state.joy.x = 0;
-                    state.joy.y = 0;
+                    state.joy.x = 0; state.joy.y = 0;
                 }
 
                 baseEl.addEventListener('touchstart', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
+                    e.preventDefault(); e.stopPropagation();
                     if (moveTouchId !== null) return;
                     const t = e.changedTouches[0];
                     moveTouchId = t.identifier;
@@ -3112,8 +3417,7 @@
                         if (prev) {
                             state.camYawOffset -= (t.clientX - prev.x) * 0.0065;
                             state.camPitch = THREE.MathUtils.clamp(state.camPitch + (t.clientY - prev.y) * 0.005, 0.06, 1.15);
-                            prev.x = t.clientX;
-                            prev.y = t.clientY;
+                            prev.x = t.clientX; prev.y = t.clientY;
                         }
                     }
                 } else {
@@ -3141,17 +3445,14 @@
 
             canvasEl.addEventListener('mousedown', (e) => {
                 if (state.phase !== 'playing' || state.paused) return;
-                mouseDrag = true;
-                state.camUserDragging = true;
-                lastMX = e.clientX;
-                lastMY = e.clientY;
+                mouseDrag = true; state.camUserDragging = true;
+                lastMX = e.clientX; lastMY = e.clientY;
             });
             window.addEventListener('mousemove', (e) => {
                 if (!mouseDrag) return;
                 state.camYawOffset -= (e.clientX - lastMX) * 0.006;
                 state.camPitch = THREE.MathUtils.clamp(state.camPitch + (e.clientY - lastMY) * 0.005, 0.06, 1.15);
-                lastMX = e.clientX;
-                lastMY = e.clientY;
+                lastMX = e.clientX; lastMY = e.clientY;
             });
             window.addEventListener('mouseup', () => { mouseDrag = false; state.camUserDragging = false; });
             canvasEl.addEventListener('wheel', (e) => {
@@ -3160,14 +3461,11 @@
                 state.targetCamDist = THREE.MathUtils.clamp(state.targetCamDist + e.deltaY * 0.015, 9, 36);
             }, { passive: false });
 
-            // Keyboard
             window.addEventListener('keydown', (e) => {
                 state.keys[e.code] = true;
-                if (e.code === 'Space') {
-                    e.preventDefault();
-                    triggerJump(true);
-                }
+                if (e.code === 'Space') { e.preventDefault(); triggerJump(true); }
                 if (e.code === 'KeyR') { state.camYawOffset = 0; state.camPitch = 0.27; state.targetCamDist = 16.5; }
+                if (e.code === 'KeyL') toggleHeadlights();
             });
             window.addEventListener('keyup', (e) => {
                 state.keys[e.code] = false;
@@ -3177,13 +3475,17 @@
             /* =========================================================================
                16. UI BUTTON LISTENERS
                ========================================================================= */
-            document.getElementById('btn-skip-intro').addEventListener('click', () => {
-                audio.init();
-                openConfigMenu();
-            });
-            elCrawl.addEventListener('animationend', () => {
-                if (state.phase === 'intro') openConfigMenu();
-            });
+            function toggleHeadlights() {
+                state.headlightsOn = !state.headlightsOn;
+                roverSpotLight.intensity = state.headlightsOn ? 2.2 : 0;
+                headlightCones.forEach(c => { c.visible = state.headlightsOn; });
+                headLightMat.color.setHex(state.headlightsOn ? 0xeef8ff : 0x334155);
+                document.getElementById('btn-lights').classList.toggle('active', state.headlightsOn);
+            }
+
+            document.getElementById('btn-lights').addEventListener('click', toggleHeadlights);
+            document.getElementById('btn-skip-intro').addEventListener('click', () => { audio.init(); openConfigMenu(); });
+            elCrawl.addEventListener('animationend', () => { if (state.phase === 'intro') openConfigMenu(); });
 
             document.getElementById('cfg-mode-full').addEventListener('click', () => { state.mode = 'full'; updateConfigUI(); });
             document.getElementById('cfg-mode-quick').addEventListener('click', () => { state.mode = 'quick'; updateConfigUI(); });
@@ -3203,11 +3505,8 @@
             });
 
             document.getElementById('btn-cam-reset').addEventListener('click', () => {
-                state.camYawOffset = 0;
-                state.camPitch = 0.27;
-                state.targetCamDist = 16.5;
+                state.camYawOffset = 0; state.camPitch = 0.27; state.targetCamDist = 16.5;
             });
-
             document.getElementById('btn-menu').addEventListener('click', openConfigMenu);
 
             elBtnEye.addEventListener('click', () => {
@@ -3275,26 +3574,20 @@
             });
 
             /* =========================================================================
-               17. ROVER PHYSICS, SOLID ROCK COLLISIONS & SIGN ORDER LOGIC
+               17. ROVER PHYSICS, SOLID ROCK COLLISIONS, TIRE TRACKS & SIGN ORDER
                ========================================================================= */
             const tmpNormal = new THREE.Vector3();
-            const tmpUp = new THREE.Vector3(0, 1, 0);
             const tmpQuat = new THREE.Quaternion();
             const tmpHeadingQuat = new THREE.Quaternion();
 
             function updateRoverPhysics(dt) {
                 state.elapsedSeconds += dt;
 
-                // Hint timer countdown in Memory Mode
                 if (state.hintTimer > 0) {
                     state.hintTimer -= dt;
-                    if (state.hintTimer <= 0) {
-                        state.hintTimer = 0;
-                        refreshAllSignVisuals();
-                    }
+                    if (state.hintTimer <= 0) { state.hintTimer = 0; refreshAllSignVisuals(); }
                 }
 
-                // Combine touch joystick + keyboard
                 let steerInput = state.joy.x;
                 let throttleInput = -state.joy.y;
                 if (state.keys['KeyA'] || state.keys['ArrowLeft']) steerInput -= 1;
@@ -3306,63 +3599,40 @@
                 throttleInput = THREE.MathUtils.clamp(throttleInput, -1, 1);
                 const turboOn = state.turbo || state.keys['ShiftLeft'] || state.keys['ShiftRight'];
 
-                // Steering (auto-reverses cleanly when backing up)
                 const speedSign = state.forwardSpeed >= -0.4 ? 1 : -1;
                 const turnRate = 2.35 * (0.45 + 0.55 * Math.min(1, Math.abs(state.forwardSpeed) / 8));
                 state.heading -= steerInput * turnRate * speedSign * dt;
                 state.steerAngle += (-steerInput * 0.48 - state.steerAngle) * Math.min(1, dt * 10);
 
-                // Acceleration & Braking
                 const maxSpd = turboOn ? TURBO_SPEED : MAX_SPEED;
                 const accel = turboOn ? 38 : 24;
 
-                if (Math.abs(throttleInput) > 0.04) {
-                    state.forwardSpeed += throttleInput * accel * dt;
-                } else if (turboOn) {
-                    state.forwardSpeed += accel * 0.9 * dt;
-                } else {
+                if (Math.abs(throttleInput) > 0.04) state.forwardSpeed += throttleInput * accel * dt;
+                else if (turboOn) state.forwardSpeed += accel * 0.9 * dt;
+                else {
                     state.forwardSpeed *= Math.exp(-2.8 * dt);
                     if (Math.abs(state.forwardSpeed) < 0.06) state.forwardSpeed = 0;
                 }
 
-                // Gentle brake if holding Jump while moving fast in reverse/slow
-                if (state.jumpPressed && state.grounded) {
-                    state.forwardSpeed *= Math.exp(-3.5 * dt);
-                }
-
+                if (state.jumpPressed && state.grounded) state.forwardSpeed *= Math.exp(-3.5 * dt);
                 state.forwardSpeed = THREE.MathUtils.clamp(state.forwardSpeed, -16, maxSpd);
 
-                // Forward direction vector (Rover front is -Z in local space)
                 const fwdX = -Math.sin(state.heading);
                 const fwdZ = -Math.cos(state.heading);
 
-                // Blend horizontal velocity smoothly (slight lunar drift feel!)
                 const grip = state.grounded ? Math.min(1, dt * 6.5) : Math.min(1, dt * 1.4);
                 state.vel.x = THREE.MathUtils.lerp(state.vel.x, fwdX * state.forwardSpeed, grip);
                 state.vel.z = THREE.MathUtils.lerp(state.vel.z, fwdZ * state.forwardSpeed, grip);
 
-                // Gravity & Vertical motion
-                if (!state.grounded) {
-                    state.vel.y -= LUNAR_GRAVITY * dt;
-                }
+                if (!state.grounded) state.vel.y -= LUNAR_GRAVITY * dt;
 
-                // Integrate position
                 state.pos.x += state.vel.x * dt;
                 state.pos.y += state.vel.y * dt;
                 state.pos.z += state.vel.z * dt;
 
-                // Terrain boundary
                 const limit = TERRAIN_HALF - 22;
-                if (Math.abs(state.pos.x) > limit) {
-                    state.pos.x = Math.sign(state.pos.x) * limit;
-                    state.vel.x *= -0.4;
-                    state.forwardSpeed *= 0.4;
-                }
-                if (Math.abs(state.pos.z) > limit) {
-                    state.pos.z = Math.sign(state.pos.z) * limit;
-                    state.vel.z *= -0.4;
-                    state.forwardSpeed *= 0.4;
-                }
+                if (Math.abs(state.pos.x) > limit) { state.pos.x = Math.sign(state.pos.x) * limit; state.vel.x *= -0.4; state.forwardSpeed *= 0.4; }
+                if (Math.abs(state.pos.z) > limit) { state.pos.z = Math.sign(state.pos.z) * limit; state.vel.z *= -0.4; state.forwardSpeed *= 0.4; }
 
                 // SOLID ROCK OBSTACLE COLLISIONS
                 for (let i = 0; i < rockObstacles.length; i++) {
@@ -3373,15 +3643,10 @@
                     const distSq = dx * dx + dz * dz;
                     if (distSq < minDist * minDist) {
                         const dist = Math.sqrt(distSq) || 0.001;
-                        const nx = dx / dist;
-                        const nz = dz / dist;
-                        const overlap = minDist - dist;
+                        const nx = dx / dist, nz = dz / dist;
+                        state.pos.x += nx * (minDist - dist);
+                        state.pos.z += nz * (minDist - dist);
 
-                        // Push rover completely outside the rock
-                        state.pos.x += nx * overlap;
-                        state.pos.z += nz * overlap;
-
-                        // Bounce & damp velocity along impact normal
                         const vn = state.vel.x * nx + state.vel.z * nz;
                         if (vn < 0) {
                             state.vel.x -= 1.45 * vn * nx;
@@ -3395,7 +3660,7 @@
                     }
                 }
 
-                // Solid collision with Rocket hull when NOT yet at finale
+                // Solid collision with Rocket hull before finale
                 if (!state.rocketObjective) {
                     const rdx = state.pos.x - ROCKET_POS_XZ.x;
                     const rdz = state.pos.z - ROCKET_POS_XZ.y;
@@ -3403,14 +3668,12 @@
                     const rDistSq = rdx * rdx + rdz * rdz;
                     if (rDistSq < rMin * rMin) {
                         const rDist = Math.sqrt(rDistSq) || 0.001;
-                        const nx = rdx / rDist, nz = rdz / rDist;
-                        state.pos.x += nx * (rMin - rDist);
-                        state.pos.z += nz * (rMin - rDist);
+                        state.pos.x += (rdx / rDist) * (rMin - rDist);
+                        state.pos.z += (rdz / rDist) * (rMin - rDist);
                         state.forwardSpeed *= 0.3;
                     }
                 }
 
-                // Ground contact
                 const groundY = getTerrainHeight(state.pos.x, state.pos.z);
                 if (state.pos.y <= groundY + 0.02) {
                     state.pos.y = groundY;
@@ -3420,36 +3683,40 @@
                     state.grounded = false;
                 }
 
-                // Wheel animations, dust & audio
                 const horizSpeed = Math.hypot(state.vel.x, state.vel.z);
                 state.wheelSpin -= (state.forwardSpeed / 0.54) * dt;
                 roverWheels.forEach(w => { w.rotation.x = state.wheelSpin; });
                 frontWheelPivots.forEach(p => { p.rotation.y = state.steerAngle; });
 
                 turboFlame.visible = turboOn && horizSpeed > 2;
-                if (turboFlame.visible) {
-                    turboFlame.scale.set(1, 0.8 + Math.random() * 0.45, 1);
-                }
+                if (turboFlame.visible) turboFlame.scale.set(1, 0.8 + Math.random() * 0.45, 1);
 
                 audio.updateRoverMotor(Math.min(1, horizSpeed / MAX_SPEED), turboOn);
 
-                // Lunar Dust behind rear wheels
-                if (state.grounded && horizSpeed > 5) {
-                    const count = turboOn ? 3 : 1;
-                    for (let k = 0; k < count; k++) {
-                        const idx = Math.floor(Math.random() * dustCount);
-                        const side = (Math.random() > 0.5 ? 1.2 : -1.2);
-                        const rightX = Math.cos(state.heading);
-                        const rightZ = -Math.sin(state.heading);
-                        dustPos[idx * 3] = state.pos.x - fwdX * 1.5 + rightX * side;
-                        dustPos[idx * 3 + 1] = groundY + 0.35;
-                        dustPos[idx * 3 + 2] = state.pos.z - fwdZ * 1.5 + rightZ * side;
-                        dustVel[idx].set(-fwdX * 2.5 + (Math.random() - 0.5) * 2.5, 0.8 + Math.random() * 1.5, -fwdZ * 2.5 + (Math.random() - 0.5) * 2.5);
-                        dustLife[idx] = 0.55 + Math.random() * 0.45;
+                // Stamp realistic lunar tire tracks every 1.25 m on the ground
+                if (state.grounded && horizSpeed > 1.2) {
+                    const trackDist = Math.hypot(state.pos.x - lastTrackPos.x, state.pos.z - lastTrackPos.z);
+                    if (trackDist >= 1.25) {
+                        stampTireTrackPair(state.pos.x, state.pos.z, state.heading);
+                        lastTrackPos.copy(state.pos);
                     }
                 }
 
-                // Auto-recenter camera gently behind rover while driving
+                // Soft Lunar Regolith Dust behind rear wheels
+                if (state.grounded && horizSpeed > 4.5) {
+                    const count = turboOn ? 3 : 1;
+                    for (let k = 0; k < count; k++) {
+                        const idx = Math.floor(Math.random() * dustCount);
+                        const side = (Math.random() > 0.5 ? 1.28 : -1.28);
+                        const rightX = Math.cos(state.heading), rightZ = -Math.sin(state.heading);
+                        dustPos[idx * 3] = state.pos.x - fwdX * 1.55 + rightX * side;
+                        dustPos[idx * 3 + 1] = groundY + 0.45;
+                        dustPos[idx * 3 + 2] = state.pos.z - fwdZ * 1.55 + rightZ * side;
+                        dustVel[idx].set(-fwdX * 2.4 + (Math.random() - 0.5) * 2.4, 0.9 + Math.random() * 1.6, -fwdZ * 2.4 + (Math.random() - 0.5) * 2.4);
+                        dustLife[idx] = 0.6 + Math.random() * 0.45;
+                    }
+                }
+
                 if (!state.camUserDragging && horizSpeed > 3.5) {
                     state.camYawOffset *= Math.exp(-1.9 * dt);
                 }
@@ -3465,7 +3732,6 @@
                         const dist = Math.hypot(state.pos.x - e.pos.x, state.pos.z - e.pos.z);
                         if (dist < SIGN_TRIGGER_RADIUS) {
                             if (i === state.currentIndex && !state.rocketObjective) {
-                                // CORRECT NEXT BOOK!
                                 state.currentIndex++;
                                 triggerBurst(e.pos, 0x34d399);
                                 audio.playSuccessChime();
@@ -3484,7 +3750,6 @@
                                 updateProgressUI();
                                 saveProgress();
                             } else if (i > state.currentIndex && e.wrongCooldown <= 0) {
-                                // WRONG ORDER
                                 e.wrongCooldown = 3.0;
                                 state.wrongHits++;
                                 audio.playWrongBuzz();
@@ -3497,12 +3762,9 @@
                         }
                     }
 
-                    // Check Tintin Rocket Boarding
                     if (state.rocketObjective) {
                         const distRocket = Math.hypot(state.pos.x - ROCKET_POS_XZ.x, state.pos.z - ROCKET_POS_XZ.y);
-                        if (distRocket < ROCKET_TRIGGER_RADIUS) {
-                            startRocketLaunchCinematic();
-                        }
+                        if (distRocket < ROCKET_TRIGGER_RADIUS) startRocketLaunchCinematic();
                     }
                 }
             }
@@ -3540,8 +3802,7 @@
             }
 
             function updateHUDAndRadar(camYaw) {
-                const kmh = Math.round(Math.hypot(state.vel.x, state.vel.z) * 3.6);
-                elValSpeed.textContent = String(kmh);
+                elValSpeed.textContent = String(Math.round(Math.hypot(state.vel.x, state.vel.z) * 3.6));
                 elValTime.textContent = formatTime(state.elapsedSeconds);
 
                 const books = getActiveBooks();
@@ -3564,8 +3825,7 @@
                     const dz = ROCKET_POS_XZ.y - state.pos.z;
                     elRadarDist.textContent = `${Math.round(Math.hypot(dx, dz))} m`;
                     const worldBearing = Math.atan2(dx, -dz);
-                    const camBearing = -camYaw;
-                    elCompassArrow.style.transform = `rotate(${((worldBearing - camBearing) * 180) / Math.PI}deg)`;
+                    elCompassArrow.style.transform = `rotate(${((worldBearing + camYaw) * 180) / Math.PI}deg)`;
                     elCompassArrow.style.opacity = '1';
                     return;
                 }
@@ -3582,8 +3842,7 @@
                     const dz = targetEntry.pos.z - state.pos.z;
                     elRadarDist.textContent = `${Math.round(Math.hypot(dx, dz))} m`;
                     const worldBearing = Math.atan2(dx, -dz);
-                    const camBearing = -camYaw;
-                    elCompassArrow.style.transform = `rotate(${((worldBearing - camBearing) * 180) / Math.PI}deg)`;
+                    elCompassArrow.style.transform = `rotate(${((worldBearing + camYaw) * 180) / Math.PI}deg)`;
                     elCompassArrow.style.opacity = '1';
                 } else {
                     elRadarDist.textContent = 'Mémoire';
@@ -3597,12 +3856,11 @@
             const clock = new THREE.Clock();
 
             function updateShadowFollow(targetX, targetY, targetZ) {
-                // Snap shadow center to texel grid to prevent shimmering shadows
                 const texelWorldSize = (SHADOW_HALF_EXTENT * 2) / SHADOW_MAP_SIZE;
                 const sx = Math.round(targetX / texelWorldSize) * texelWorldSize;
                 const sz = Math.round(targetZ / texelWorldSize) * texelWorldSize;
                 sunLight.target.position.set(sx, targetY, sz);
-                sunLight.position.set(sx + 85, targetY + 76, sz + 58);
+                sunLight.position.set(sx + SUN_DIR.x * 115, targetY + SUN_DIR.y * 115, sz + SUN_DIR.z * 115);
                 sunLight.target.updateMatrixWorld();
             }
 
@@ -3611,23 +3869,18 @@
                 const dt = Math.min(clock.getDelta(), 0.05);
                 const t = clock.elapsedTime;
 
-                // Subtle Earth rotation
-                earthMesh.rotation.y += dt * 0.012;
-                cloudMesh.rotation.y += dt * 0.019;
+                earthMesh.rotation.y += dt * 0.011;
+                cloudMesh.rotation.y += dt * 0.018;
 
-                // Pulse active red target beacon
                 if (state.phase === 'playing' && !state.rocketObjective && signEntries[state.currentIndex]) {
                     const cur = signEntries[state.currentIndex];
-                    if (cur.status === 'target') {
-                        cur.beaconMat.opacity = 0.34 + Math.sin(t * 5.2) * 0.16;
-                    }
+                    if (cur.status === 'target') cur.beaconMat.opacity = 0.34 + Math.sin(t * 5.2) * 0.16;
                 }
                 if (state.rocketObjective && state.phase === 'playing') {
                     rocketBeaconMat.opacity = 0.36 + Math.sin(t * 4.5) * 0.18;
                 }
 
                 if (state.phase === 'intro' || state.phase === 'menu') {
-                    // Scenic lunar vista with Earth glowing in the sky & Tintin rocket ahead
                     const angle = t * 0.055;
                     const cx = Math.sin(angle) * 28;
                     const cz = 32 + Math.cos(angle) * 14;
@@ -3639,24 +3892,18 @@
                     updateCinematic(dt);
                     updateParticles(dt);
                 } else {
-                    // Countdown or Playing
-                    if (state.phase === 'playing' && !state.paused) {
-                        updateRoverPhysics(dt);
-                    }
+                    if (state.phase === 'playing' && !state.paused) updateRoverPhysics(dt);
                     updateParticles(dt);
 
-                    // Sync Rover transform aligned smoothly with lunar slope
                     roverGroup.position.copy(state.pos);
                     getTerrainNormal(state.pos.x, state.pos.z, tmpNormal);
-                    tmpQuat.setFromUnitVectors(tmpUp, tmpNormal);
-                    tmpHeadingQuat.setFromAxisAngle(tmpUp, state.heading);
+                    tmpQuat.setFromUnitVectors(upVec, tmpNormal);
+                    tmpHeadingQuat.setFromAxisAngle(upVec, state.heading);
                     tmpQuat.multiply(tmpHeadingQuat);
                     roverTiltGroup.quaternion.slerp(tmpQuat, Math.min(1, dt * 10));
 
-                    // Dynamic shadow frustum centered on Rover
                     updateShadowFollow(state.pos.x, state.pos.y, state.pos.z);
 
-                    // Smooth follow camera behind Rover
                     state.camDist += (state.targetCamDist - state.camDist) * Math.min(1, dt * 8);
                     const camYaw = state.heading + state.camYawOffset;
                     const horiz = Math.cos(state.camPitch) * state.camDist;
@@ -3697,7 +3944,7 @@
                 const pr = Math.min(window.devicePixelRatio || 1, 2.0);
                 renderer.setPixelRatio(pr);
                 renderer.setSize(w, h);
-                starMat.size = 1.45 * pr;
+                starMat.size = 2.3 * pr;
             }
 
             window.addEventListener('resize', onResize);
