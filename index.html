@@ -708,4 +708,841 @@ function home(){
  $("route").onchange=$("mode").onchange=$("region").onchange=selection;selection();
  if(resume)button("continue",()=>{initAudio();restore()});
  button("start",()=>{
-  if(resume&&!confirm("Remplacer la
+if(resume&&!confirm("Remplacer la sauvegarde actuelle par une nouvelle mission ?"))return;
+  initAudio();
+  newGame();
+ });
+ button("library",()=>libraryMenu(true));
+ button("options",()=>optionsMenu(true));
+ button("help",()=>helpMenu(true));
+ button("introAgain",startIntro);
+}
+
+function resetWorld(){
+ rocket.position.set(launchSite.x,rocketY,launchSite.z);
+ rocket.rotation.set(0,0,0);
+ flame.visible=false;
+ rover.visible=true;
+ rover.scale.setScalar(1);
+ scene.fog.density=.0024;
+ tracks.count=0;
+ trackIndex=0;
+ lastTrack={x:999,z:999};
+ hintLeft=0;
+ waypoint=null;
+ previousRegion=-1;
+ wrongBook=-1;
+ collisionClock=0;
+ autoSave=0;
+ orbit=0;
+ pitch=.34;
+ cameraReady=false;
+ $("count").classList.add("hide");
+ $("label").classList.add("hide");
+ particles.forEach((p,i)=>{
+  p.life=0;
+  dustPositions[i*3+1]=-999;
+ });
+}
+
+function newGame(){
+ game={
+  type:routeChoice,
+  mode:routeChoice==="libre"?"guide":modeChoice,
+  region:regionChoice,
+  route:makeRoute(routeChoice,regionChoice),
+  found:[],
+  review:[],
+  visited:[],
+  hints:0,
+  mistakes:0,
+  jumps:0,
+  collisions:0,
+  time:0,
+  distance:0,
+  completed:false
+ };
+ resetWorld();
+ let start=startSite;
+ if(game.type==="region"){
+  const r=REGIONS[game.region];
+  start={x:r.x-83,z:r.z+83};
+ }
+ player.x=start.x;
+ player.z=start.z;
+ player.y=ground(player.x,player.z);
+ player.speed=0;
+ player.vy=0;
+ player.air=false;
+ player.fuel=100;
+ const next=nextBook();
+ player.heading=next?Math.atan2(player.x-next.x,player.z-next.z):0;
+ updateBeacons();
+ updateRover(0);
+ save();
+ countdown();
+}
+
+function restore(){
+ if(!validSave())return;
+ game=JSON.parse(JSON.stringify(saved.game));
+ if(!Array.isArray(game.review))game.review=[];
+ if(!Array.isArray(game.visited))game.visited=[];
+ for(const field of ["hints","mistakes","jumps","collisions","time","distance"]){
+  if(!Number.isFinite(game[field]))game[field]=0;
+ }
+ resetWorld();
+ player.x=clamp(saved.player.x,-290,290);
+ player.z=clamp(saved.player.z,-290,290);
+ player.heading=saved.player.heading||0;
+ player.fuel=clamp(saved.player.fuel??100,0,100);
+ player.y=ground(player.x,player.z);
+ player.speed=0;
+ player.vy=0;
+ player.air=false;
+ updateBeacons();
+ updateRover(0);
+ countdown();
+}
+
+function countdown(){
+ phase="countdown";
+ countClock=0;
+ countStage=-1;
+ resetInput();
+ $("modal").classList.add("hide");
+ $("intro").classList.add("hide");
+ $("hud").classList.add("hide");
+ $("count").classList.remove("hide");
+ $("count").textContent="3";
+ updateCamera(.016,true);
+}
+
+function resume(){
+ if(!game)return;
+ initAudio();
+ resetInput();
+ phase="play";
+ $("modal").classList.add("hide");
+ $("hud").classList.remove("hide");
+ updateBeacons();
+ updateHUD();
+}
+
+function pause(){
+ if(phase!=="play")return;
+ save();
+ pauseMenu();
+}
+
+function pauseMenu(){
+ phase="pause";
+ panel(`
+ <div class="eyebrow">MISSION EN PAUSE</div>
+ <h2>${REGIONS[regionAt(player.x,player.z)].name}</h2>
+ <div class="grid">
+  <div class="stat"><small>LIVRES</small><b>${game.found.length}/${game.route.length}</b></div>
+  <div class="stat"><small>TEMPS</small><b style="font-size:16px">${clock(game.time)}</b></div>
+ </div>
+ <button class="primary wide" id="resume">▶ REPRENDRE</button>
+ <div class="grid">
+  <button id="mapButton">🗺 Carte</button>
+  <button id="library">📖 Bibliothèque</button>
+  <button id="stats">📊 Statistiques</button>
+  <button id="options">⚙ Réglages</button>
+  <button id="help">🎮 Commandes</button>
+  <button id="recover">🛞 Débloquer le rover</button>
+ </div>
+ <button class="wide" id="switchMode">${game.mode==="guide"?"🧠 Passer en mode mémoire":"📡 Passer en mode guidé"}</button>
+ <button class="wide" id="quit">Sauvegarder et quitter</button>`);
+ button("resume",resume);
+ button("mapButton",mapMenu);
+ button("library",()=>libraryMenu(false));
+ button("stats",statsMenu);
+ button("options",()=>optionsMenu(false));
+ button("help",()=>helpMenu(false));
+ button("recover",()=>{
+  const r=REGIONS[regionAt(player.x,player.z)];
+  player.x=r.x-84;
+  player.z=r.z+85;
+  player.y=ground(player.x,player.z);
+  player.speed=0;
+  player.vy=0;
+  player.air=false;
+  cameraReady=false;
+  updateRover(0);
+  save();
+  resume();
+  toast("Rover repositionné dans la région");
+ });
+ $("switchMode").disabled=game.type==="libre";
+ button("switchMode",()=>{
+  game.mode=game.mode==="guide"?"memoire":"guide";
+  hintLeft=0;
+  waypoint=null;
+  save();
+  resume();
+ });
+ button("quit",()=>{save();home()});
+}
+
+function optionsMenu(fromHome){
+ panel(`
+ <div class="eyebrow">SYSTÈMES EMBARQUÉS</div>
+ <h2>Réglages</h2>
+ <button class="wide" id="music">🎵 Musique : ${settings.music?"ACTIVÉE":"DÉSACTIVÉE"}</button>
+ <button class="wide" id="sound">🔊 Effets : ${settings.sound?"ACTIVÉS":"DÉSACTIVÉS"}</button>
+ <button class="wide" id="lights">💡 Phares : ${settings.lights?"ALLUMÉS":"ÉTEINTS"}</button>
+ <button class="wide" id="quality">Graphismes : ${settings.eco?"ÉCONOMIQUES":"DÉTAILLÉS"}</button>
+ <p class="muted" style="margin-top:14px">Le mode économique réduit la résolution de rendu. Aucune voix ni synthèse vocale n’est utilisée.</p>
+ <button class="primary wide" id="back">RETOUR</button>`);
+ for(const [id,key] of [["music","music"],["sound","sound"],["lights","lights"],["quality","eco"]]){
+  button(id,()=>{
+   initAudio();
+   settings[key]=!settings[key];
+   store(OPTIONS,settings);
+   applySound();
+   applyLights();
+   resize();
+   optionsMenu(fromHome);
+  });
+ }
+ button("back",fromHome?home:pauseMenu);
+}
+
+function helpMenu(fromHome){
+ panel(`
+ <div class="eyebrow">MANUEL DE PILOTAGE</div>
+ <h2>Commandes</h2>
+ <h3>📱 Mobile et tablette</h3>
+ <p class="muted">
+ Joystick : avancer, reculer et tourner.<br>
+ FREIN : ralentir rapidement.<br>
+ SAUT : franchir les rochers.<br>
+ TURBO : maintenir pour accélérer.<br>
+ Glisser sur le paysage : tourner la caméra.<br>
+ Pincer à deux doigts : zoomer.<br>
+ ◉ : changer de caméra.
+ </p>
+ <h3>💻 Ordinateur</h3>
+ <p class="muted">
+ ZQSD, WASD ou flèches : conduite.<br>
+ Espace : saut. Majuscule : turbo. B : frein.<br>
+ C : caméra. M : carte. I : indice.<br>
+ L : phares. Échap : pause.<br>
+ Glisser la souris : caméra. Molette : zoom.
+ </p>
+ <h3>📖 La mission</h3>
+ <p class="muted">
+ Approche-toi à moins de quatre mètres du bon livre.<br><br>
+ Rouge : prochain objectif. Vert : livre retrouvé.
+ Les autres livres restent bleus.<br><br>
+ En mode mémoire, retrouve le livre suivant sans guidage.
+ L’indice révèle sa direction pendant quatre secondes.
+ Les livres ayant nécessité un indice ou une correction sont marqués ★ dans la bibliothèque.<br><br>
+ Le parcours rapide contient neuf livres : le premier de chaque région.
+ En exploration libre, l’ordre est libre.<br><br>
+ Une fois ton parcours terminé, retourne à la fusée.
+ </p>
+ <button class="primary wide" id="back">COMPRIS</button>`);
+ button("back",fromHome?home:pauseMenu);
+}
+
+function libraryMenu(fromHome){
+ const m=fromHome?(validSave()?saved.game:null):game;
+ const found=m?.found||[];
+ const reviews=m?.review||[];
+ let html=`
+ <div class="eyebrow">ARCHIVES BIBLIQUES</div>
+ <h2>Bibliothèque · ${found.length}/66</h2>
+ <p class="muted">✓ Retrouvé · ★ À réviser</p>
+ <button class="wide" id="backTop">RETOUR</button>`;
+ REGIONS.forEach(r=>{
+  const count=found.filter(id=>id>=r.start&&id<r.start+r.n).length;
+  html+=`<h3>${r.id+1}. ${r.name} · ${count}/${r.n}</h3>`;
+  for(let i=r.start;i<r.start+r.n;i++){
+   html+=`<div class="bookrow ${found.includes(i)?"done":""}">
+   <span class="number">${i+1}</span><span>${BOOKS[i]}</span>
+   <span style="color:#ffda8c">${reviews.includes(i)?"★":""}</span>
+   <span>${found.includes(i)?"✓":"○"}</span></div>`;
+  }
+ });
+ html+=`<button class="primary wide" id="back">RETOUR</button>`;
+ panel(html);
+ button("backTop",fromHome?home:pauseMenu);
+ button("back",fromHome?home:pauseMenu);
+}
+
+function statistics(){
+ return `
+ <div class="grid">
+ <div class="stat"><small>LIVRES</small><b>${game.found.length}/${game.route.length}</b></div>
+ <div class="stat"><small>DISTANCE</small><b>${meters(game.distance)}</b></div>
+ <div class="stat"><small>RÉGIONS VISITÉES</small><b>${game.visited.length}/9</b></div>
+ <div class="stat"><small>INDICES</small><b>${game.hints}</b></div>
+ <div class="stat"><small>SAUTS</small><b>${game.jumps}</b></div>
+ <div class="stat"><small>ERREURS</small><b>${game.mistakes}</b></div>
+ <div class="stat"><small>COLLISIONS</small><b>${game.collisions}</b></div>
+ <div class="stat"><small>TEMPS</small><b style="font-size:16px">${clock(game.time)}</b></div>
+ </div>
+ <h3>★ Livres à réviser</h3>
+ <p class="muted">${game.review.length?game.review.slice().sort((a,b)=>a-b).map(i=>BOOKS[i]).join(" · "):"Aucun pour le moment."}</p>`;
+}
+
+function statsMenu(){
+ panel(`<div class="eyebrow">JOURNAL DE MISSION</div><h2>Statistiques</h2>
+ <p class="muted">${routeName(game.type)} · ${game.mode==="guide"?"Guidé":"Mémoire"}</p>
+ ${statistics()}<button class="primary wide" id="back">RETOUR</button>`);
+ button("back",pauseMenu);
+}
+
+function mapMenu(){
+ if(!game)return;
+ phase="pause";
+ let selected=regionAt(player.x,player.z);
+ panel(`
+ <div class="eyebrow">NAVIGATION ORBITALE</div><h2>Carte interactive</h2>
+ <canvas id="map" width="660" height="660"></canvas>
+ <p class="muted" style="margin-top:8px">Touche une région pour la sélectionner.<br>▲ Rover · 🚀 Fusée · Vert : retrouvé · Rouge : objectif</p>
+ <div id="mapInfo"></div>
+ <button class="wide" id="navigate">📍 Naviguer vers cette région</button>
+ <button class="wide" id="clearNav">Revenir à l’objectif biblique</button>
+ <button class="primary wide" id="back">RETOUR</button>`);
+ const canvas=$("map"),c=canvas.getContext("2d");
+ const px=x=>(x+300)*1.1;
+ const pz=z=>(z+300)*1.1;
+ function draw(){
+  c.fillStyle="#071324";c.fillRect(0,0,660,660);
+  REGIONS.forEach(r=>{
+   const x=px(r.x-100),y=pz(r.z-100);
+   c.globalAlpha=.33;c.fillStyle=new T.Color(r.color).getStyle();c.fillRect(x+2,y+2,216,216);c.globalAlpha=1;
+   c.strokeStyle=r.id===selected?"#79ffe0":"#b0ddff40";c.lineWidth=r.id===selected?5:1;c.strokeRect(x+3,y+3,214,214);
+   c.fillStyle="#def6ff";c.textAlign="left";c.font="bold 21px sans-serif";c.fillText(String(r.id+1),x+12,y+27);
+   c.font="13px sans-serif";c.fillText(r.name,x+12,y+47);
+  });
+  const next=nextBook();
+  targets.forEach(t=>{
+   const found=game.found.includes(t.id);
+   const active=next&&t.id===next.id&&guided()&&!waypoint;
+   c.fillStyle=found?"#69ffad":active?"#ff4d74":"#9bbbd3";
+   c.beginPath();c.arc(px(t.x),pz(t.z),active?7:found?5:3,0,TAU);c.fill();
+  });
+  c.font="25px sans-serif";c.textAlign="center";c.fillText("🚀",px(launchSite.x),pz(launchSite.z));
+  c.save();c.translate(px(player.x),pz(player.z));c.rotate(-player.heading);
+  c.fillStyle="#79eeff";c.strokeStyle="#08293e";c.lineWidth=2;
+  c.beginPath();c.moveTo(0,-14);c.lineTo(9,11);c.lineTo(0,6);c.lineTo(-9,11);c.closePath();c.fill();c.stroke();c.restore();
+  const r=REGIONS[selected];
+  const found=game.found.filter(id=>id>=r.start&&id<r.start+r.n).length;
+  $("mapInfo").innerHTML=`<h3>${r.id+1}. ${r.name}</h3><p class="muted">${found}/${r.n} livres · ${meters(distance(player,r))} du centre<br>${BOOKS[r.start]}${r.n>1?" → "+BOOKS[r.start+r.n-1]:""}</p>`;
+ }
+ canvas.addEventListener("pointerdown",e=>{
+  const rect=canvas.getBoundingClientRect();
+  const x=(e.clientX-rect.left)/rect.width*600-300;
+  const z=(e.clientY-rect.top)/rect.height*600-300;
+  selected=regionAt(x,z);draw();
+ });
+ button("navigate",()=>{
+  const r=REGIONS[selected];waypoint={x:r.x,z:r.z,name:r.name};resume();toast("Navigation : "+r.name);
+ });
+ button("clearNav",()=>{waypoint=null;resume()});
+ button("back",pauseMenu);
+ draw();
+}
+
+function hint(){
+ if(phase!=="play"||!game||game.mode!=="memoire"||hintLeft>0||isReturning())return;
+ const next=nextBook();if(!next)return;
+ hintLeft=4;waypoint=null;game.hints++;review(next.id);
+ updateBeacons();updateHUD();save();
+ toast("💡 "+(next.id+1)+". "+BOOKS[next.id],4000);
+ beep(660,.25);beep(880,.25,.12);
+}
+
+function collect(t){
+ if(game.found.includes(t.id))return;
+ game.found.push(t.id);hintLeft=0;waypoint=null;wrongBook=-1;
+ chime();updateBeacons();updateHUD();save();
+ toast(isReturning()?"🚀 Parcours terminé ! Retourne à la fusée.":"✓ "+BOOKS[t.id]+" · "+game.found.length+"/"+game.route.length,isReturning()?5000:2400);
+}
+
+function checkCollection(){
+ if(isReturning()){
+  if(distance(player,launchSite)<9&&!player.air)beginLaunch();
+  return;
+ }
+ const next=nextBook();if(!next)return;
+ let wrong=false;
+ for(const t of targets){
+  if(game.found.includes(t.id)||distance(player,t)>4||player.y>t.y+4)continue;
+  if(game.type==="libre"||next.id===t.id){collect(t);return}
+  if(!game.route.includes(t.id))continue;
+  wrong=true;
+  if(wrongBook!==t.id){
+   wrongBook=t.id;game.mistakes++;review(next.id);
+   beep(140,.3);
+   toast(game.mode==="memoire"?"Ce n’est pas le prochain livre.":"Cherche d’abord : "+BOOKS[next.id]);
+  }
+ }
+ if(!wrong)wrongBook=-1;
+}
+
+const upAxis=new T.Vector3(0,1,0);
+const armA=new T.Vector3(),armB=new T.Vector3(),armDirection=new T.Vector3();
+function wheelPosition(x,z){
+ const c=Math.cos(player.heading),s=Math.sin(player.heading);
+ return {x:player.x+x*c+z*s,z:player.z-x*s+z*c};
+}
+function steering(){
+ return clamp(input.x+((keys.ArrowRight||keys.KeyD)?1:0)-((keys.ArrowLeft||keys.KeyA||keys.KeyQ)?1:0),-1,1);
+}
+function updateRover(dt){
+ rover.position.set(player.x,player.y,player.z);
+ rover.rotation.y=player.heading;
+ const front=wheelPosition(0,-1.3),rear=wheelPosition(0,1.3);
+ const left=wheelPosition(-1.3,0),right=wheelPosition(1.3,0);
+ const bodyPitch=player.air?0:clamp(Math.atan2(ground(front.x,front.z)-ground(rear.x,rear.z),2.6),-.5,.5);
+ const bodyRoll=player.air?0:clamp(Math.atan2(ground(right.x,right.z)-ground(left.x,left.z),2.6),-.5,.5);
+ const f=dt>0?1-Math.exp(-12*dt):1;
+ body.rotation.x=mix(body.rotation.x,bodyPitch,f);
+ body.rotation.z=mix(body.rotation.z,bodyRoll,f);
+ const turn=steering();
+ wheels.forEach(w=>{
+  const p=wheelPosition(w.x,w.z);
+  const y=player.air?.35:clamp(ground(p.x,p.z)-player.y+.54,.2,1.1);
+  w.g.position.set(w.x,y,w.z);
+  w.g.rotation.y=w.z<0?-turn*.35:w.z>0?turn*.12:0;
+  w.spin.rotation.x-=player.speed*dt/.52;
+  armA.set(w.side*.72,1,w.z*.77);armB.set(w.x,y,w.z);
+  armDirection.subVectors(armB,armA);
+  w.arm.position.copy(armA).lerp(armB,.5);
+  w.arm.scale.y=armDirection.length();
+  if(armDirection.lengthSq()>0)w.arm.quaternion.setFromUnitVectors(upAxis,armDirection.normalize());
+ });
+ tailMat.color.set(input.brake||keys.KeyB?0xff0026:0xff304e);
+}
+
+function physics(dt){
+ game.time+=dt;collisionClock=Math.max(0,collisionClock-dt);
+ const brake=input.brake||keys.KeyB;
+ let throttle=clamp(input.y+((keys.ArrowUp||keys.KeyW||keys.KeyZ)?1:0)-((keys.ArrowDown||keys.KeyS)?1:0),-1,1);
+ const turbo=(input.boost||keys.ShiftLeft||keys.ShiftRight)&&player.fuel>1&&!brake&&throttle>=0;
+ if(turbo){player.fuel=Math.max(0,player.fuel-23*dt);throttle=1}
+ else player.fuel=Math.min(100,player.fuel+11*dt);
+ if(input.jump){
+  if(!player.air){player.air=true;player.vy=3.45;game.jumps++;beep(220,.25)}
+  input.jump=false;
+ }
+ if(brake){
+  const decel=19*dt;
+  player.speed=Math.abs(player.speed)<decel?0:player.speed-Math.sign(player.speed)*decel;
+ }else if(Math.abs(throttle)>.05){
+  const targetSpeed=throttle*(throttle>0?(turbo?24:13):6);
+  player.speed+=clamp(targetSpeed-player.speed,-10*dt,10*dt)*(player.air?.3:1);
+ }else{
+  const drag=(player.air?.18:2.6)*dt;
+  player.speed=Math.abs(player.speed)<drag?0:player.speed-Math.sign(player.speed)*drag;
+ }
+ player.heading=angleWrap(player.heading-steering()*(player.speed<-.2?-1:1)*(1.85-Math.min(Math.abs(player.speed),18)*.035)*(player.air?.4:1)*dt);
+ if(player.air){player.vy-=1.62*dt;player.y+=player.vy*dt}
+ const oldX=player.x,oldZ=player.z;
+ let x=player.x-Math.sin(player.heading)*player.speed*dt;
+ let z=player.z-Math.cos(player.heading)*player.speed*dt;
+ if(Math.abs(x)>291||Math.abs(z)>291){
+  x=clamp(x,-291,291);z=clamp(z,-291,291);player.speed*=.4;
+  if(collisionClock<=0){toast("Limite de la zone d’exploration");collisionClock=2}
+ }
+ for(const r of rocks){
+  if(r.r<.7)continue;
+  let dx=x-r.x,dz=z-r.z;
+  const limit=r.r+1;
+  if(Math.abs(dx)>limit||Math.abs(dz)>limit)continue;
+  const d=Math.hypot(dx,dz);
+  if(d>=limit||player.y+.2>ground(r.x,r.z)+r.h)continue;
+  if(d<.001){dx=1;dz=0}
+  const len=Math.hypot(dx,dz);
+  x=r.x+dx/len*(limit+.02);z=r.z+dz/len*(limit+.02);
+  if(Math.abs(player.speed)>2&&collisionClock<=0){
+   game.collisions++;collisionClock=.8;beep(90,.18);
+   if(Math.abs(player.speed)>6)toast("Obstacle — utilise le saut ↑",1300);
+  }
+  player.speed*=.25;
+ }
+ const rd=Math.hypot(x-launchSite.x,z-launchSite.z);
+ if(rd<4&&!isReturning()){
+  const a=Math.atan2(z-launchSite.z,x-launchSite.x);
+  x=launchSite.x+Math.cos(a)*4;z=launchSite.z+Math.sin(a)*4;player.speed*=.3;
+ }
+ player.x=x;player.z=z;
+ const floor=ground(x,z);
+ if(player.air){
+  if(player.y<=floor){
+   player.air=false;player.y=floor;player.vy=0;
+   for(let k=0;k<8;k++)emitDust(x+(Math.random()-.5)*3,floor+.3,z+(Math.random()-.5)*3,2);
+  }
+ }else player.y=floor;
+ game.distance+=Math.hypot(x-oldX,z-oldZ);
+ if(!player.air&&Math.abs(player.speed)>.8&&distance(player,lastTrack)>.48){
+  for(const side of [-1,1]){
+   const p=wheelPosition(side*1.3,1.3);
+   dummy.position.set(p.x,ground(p.x,p.z)+.1,p.z);
+   dummy.rotation.set(-PI/2,0,player.heading);
+   dummy.scale.set(1,1,1);dummy.updateMatrix();
+   tracks.setMatrixAt(trackIndex++%trackCount,dummy.matrix);
+   if(Math.abs(player.speed)>2)emitDust(p.x,ground(p.x,p.z)+.3,p.z,1);
+  }
+  tracks.count=Math.min(trackCount,trackIndex);tracks.instanceMatrix.needsUpdate=true;
+  lastTrack={x,z};
+ }
+ const ri=regionAt(x,z);
+ if(ri!==previousRegion){
+  previousRegion=ri;
+  if(!game.visited.includes(ri)){
+   game.visited.push(ri);toast("Région "+(ri+1)+" — "+REGIONS[ri].name,2800);
+  }
+ }
+ if(waypoint&&distance(player,waypoint)<12){
+  waypoint=null;updateBeacons();toast("Destination atteinte");
+ }
+ checkCollection();
+}
+
+const cameraPosition=new T.Vector3(),cameraLook=new T.Vector3();
+const desiredPosition=new T.Vector3(),desiredLook=new T.Vector3();
+function updateCamera(dt,force=false){
+ const h=player.heading,a=h+orbit,fx=-Math.sin(h),fz=-Math.cos(h);
+ const portrait=innerHeight>innerWidth;
+ if(cameraMode===2){
+  desiredPosition.set(player.x+fx*1.12,player.y+2.65,player.z+fz*1.12);
+  desiredLook.set(desiredPosition.x-Math.sin(a)*18,desiredPosition.y+(pitch-.34)*10-.5,desiredPosition.z-Math.cos(a)*18);
+ }else{
+  const d=(cameraMode===0?(portrait?11:9):cameraMode===1?17:27)*zoom;
+  const elevation=cameraMode===3?1.31:clamp(pitch+(cameraMode===1?.15:0),.06,1.35);
+  desiredPosition.set(player.x+Math.sin(a)*d*Math.cos(elevation),player.y+1.7+d*Math.sin(elevation),player.z+Math.cos(a)*d*Math.cos(elevation));
+  desiredLook.set(player.x+fx*(cameraMode===0?1.8:0),player.y+1.3,player.z+fz*(cameraMode===0?1.8:0));
+  desiredPosition.y=Math.max(desiredPosition.y,ground(desiredPosition.x,desiredPosition.z)+1.1);
+  for(let i=1;i<6;i++){
+   const t=i/6,x=mix(desiredLook.x,desiredPosition.x,t),z=mix(desiredLook.z,desiredPosition.z,t);
+   const y=mix(desiredLook.y,desiredPosition.y,t),floor=ground(x,z)+.6;
+   if(y<floor)desiredPosition.y+=(floor-y)/t;
+  }
+ }
+ const f=force||!cameraReady?1:1-Math.exp(-(cameraMode===2?18:8)*dt);
+ cameraPosition.lerp(desiredPosition,f);cameraLook.lerp(desiredLook,f);
+ camera.position.copy(cameraPosition);camera.lookAt(cameraLook);camera.updateMatrixWorld();
+ cameraReady=true;
+}
+function changeCamera(){
+ cameraMode=(cameraMode+1)%4;orbit=0;pitch=.34;cameraReady=false;
+ toast(["Caméra de poursuite","Caméra panoramique","Caméra embarquée","Caméra aérienne"][cameraMode],1400);
+}
+function localPoint(p){
+ const dx=p.x-player.x,dz=p.z-player.z,c=Math.cos(player.heading),s=Math.sin(player.heading);
+ return {x:dx*c-dz*s,z:dx*s+dz*c};
+}
+
+const radarContext=$("radar").getContext("2d");
+function drawRadar(){
+ const c=radarContext;
+ c.clearRect(0,0,200,200);
+ c.save();c.beginPath();c.arc(100,100,94,0,TAU);c.clip();
+ c.fillStyle="#071b2b";c.fillRect(0,0,200,200);
+ for(let r=31;r<=94;r+=31){
+  c.strokeStyle="#83eaff35";c.lineWidth=1.5;c.beginPath();c.arc(100,100,r,0,TAU);c.stroke();
+ }
+ c.strokeStyle="#85eaff30";c.beginPath();c.moveTo(6,100);c.lineTo(194,100);c.moveTo(100,6);c.lineTo(100,194);c.stroke();
+ const sweep=time*.9;
+ c.strokeStyle="#79ffd366";c.beginPath();c.moveTo(100,100);c.lineTo(100+Math.cos(sweep)*94,100+Math.sin(sweep)*94);c.stroke();
+ targets.forEach(t=>{
+  if(distance(player,t)>60)return;
+  const p=localPoint(t);
+  c.fillStyle=game.found.includes(t.id)?"#72ffb0":"#8bc5e9";
+  c.beginPath();c.arc(100+p.x*1.4,100+p.z*1.4,game.found.includes(t.id)?3.5:2,0,TAU);c.fill();
+ });
+ const dest=destination();
+ if(dest&&guided()){
+  const p=localPoint(dest),d=Math.hypot(p.x,p.z),scale=Math.min(1.4,79/Math.max(d,.001));
+  const x=100+p.x*scale,y=100+p.z*scale;
+  c.strokeStyle=c.fillStyle=waypoint?"#ffdb85":"#ff577c";
+  c.setLineDash([4,5]);c.beginPath();c.moveTo(100,100);c.lineTo(x,y);c.stroke();c.setLineDash([]);
+  c.beginPath();c.arc(x,y,6,0,TAU);c.fill();
+ }
+ c.fillStyle="#8cf6ff";c.beginPath();c.moveTo(100,86);c.lineTo(109,111);c.lineTo(100,106);c.lineTo(91,111);c.closePath();c.fill();
+ c.restore();
+ c.strokeStyle="#7feaff99";c.lineWidth=2;c.beginPath();c.arc(100,100,94,0,TAU);c.stroke();
+}
+
+function updateHUD(){
+ if(!game)return;
+ const next=nextBook(),dest=destination();
+ $("area").textContent=REGIONS[regionAt(player.x,player.z)].name;
+ $("target").textContent=waypoint?"📍 "+waypoint.name:isReturning()?"🚀 Retour à la fusée":game.type==="libre"?"Exploration libre":game.mode==="memoire"&&hintLeft<=0?"Quel est le livre suivant ?":next?(next.id+1)+". "+BOOKS[next.id]:"Mission terminée";
+ $("progress").textContent=game.found.length+" / "+game.route.length+" livres · "+(game.mode==="memoire"?"Mémoire":"Guidé");
+ $("progressbar").style.width=game.found.length/game.route.length*100+"%";
+ $("speed").textContent=Math.round(Math.abs(player.speed)*3.6);
+ $("fuelbar").style.width=player.fuel+"%";
+ $("fuelbar").style.background=player.fuel<20?"#ff697b":"linear-gradient(90deg,#ffcc7e,#71ffc5)";
+ const showHint=game.mode==="memoire"&&!isReturning()&&game.type!=="libre";
+ $("hint").classList.toggle("hide",!showHint);
+ $("hint").disabled=hintLeft>0;
+ $("hint").textContent=hintLeft>0?"💡 "+Math.ceil(hintLeft)+" s":"💡 Indice · 4 s";
+ if(dest&&guided()){
+  const p=localPoint(dest),d=meters(distance(player,dest));
+  $("direction").classList.remove("hide");
+  $("arrow").style.transform="rotate("+Math.atan2(p.x,-p.z)+"rad)";
+  $("arrow").style.color=waypoint?"#ffdb85":"#ff617b";
+  $("navdistance").textContent=d;$("distance").textContent=d;
+ }else{
+  $("direction").classList.add("hide");$("distance").textContent="— — —";
+ }
+ drawRadar();
+}
+const labelPoint=new T.Vector3();
+function updateLabel(){
+ const label=$("label");
+ if(phase!=="play"||isReturning()){label.classList.add("hide");return}
+ let selected=null,best=32;
+ const next=nextBook();
+ for(const t of targets){
+  if(game.found.includes(t.id))continue;
+  const d=distance(player,t);
+  if(d<best){selected=t;best=d}
+ }
+ if(next&&guided()&&!waypoint&&distance(player,next)<45)selected=next;
+ if(!selected){label.classList.add("hide");return}
+ labelPoint.set(selected.x,selected.y+4.3,selected.z).project(camera);
+ if(labelPoint.z<-1||labelPoint.z>1||Math.abs(labelPoint.x)>.9||Math.abs(labelPoint.y)>.9){
+  label.classList.add("hide");return;
+ }
+ label.style.left=clamp((labelPoint.x*.5+.5)*innerWidth,95,innerWidth-95)+"px";
+ label.style.top=clamp((-labelPoint.y*.5+.5)*innerHeight,110,innerHeight-25)+"px";
+ label.innerHTML=`<small>LIVRE HOLOGRAPHIQUE · ${meters(distance(player,selected))}</small>${selected.id+1}. ${BOOKS[selected.id]}`;
+ label.classList.remove("hide");
+}
+
+function startIntro(){
+ phase="intro";introClock=0;resetInput();resetWorld();
+ $("modal").classList.add("hide");$("hud").classList.add("hide");$("intro").classList.remove("hide");
+ player.x=startSite.x;player.z=startSite.z;player.y=ground(player.x,player.z);player.heading=-.4;player.speed=0;
+ updateRover(0);updateIntro(0);
+}
+function updateIntro(dt){
+ introClock+=dt;
+ const t=clamp(introClock/10,0,1),s=t*t*(3-2*t),a=mix(-.9,.5,s),d=mix(100,33,s);
+ camera.position.set(launchSite.x+Math.sin(a)*d,rocketY+mix(52,12,s),launchSite.z+Math.cos(a)*d);
+ camera.lookAt(launchSite.x,rocketY+11,launchSite.z);
+ camera.updateMatrixWorld();
+ if(introClock>16)home();
+}
+function beginLaunch(){
+ phase="launch";launchClock=0;resetInput();save();
+ boarding={x:player.x,z:player.z,y:player.y};
+ player.speed=0;
+ $("hud").classList.add("hide");$("label").classList.add("hide");
+ toast("🚀 Procédure d’embarquement…",2500);
+ chime();
+}
+function updateLaunch(dt){
+ launchClock+=dt;
+ const t=launchClock;
+ if(t<2.6){
+  let f=clamp(t/2.6,0,1);f=f*f*(3-2*f);
+  player.x=mix(boarding.x,launchSite.x,f);
+  player.z=mix(boarding.z,launchSite.z+2,f);
+  player.y=mix(boarding.y,rocketY,f);
+  rover.scale.setScalar(Math.max(.02,1-Math.max(0,(t-1.6)/1)));
+  updateRover(dt);
+ }else{
+  rover.visible=false;
+  if(!flame.visible){
+   flame.visible=true;beep(65,2);beep(95,2,.2);
+   toast("Décollage — retour vers la Terre",3000);
+  }
+  const ascent=Math.max(0,t-3.8),altitude=ascent*ascent*3;
+  rocket.position.y=rocketY+altitude;
+  rocket.position.z=launchSite.z-ascent*ascent*.35;
+  rocket.rotation.x=-Math.min(.35,ascent*.04);
+  flame.scale.y=1+Math.random()*.35;
+  if(t<7){
+   for(let k=0;k<3;k++)emitDust(launchSite.x+(Math.random()-.5)*12,rocketY+.4,launchSite.z+(Math.random()-.5)*12,5);
+  }
+ }
+ const a=.7+t*.09,d=30+t*2;
+ camera.position.set(rocket.position.x+Math.sin(a)*d,rocketY+13+(rocket.position.y-rocketY)*.75,rocket.position.z+Math.cos(a)*d);
+ camera.lookAt(rocket.position.x,rocket.position.y+10,rocket.position.z);camera.updateMatrixWorld();
+ if(t>12.5)finish();
+}
+function finish(){
+ if(game.completed)return;
+ game.completed=true;phase="complete";flame.visible=false;chime();
+ saved={game:JSON.parse(JSON.stringify(game)),player:{x:player.x,z:player.z,heading:player.heading,fuel:player.fuel}};
+ store(SAVE,saved);
+ panel(`
+ <div style="text-align:center">
+ <div style="font-size:52px">🏆</div>
+ <div class="eyebrow">RETOUR SUR TERRE</div>
+ <h2 style="color:#8affc8;margin-top:12px">MISSION ACCOMPLIE !</h2>
+ <p class="muted">Félicitations ! Tu as retrouvé les ${game.route.length} livres de ton parcours et rejoint la fusée.</p>
+ ${game.found.length===66?'<h3>66 / 66 · De la Genèse à la Révélation</h3>':""}
+ </div>
+ ${statistics()}
+ <button class="primary wide" id="replay">🚀 REJOUER</button>
+ <button class="wide" id="backHome">MENU PRINCIPAL</button>`);
+ button("replay",()=>{routeChoice=game.type;modeChoice=game.mode;regionChoice=game.region;newGame()});
+ button("backHome",()=>{resetWorld();home()});
+}
+
+function moveStick(e){
+ const r=$("joystick").getBoundingClientRect(),radius=r.width*.32;
+ let x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;
+ const d=Math.hypot(x,y);
+ if(d>radius){x=x/d*radius;y=y/d*radius}
+ input.x=x/radius;input.y=-y/radius;
+ if(Math.abs(input.x)<.07)input.x=0;
+ if(Math.abs(input.y)<.07)input.y=0;
+ $("knob").style.transform=`translate(calc(-50% + ${x}px),calc(-50% + ${y}px))`;
+}
+$("joystick").addEventListener("pointerdown",e=>{
+ if(phase!=="play")return;e.preventDefault();stickPointer=e.pointerId;
+ $("joystick").setPointerCapture(e.pointerId);moveStick(e);
+});
+$("joystick").addEventListener("pointermove",e=>{if(e.pointerId===stickPointer){e.preventDefault();moveStick(e)}});
+function releaseStick(e){
+ if(e.pointerId!==stickPointer)return;
+ stickPointer=null;input.x=input.y=0;$("knob").style.transform="translate(-50%,-50%)";
+}
+for(const event of ["pointerup","pointercancel","lostpointercapture"])$("joystick").addEventListener(event,releaseStick);
+
+function hold(id,key){
+ const b=$(id);let active=null;
+ b.addEventListener("pointerdown",e=>{
+  if(phase!=="play")return;e.preventDefault();active=e.pointerId;input[key]=true;b.classList.add("pressed");b.setPointerCapture(e.pointerId);
+ });
+ for(const type of ["pointerup","pointercancel","lostpointercapture"]){
+  b.addEventListener(type,e=>{if(e.pointerId===active){active=null;input[key]=false;b.classList.remove("pressed")}});
+ }
+}
+hold("boost","boost");hold("brake","brake");
+$("jump").addEventListener("pointerdown",e=>{if(phase==="play"){e.preventDefault();input.jump=true}});
+button("cameraButton",changeCamera);button("menuButton",pause);button("hint",hint);
+button("skipIntro",()=>{initAudio();home()});
+
+$("scene").addEventListener("pointerdown",e=>{
+ if(phase!=="play")return;e.preventDefault();
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});$("scene").setPointerCapture(e.pointerId);
+ if(pointers.size===2){
+  const p=[...pointers.values()];pinchDistance=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+ }
+});
+$("scene").addEventListener("pointermove",e=>{
+ if(phase!=="play"||!pointers.has(e.pointerId))return;e.preventDefault();
+ const old=pointers.get(e.pointerId),dx=e.clientX-old.x,dy=e.clientY-old.y;
+ pointers.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(pointers.size===1){orbit-=dx*.007;pitch=clamp(pitch+dy*.005,.05,1.2)}
+ else if(pointers.size===2){
+  const p=[...pointers.values()],d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
+  if(d>5&&pinchDistance>5)zoom=clamp(zoom*pinchDistance/d,.55,2.5);
+  pinchDistance=d;
+ }
+});
+for(const event of ["pointerup","pointercancel","lostpointercapture"]){
+ $("scene").addEventListener(event,e=>{pointers.delete(e.pointerId);pinchDistance=0});
+}
+$("scene").addEventListener("wheel",e=>{
+ if(phase!=="play")return;e.preventDefault();zoom=clamp(zoom+e.deltaY*.001,.55,2.5);
+},{passive:false});
+$("scene").addEventListener("contextmenu",e=>e.preventDefault());
+
+addEventListener("keydown",e=>{
+ if(e.code==="Escape"){if(phase==="play")pause();else if(phase==="pause")resume();return}
+ if(phase!=="play")return;
+ if(["Space","ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(e.code))e.preventDefault();
+ keys[e.code]=true;if(e.repeat)return;
+ if(e.code==="Space")input.jump=true;
+ if(e.code==="KeyC")changeCamera();
+ if(e.code==="KeyI")hint();
+ if(e.code==="KeyM"){save();mapMenu()}
+ if(e.code==="KeyL"){settings.lights=!settings.lights;applyLights();store(OPTIONS,settings)}
+});
+addEventListener("keyup",e=>{keys[e.code]=false});
+addEventListener("blur",()=>{resetInput();if(phase==="play")pause()});
+addEventListener("pagehide",save);
+document.addEventListener("visibilitychange",()=>{
+ if(document.hidden){if(phase==="play")pause();if(audio)audio.suspend().catch(()=>{})}
+});
+$("scene").addEventListener("webglcontextlost",e=>{
+ e.preventDefault();save();window.showGameError("Le navigateur a interrompu l’affichage 3D. Recharge le jeu, puis utilise les graphismes économiques.");
+});
+
+function environment(dt){
+ time+=dt;
+ earth.rotation.y+=dt*.014;clouds.rotation.y+=dt*.022;
+ sky.position.copy(camera.position);
+ const anchor=phase==="intro"||phase==="menu"?{x:launchSite.x,y:rocketY,z:launchSite.z}:phase==="launch"?rocket.position:player;
+ sun.position.set(anchor.x-55,anchor.y+80,anchor.z-35);
+ sun.target.position.set(anchor.x,anchor.y,anchor.z);sun.target.updateMatrixWorld();
+ const next=nextBook();
+ bookObjects.forEach((o,i)=>{
+  const t=targets[i],d=distance(player,t),found=game&&game.found.includes(i);
+  o.g.visible=d<155||(next&&next.id===i)||phase==="intro";
+  if(!o.g.visible)return;
+  if(!found){o.b.rotation.y=time*.7+i*.4;o.b.position.y=2+Math.sin(time*2+i)*.2;o.halo.position.y=o.b.position.y}
+  o.ring.scale.setScalar(1+Math.sin(time*2.5+i)*.05);
+ });
+ updateDust(dt);
+ if(audio){
+  motorGain.gain.setTargetAtTime(phase==="play"&&settings.sound?Math.min(.035,Math.abs(player.speed)*.0025):0,audio.currentTime,.1);
+  motorOsc.frequency.setTargetAtTime(40+Math.abs(player.speed)*4,audio.currentTime,.1);
+ }
+}
+
+let lastFrame=performance.now(),lastRender=0;
+function frame(now){
+ requestAnimationFrame(frame);
+ if(document.hidden){lastFrame=now;return}
+ if(settings.eco&&now-lastRender<31)return;
+ lastRender=now;
+ const dt=Math.min(.075,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
+ if(phase==="intro")updateIntro(dt);
+ else if(phase==="menu"){
+  const a=time*.045+.7;
+  camera.position.set(launchSite.x+Math.sin(a)*39,rocketY+15,launchSite.z+Math.cos(a)*39);
+  camera.lookAt(launchSite.x,rocketY+10,launchSite.z);camera.updateMatrixWorld();
+ }else if(phase==="countdown"){
+  countClock+=dt;
+  const stage=Math.floor(countClock);
+  if(stage!==countStage){
+   countStage=stage;$("count").textContent=stage<3?String(3-stage):"PARTEZ !";
+   beep(stage<3?440:880,.25);
+  }
+  updateCamera(dt);
+  if(countClock>3.7){
+   $("count").classList.add("hide");resume();
+   toast(isReturning()?"Retourne à la fusée":game.mode==="memoire"?"Mode mémoire — quel est le livre suivant ?":"Mission démarrée !");
+  }
+ }else if(phase==="play"){
+  if(hintLeft>0){
+   hintLeft=Math.max(0,hintLeft-dt);
+   if(hintLeft===0)updateBeacons();
+  }
+  const steps=Math.max(1,Math.ceil(dt/(1/60)));
+  for(let i=0;i<steps&&phase==="play";i++)physics(dt/steps);
+  if(phase==="play"){
+   updateRover(dt);updateCamera(dt);updateLabel();
+   hudClock+=dt;autoSave+=dt;
+   if(hudClock>.08){updateHUD();hudClock=0}
+   if(autoSave>4){save();autoSave=0}
+   if(game.type==="libre")updateBeacons();
+  }
+ }else if(phase==="launch")updateLaunch(dt);
+ environment(dt);
+ renderer.render(scene,camera);
+}
+
+if(!validSave())saved=null;
+startIntro();
+$("loading").style.display="none";
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
+```
