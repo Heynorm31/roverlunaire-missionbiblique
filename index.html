@@ -3,5157 +3,709 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="theme-color" content="#050914">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b17">
 <title>MISSION 66 — Rover Lunaire Biblique</title>
 <style>
-:root{
- --cyan:#67ecff;
- --green:#62ffae;
- --red:#ff5068;
- --gold:#ffd483;
- --glass:rgba(7,17,34,.84);
- --edge:rgba(141,218,255,.25);
-}
-*{
- box-sizing:border-box;
- -webkit-tap-highlight-color:transparent;
- -webkit-user-select:none;
- user-select:none;
-}
-html,body{
- margin:0;width:100%;height:100%;overflow:hidden;
- background:#02050c;color:#eef8ff;
- font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- overscroll-behavior:none;
-}
-body{touch-action:none}
-#world{
- position:fixed;inset:0;width:100%;height:100%;
- display:block;touch-action:none;
-}
-button,select{
- font:inherit;color:white;
- border:1px solid var(--edge);
- background:rgba(15,35,57,.91);
- border-radius:12px;padding:12px;
- cursor:pointer;touch-action:manipulation;
-}
-button:active,.held{
- background:#286382!important;
- transform:scale(.96);
-}
-button:disabled{opacity:.45;cursor:default}
-select{width:100%;margin:5px 0 12px;background:#12243b}
-option{background:#12243b}
-h1,h2,h3,p{margin:0}
-h2{font-size:23px;margin-bottom:12px}
-h3{font-size:15px;color:var(--cyan);margin:14px 0 8px}
-small,.muted{color:#a4bbcf;font-size:12px;line-height:1.6}
+:root{color-scheme:dark;--cyan:#7feaff;--green:#79ffc1;--edge:#8de0ff40}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#030711;color:#eff9ff;font-family:system-ui,-apple-system,sans-serif;overscroll-behavior:none}
+body{touch-action:none;user-select:none;-webkit-user-select:none}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+button,select{font:inherit;color:#eff9ff;background:#152c45;border:1px solid var(--edge);border-radius:12px;padding:12px;cursor:pointer}
+button:active,.pressed{background:#296580!important}
+button:disabled{opacity:.45}
+.primary{background:linear-gradient(110deg,#67e6ff,#78ffc2);color:#05202c;border:0;font-weight:850}
+.wide{display:block;width:100%;margin-top:10px}
 .hide{display:none!important}
-.layer{
- position:fixed;inset:0;z-index:20;
- display:flex;align-items:center;justify-content:center;
- padding:16px;
-}
-#intro{
- background:linear-gradient(180deg,rgba(0,4,13,.15),transparent 40%,rgba(1,8,19,.86));
- flex-direction:column;justify-content:flex-end;text-align:center;
- padding-bottom:max(8vh,env(safe-area-inset-bottom));
-}
-.eyebrow{
- color:var(--cyan);font-size:11px;letter-spacing:4px;
- font-weight:700;text-transform:uppercase;
-}
-.logo{
- font-size:clamp(34px,8.5vw,83px);
- font-weight:950;letter-spacing:-2px;line-height:1.06;
- text-shadow:0 0 35px #4587b4;
-}
-.logo span{color:var(--cyan)}
-.subtitle{
- font-size:clamp(12px,3vw,20px);
- letter-spacing:3px;margin:10px 0 24px;
-}
-.primary{
- background:linear-gradient(115deg,#35dbea,#5af6c3);
- color:#041b26;font-weight:850;border:0;
- padding:15px 22px;box-shadow:0 0 25px #32d9ed33;
-}
-.primary:active{color:white}
-.wide{width:100%;margin-top:9px}
-#dialog{
- background:#020712a0;
- backdrop-filter:blur(5px);
-}
-.panel{
- width:min(100%,530px);
- max-height:92dvh;overflow:auto;
- border:1px solid #92dfff40;
- background:linear-gradient(145deg,#10223af7,#060d1dfc);
- padding:20px;border-radius:23px;
- box-shadow:0 25px 100px #0008;
- touch-action:pan-y;
- -webkit-overflow-scrolling:touch;
-}
-.row{display:flex;gap:8px;align-items:center}
-.row>*{flex:1;min-width:0}
-.between{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.grid2 button{font-size:13px}
-.rule{border:0;border-top:1px solid var(--edge);margin:15px 0}
-.tag{
- display:inline-block;font-size:10px;letter-spacing:1.6px;
- color:var(--cyan);font-weight:750;
-}
-#hud{
- position:fixed;inset:0;z-index:4;
- pointer-events:none;
-}
-#hud button,#stick{pointer-events:auto;touch-action:none}
-.glass{
- background:var(--glass);border:1px solid var(--edge);
- border-radius:15px;box-shadow:0 4px 20px #0003;
-}
-#objective{
- position:absolute;top:max(12px,env(safe-area-inset-top));
- left:max(12px,env(safe-area-inset-left));
- padding:10px 13px;
- width:min(65vw,340px);
-}
-#regionName{
- color:var(--cyan);font-size:10px;
- font-weight:750;letter-spacing:.55px;
-}
-#targetName{
- font-size:clamp(14px,3.8vw,21px);
- font-weight:800;white-space:nowrap;
- overflow:hidden;text-overflow:ellipsis;
- margin:3px 0;
-}
-#progressInfo{font-size:11px;color:#b8ccde}
-.bar{
- height:5px;background:#a2d6ff24;border-radius:10px;
- overflow:hidden;margin-top:7px;
-}
-.bar>i{
- display:block;height:100%;width:0%;
- background:linear-gradient(90deg,#20c7fa,#6bffca);
- transition:width .15s;
-}
-#tools{
- position:absolute;right:max(12px,env(safe-area-inset-right));
- top:max(12px,env(safe-area-inset-top));
- display:flex;gap:6px;
-}
-#tools button{
- padding:0;width:42px;height:42px;
- font-size:21px;border-radius:13px;
- background:var(--glass);
-}
-#radarBox{
- position:absolute;right:max(12px,env(safe-area-inset-right));
- top:calc(max(12px,env(safe-area-inset-top)) + 53px);
- width:108px;text-align:center;padding:4px;
-}
-#radar{width:96px;height:96px;display:block;margin:auto}
-#distance{font-weight:750;font-size:13px;padding-bottom:4px}
-#navArrow{
- position:absolute;top:29%;left:50%;
- transform:translateX(-50%);
- text-shadow:0 2px 10px #000;
- color:#fff;text-align:center;
-}
-#arrow{
- font-size:33px;line-height:1;
- color:var(--red);filter:drop-shadow(0 0 6px #ff305599);
-}
-#navText{font-size:11px;font-weight:700;margin-top:4px}
-#bookLabel{
- position:absolute;transform:translate(-50%,-100%);
- max-width:75vw;white-space:nowrap;
- background:#071222e8;border:1px solid #ff6a7b;
- border-radius:9px;padding:7px 12px;text-align:center;
- font-weight:750;font-size:15px;
- box-shadow:0 0 16px #ff426644;
-}
-#bookLabel small{display:block;font-size:10px;color:#ffb1bc}
-#stick{
- position:absolute;
- left:max(19px,env(safe-area-inset-left));
- bottom:calc(25px + env(safe-area-inset-bottom));
- width:clamp(115px,30vw,157px);aspect-ratio:1;
- border:2px solid #a8ecff42;border-radius:50%;
- background:radial-gradient(circle,#77dfff19,#07142399);
- box-shadow:inset 0 0 28px #75d7ff15;
-}
-#stick:before,#stick:after{
- content:"";position:absolute;
- background:#b9eaff2b;
- top:50%;left:12%;width:76%;height:1px;
-}
-#stick:after{transform:rotate(90deg)}
-#knob{
- position:absolute;left:50%;top:50%;
- width:42%;height:42%;border-radius:50%;
- transform:translate(-50%,-50%);
- background:linear-gradient(140deg,#84d9f9aa,#275372cc);
- border:2px solid #a5edff;
- box-shadow:0 0 16px #52caf844;
-}
-#actions{
- position:absolute;
- right:max(14px,env(safe-area-inset-right));
- bottom:calc(22px + env(safe-area-inset-bottom));
- width:157px;height:149px;
-}
-#actions button{
- position:absolute;border-radius:50%;
- width:69px;height:69px;
- font-size:11px;font-weight:800;
- padding:0;display:flex;flex-direction:column;
- align-items:center;justify-content:center;
- box-shadow:inset 0 0 20px #ffffff0c;
-}
-#actions b{font-size:23px;line-height:1.2}
-#brake{left:0;bottom:0;background:#531c35c9;border-color:#ff728b}
-#jump{right:0;bottom:0;background:#153c67c9;border-color:#78bcff}
-#boost{right:19px;top:0;background:#175446cb;border-color:#68ffbf}
-#speedBox{
- position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));
- left:50%;transform:translateX(-50%);
- width:122px;padding:9px 11px;text-align:center;
-}
-#speed{font-size:22px;font-weight:850}
-#speedBox small{font-size:10px}
-#turboBar{background:linear-gradient(90deg,#ffac47,#6affc3)}
-#hint{
- position:absolute;left:max(14px,env(safe-area-inset-left));
- top:calc(max(12px,env(safe-area-inset-top)) + 105px);
- font-size:12px;background:#152e49e8;
-}
-#toast{
- position:fixed;z-index:12;top:40%;left:50%;
- transform:translate(-50%,-50%);
- width:max-content;max-width:90vw;text-align:center;
- pointer-events:none;padding:12px 18px;
- background:#071627e8;border:1px solid #66ecc666;
- border-radius:14px;font-weight:750;
- color:#8affc3;
-}
-#countdown{
- position:fixed;inset:0;
- display:flex;align-items:center;justify-content:center;
- z-index:14;pointer-events:none;
- font-weight:950;font-size:clamp(58px,15vw,150px);
- text-shadow:0 0 50px #55dfff;
-}
-#mapCanvas{
- width:100%;aspect-ratio:1;display:block;
- border-radius:14px;border:1px solid var(--edge);
- touch-action:none;cursor:pointer;
-}
-.bookRow{
- display:flex;align-items:center;gap:10px;
- border-bottom:1px solid #ffffff0e;padding:8px 3px;
- font-size:13px;
-}
-.bookRow .number{color:#8fadc8;width:23px;font-size:11px}
-.bookRow .name{flex:1}
+.glass{background:#081629dc;border:1px solid var(--edge);border-radius:14px;box-shadow:0 5px 25px #0004}
+#hud{position:fixed;inset:0;pointer-events:none;z-index:3}
+#hud button,#joystick{pointer-events:auto;touch-action:none}
+#objective{position:absolute;left:max(12px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));padding:11px;width:min(340px,calc(100vw - 115px))}
+#area{font-size:10px;color:var(--cyan);font-weight:750;text-transform:uppercase}
+#target{font-size:18px;font-weight:850;margin:4px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#progress{font-size:11px;color:#c1d2e4}
+.bar{height:5px;background:#ffffff20;border-radius:8px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#68dbff,#71ffc5);width:0}
+#tools{position:absolute;right:12px;top:max(12px,env(safe-area-inset-top));display:flex;gap:5px}
+#tools button{width:42px;height:42px;padding:0;font-size:21px;background:#081629e8}
+#radarbox{position:absolute;right:12px;top:calc(max(12px,env(safe-area-inset-top)) + 52px);width:101px;padding:4px;text-align:center}
+#radar{width:91px;height:91px;display:block}
+#distance{font-size:12px;font-weight:750;padding:2px}
+#direction{position:absolute;left:50%;top:27%;transform:translateX(-50%);text-align:center;text-shadow:0 2px 10px #000}
+#arrow{font-size:35px;color:#ff617b;line-height:1.2}
+#navdistance{font-size:12px}
+#hint{position:absolute;left:12px;top:calc(max(12px,env(safe-area-inset-top)) + 103px);font-size:12px}
+#label{position:absolute;transform:translate(-50%,-100%);padding:8px 12px;background:#061426ee;border:1px solid #7eeaff;border-radius:10px;text-align:center;white-space:nowrap;max-width:92vw;font-weight:800;font-size:15px}
+#label small{display:block;font-size:10px;color:#8ce8ff}
+#joystick{position:absolute;left:max(20px,env(safe-area-inset-left));bottom:calc(23px + env(safe-area-inset-bottom));width:138px;height:138px;background:radial-gradient(circle,#89ddff20,#061729aa);border:2px solid #a3e6ff55;border-radius:50%}
+#joystick:before,#joystick:after{content:"";position:absolute;left:12%;top:50%;height:1px;width:76%;background:#b3eaff33}
+#joystick:after{transform:rotate(90deg)}
+#knob{position:absolute;left:50%;top:50%;width:58px;height:58px;border-radius:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,#85dcffb0,#315273e0);border:2px solid #a5e9ff}
+#actions{position:absolute;right:max(15px,env(safe-area-inset-right));bottom:calc(23px + env(safe-area-inset-bottom));width:145px;height:142px}
+#actions button{position:absolute;width:65px;height:65px;border-radius:50%;padding:0;font-size:10px;font-weight:850;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#actions b{font-size:24px}
+#brake{left:0;bottom:0;background:#542239d9;border-color:#ff7896}
+#jump{right:0;bottom:0;background:#163f68dd;border-color:#8bc7ff}
+#boost{right:23px;top:0;background:#175340dd;border-color:#77ffc6}
+#telemetry{position:absolute;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);width:112px;padding:8px;text-align:center}
+#speed{font-size:24px;font-weight:850}
+#telemetry small{font-size:9px;color:#aec6da}
+#modal{position:fixed;inset:0;background:#0106108a;z-index:12;display:flex;justify-content:center;align-items:center;padding:14px}
+#panel{width:min(540px,100%);max-height:92vh;max-height:92dvh;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;background:linear-gradient(135deg,#12253cf7,#050d1bfc);border:1px solid var(--edge);padding:20px;border-radius:22px;box-shadow:0 20px 90px #0008}
+h1,h2,h3,p{margin:0}
+h1{font-size:42px;letter-spacing:-2px}
+h1 span{color:var(--cyan)}
+h2{font-size:23px;margin:6px 0 15px}
+h3{font-size:14px;color:var(--cyan);margin:17px 0 9px}
+p{line-height:1.6}
+.muted{font-size:12px;color:#b1c4d7}
+.eyebrow{font-size:10px;letter-spacing:3px;color:var(--cyan);font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.grid button{font-size:13px}
+.stat{padding:12px;border:1px solid var(--edge);border-radius:12px;background:#081728}
+.stat b{display:block;font-size:21px;color:var(--cyan)}
+.stat small{font-size:10px;color:#b9cbdf}
+select{width:100%;margin:5px 0 12px}
+hr{border:0;border-top:1px solid var(--edge);margin:16px 0}
+.bookrow{display:flex;gap:9px;border-bottom:1px solid #ffffff10;padding:8px 0;font-size:13px}
+.bookrow span:nth-child(2){flex:1}
+.bookrow .number{font-size:11px;color:#94acc4;width:25px}
 .done{color:var(--green)}
-.review{color:var(--gold)}
-.stat{
- border:1px solid var(--edge);border-radius:13px;
- padding:12px;background:#081829;
-}
-.stat b{font-size:22px;display:block;color:var(--cyan)}
-.stat small{font-size:11px}
-#loading{
- position:fixed;inset:0;background:#030812;
- display:flex;align-items:center;justify-content:center;
- z-index:100;text-align:center;padding:20px;
- color:#9de8ff;
-}
+#map{display:block;width:100%;aspect-ratio:1;border:1px solid var(--edge);border-radius:12px;touch-action:none}
+#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:max-content;max-width:90vw;padding:13px 18px;text-align:center;z-index:15;pointer-events:none;background:#071829ed;border:1px solid #77ffc577;border-radius:14px;color:#a1ffd3;font-weight:750}
+#count{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:clamp(60px,16vw,140px);font-weight:950;text-shadow:0 0 40px #69dfff}
+#intro{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:30px 18px max(8vh,env(safe-area-inset-bottom));background:linear-gradient(transparent 30%,#020918ee)}
+#intro h1{font-size:clamp(45px,10vw,85px)}
+#intro p{letter-spacing:2px;margin:6px 0 24px}
+#loading{position:fixed;inset:0;z-index:50;background:#030914;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:#a4edff}
+#errorDetails{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;user-select:text;-webkit-user-select:text}
 @media(max-width:480px){
- .panel{padding:16px}
- #radarBox{width:91px}
- #radar{width:80px;height:80px}
- #tools button{width:37px;height:37px;font-size:18px}
- #objective{width:calc(100vw - 112px)}
- #speedBox{
-  bottom:calc(153px + env(safe-area-inset-bottom));
-  width:98px;padding:6px;
- }
- #speed{font-size:18px}
- #actions{width:143px;height:136px}
- #actions button{width:63px;height:63px}
- #navArrow{top:30%}
+ #joystick{width:120px;height:120px}
+ #actions{width:135px;height:132px}
+ #actions button{width:60px;height:60px}
+ #telemetry{bottom:calc(163px + env(safe-area-inset-bottom));width:95px;padding:5px}
+ #speed{font-size:19px}
+ #tools button{width:39px;height:39px}
+ #radarbox{width:88px}
+ #radar{width:78px;height:78px}
+ #target{font-size:16px}
+ #panel{padding:17px}
 }
 @media(max-height:500px){
- #stick{width:114px;bottom:13px}
- #actions{height:115px;width:120px;bottom:13px}
- #actions button{width:54px;height:54px;font-size:9px}
- #actions b{font-size:18px}
- #radarBox{width:75px;top:58px}
- #radar{width:66px;height:66px}
- #distance{font-size:11px}
- #objective{padding:7px 10px;width:260px}
- #targetName{font-size:15px}
- #hint{top:93px;padding:7px}
- #speedBox{bottom:13px;width:108px}
- #intro{padding-bottom:6vh}
- #navArrow{top:26%}
- .panel{max-height:94dvh}
+ #joystick{width:106px;height:106px;bottom:12px}
+ #actions{width:119px;height:113px;bottom:12px}
+ #actions button{width:53px;height:53px;font-size:9px}
+ #actions b{font-size:19px}
+ #telemetry{bottom:13px}
+ #objective{padding:7px 10px}
+ #target{font-size:15px}
+ #radarbox{width:75px}
+ #radar{width:65px;height:65px}
+ #hint{top:94px;padding:7px}
+ #intro{padding-bottom:20px}
 }
 </style>
 </head>
 <body>
-
-<canvas id="world"></canvas>
+<canvas id="scene"></canvas>
 
 <div id="loading">
- <div>
-  <div class="eyebrow">MISSION 66</div>
-  <br>Préparation de la surface lunaire…
- </div>
+ <div><div class="eyebrow">MISSION 66</div><p style="margin-top:14px">Préparation de la surface lunaire…</p></div>
 </div>
 
-<div id="intro" class="layer">
- <div class="eyebrow">EXPÉDITION BIBLIQUE · 01</div>
- <div class="logo">MISSION <span>66</span></div>
- <div class="subtitle">ROVER LUNAIRE BIBLIQUE</div>
- <button class="primary" id="enter">PASSER L’INTRODUCTION ›</button>
- <p class="muted" style="margin-top:14px">66 livres · 9 régions · Une mission</p>
+<div id="intro" class="hide">
+ <div class="eyebrow">EXPÉDITION BIBLIQUE LUNAIRE</div>
+ <h1>MISSION <span>66</span></h1>
+ <p>ROVER LUNAIRE BIBLIQUE</p>
+ <button class="primary" id="skipIntro">ENTRER DANS LA MISSION ›</button>
 </div>
 
 <div id="hud" class="hide">
  <div id="objective" class="glass">
-  <div id="regionName"></div>
-  <div id="targetName"></div>
-  <div id="progressInfo"></div>
-  <div class="bar"><i id="progressBar"></i></div>
+  <div id="area"></div><div id="target"></div><div id="progress"></div>
+  <div class="bar"><i id="progressbar"></i></div>
  </div>
-
- <div id="tools">
-  <button id="cameraBtn" aria-label="Caméra">◉</button>
-  <button id="menuBtn" aria-label="Menu">☰</button>
- </div>
-
- <div id="radarBox" class="glass">
-  <canvas id="radar" width="220" height="220"></canvas>
-  <div id="distance">0 m</div>
- </div>
-
- <div id="navArrow">
-  <div id="arrow">▲</div>
-  <div id="navText"></div>
- </div>
-
- <div id="bookLabel" class="hide"></div>
+ <div id="tools"><button id="cameraButton" title="Caméra">◉</button><button id="menuButton" title="Menu">☰</button></div>
+ <div id="radarbox" class="glass"><canvas id="radar" width="200" height="200"></canvas><div id="distance"></div></div>
+ <div id="direction"><div id="arrow">▲</div><div id="navdistance"></div></div>
+ <div id="label" class="hide"></div>
  <button id="hint" class="hide">💡 Indice · 4 s</button>
-
- <div id="stick"><div id="knob"></div></div>
-
+ <div id="joystick"><div id="knob"></div></div>
  <div id="actions">
   <button id="brake"><b>■</b>FREIN</button>
   <button id="jump"><b>↑</b>SAUT</button>
   <button id="boost"><b>⚡</b>TURBO</button>
  </div>
-
- <div id="speedBox" class="glass">
-  <span id="speed">0</span> <small>KM/H</small>
-  <div class="bar"><i id="turboBar"></i></div>
-  <small>TURBO</small>
- </div>
+ <div id="telemetry" class="glass"><span id="speed">0</span> <small>KM/H</small><div class="bar"><i id="fuelbar"></i></div><small>TURBO</small></div>
 </div>
 
+<div id="modal" class="hide"><div id="panel"></div></div>
 <div id="toast" class="hide"></div>
-<div id="countdown" class="hide"></div>
-<div id="dialog" class="layer hide">
- <div class="panel" id="panel"></div>
-</div>
+<div id="count" class="hide"></div>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+window.showGameError=function(message){
+ const screen=document.getElementById("loading");
+ screen.style.display="flex";
+ screen.textContent="";
+ const box=document.createElement("div");
+ box.style.cssText="max-width:550px;width:100%;max-height:90vh;overflow:auto;touch-action:pan-y";
+ const title=document.createElement("h2");
+ title.textContent="MISSION 66 — erreur";
+ const text=document.createElement("pre");
+ text.id="errorDetails";
+ text.textContent=String(message);
+ const button=document.createElement("button");
+ button.className="primary wide";
+ button.textContent="Recharger";
+ button.onclick=function(){location.reload()};
+ box.append(title,text,button);
+ screen.append(box);
+};
+window.addEventListener("error",function(e){
+ if(e.message)window.showGameError(e.message+"\nLigne : "+e.lineno);
+});
+window.addEventListener("unhandledrejection",function(e){
+ window.showGameError(String(e.reason));
+});
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
+ onerror="showGameError('Three.js ne peut pas être téléchargé. Vérifie ta connexion Internet.')"></script>
 
 <script>
 "use strict";
+if(!window.THREE)throw new Error("Three.js est indisponible.");
 
-const $ = id => document.getElementById(id);
-const PI = Math.PI, TAU = PI*2;
-const sin = Math.sin, cos = Math.cos;
-const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
-const lerp = (a,b,t) => a+(b-a)*t;
-const wrap = a => Math.atan2(sin(a),cos(a));
-const dist = (a,b) => Math.hypot(a.x-b.x,a.z-b.z);
-
-let seed=660066;
-function random(){
- seed=(Math.imul(seed,1664525)+1013904223)>>>0;
- return seed/4294967296;
-}
-
-if(!window.THREE){
- $("loading").innerHTML="Impossible de charger Three.js.<br>Vérifie ta connexion Internet puis actualise la page.";
- throw Error("Three.js indisponible");
-}
-
-const T=THREE;
-const V=T.Vector3;
+const $=id=>document.getElementById(id);
+const T=THREE, PI=Math.PI, TAU=PI*2;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const mix=(a,b,t)=>a+(b-a)*t;
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+const angleWrap=a=>Math.atan2(Math.sin(a),Math.cos(a));
 const mobile=matchMedia("(pointer:coarse)").matches;
-const SAVE="mission66-lunaire-v1";
-const SETTINGS="mission66-options-v1";
+const SAVE="mission66-clean-2026";
+const OPTIONS="mission66-clean-options";
 
 function read(key,fallback){
- try{return JSON.parse(localStorage.getItem(key))||fallback}
- catch(e){return fallback}
+ try{return JSON.parse(localStorage.getItem(key))||fallback}catch(e){return fallback}
 }
-function write(key,value){
- try{localStorage.setItem(key,JSON.stringify(value));return true}
- catch(e){return false}
+function store(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}
 }
+let settings=Object.assign({music:false,sound:true,lights:true,eco:mobile},read(OPTIONS,{}));
+let saved=read(SAVE,null);
 
-let options=Object.assign({
- music:true,sfx:true,lights:true,quality:mobile?"mobile":"haute"
-},read(SETTINGS,{}));
-
-const books=[
- "Genèse","Exode","Lévitique","Nombres","Deutéronome",
- "Josué","Juges","Ruth","1 Samuel","2 Samuel",
- "1 Rois","2 Rois","1 Chroniques","2 Chroniques",
- "Esdras","Néhémie","Esther",
- "Job","Psaumes","Proverbes","Ecclésiaste","Chant de Salomon",
- "Isaïe","Jérémie","Lamentations","Ézéchiel","Daniel",
- "Osée","Joël","Amos","Abdias","Jonas","Michée",
- "Nahum","Habacuc","Sophonie","Aggée","Zacharie","Malachie",
- "Matthieu","Marc","Luc","Jean","Actes",
- "Romains","1 Corinthiens","2 Corinthiens","Galates",
- "Éphésiens","Philippiens","Colossiens",
- "1 Thessaloniciens","2 Thessaloniciens",
- "1 Timothée","2 Timothée","Tite","Philémon","Hébreux",
- "Jacques","1 Pierre","2 Pierre","1 Jean","2 Jean","3 Jean","Jude",
- "Révélation"
+const BOOKS=[
+"Genèse","Exode","Lévitique","Nombres","Deutéronome",
+"Josué","Juges","Ruth","1 Samuel","2 Samuel","1 Rois","2 Rois",
+"1 Chroniques","2 Chroniques","Esdras","Néhémie","Esther",
+"Job","Psaumes","Proverbes","Ecclésiaste","Chant de Salomon",
+"Isaïe","Jérémie","Lamentations","Ézéchiel","Daniel",
+"Osée","Joël","Amos","Abdias","Jonas","Michée","Nahum","Habacuc",
+"Sophonie","Aggée","Zacharie","Malachie",
+"Matthieu","Marc","Luc","Jean","Actes",
+"Romains","1 Corinthiens","2 Corinthiens","Galates","Éphésiens",
+"Philippiens","Colossiens","1 Thessaloniciens","2 Thessaloniciens",
+"1 Timothée","2 Timothée","Tite","Philémon","Hébreux","Jacques",
+"1 Pierre","2 Pierre","1 Jean","2 Jean","3 Jean","Jude","Révélation"
 ];
-
-const regions=[
- {name:"Plaine des Origines",n:5,x:-240,z:240,color:0xa0b6bd},
- {name:"Montagnes des Rois",n:12,x:0,z:240,color:0xb8a38b},
- {name:"Vallée de la Sagesse",n:5,x:240,z:240,color:0x849fae},
- {name:"Cratères des Prophètes",n:5,x:240,z:0,color:0xad8d91},
- {name:"Désert des Douze",n:12,x:0,z:0,color:0xc4ab89},
- {name:"Plateau des Évangiles",n:4,x:-240,z:0,color:0x9babb8},
- {name:"Station des Actes",n:1,x:-240,z:-240,color:0x809a9f},
- {name:"Mer des Lettres",n:21,x:0,z:-240,color:0x788da9},
- {name:"Sommet de la Révélation",n:1,x:240,z:-240,color:0xb4a1c4}
+const REGIONS=[
+{name:"Plaine des Origines",n:5,x:-200,z:200,color:0xa8b5bb},
+{name:"Montagnes des Rois",n:12,x:0,z:200,color:0xb6a18e},
+{name:"Vallée de la Sagesse",n:5,x:200,z:200,color:0x829faa},
+{name:"Cratères des Prophètes",n:5,x:200,z:0,color:0xae939c},
+{name:"Désert des Douze",n:12,x:0,z:0,color:0xc4ae8a},
+{name:"Plateau des Évangiles",n:4,x:-200,z:0,color:0x9dadc2},
+{name:"Station des Actes",n:1,x:-200,z:-200,color:0x89b3b3},
+{name:"Mer des Lettres",n:21,x:0,z:-200,color:0x879bb9},
+{name:"Sommet de la Révélation",n:1,x:200,z:-200,color:0xbda7cc}
 ];
-
-let offset=0;
-regions.forEach((r,i)=>{
- r.start=offset;r.id=i;offset+=r.n;
-});
-
-const rocketPos={x:-313,z:307};
-const spawn={x:-303,z:296};
-
-function regionIndex(x,z){
- let col=clamp(Math.floor((x+360)/240),0,2);
- let row=clamp(Math.floor((360-z)/240),0,2);
+let total=0;
+REGIONS.forEach((r,i)=>{r.id=i;r.start=total;total+=r.n});
+function regionAt(x,z){
+ const col=clamp(Math.floor((x+300)/200),0,2);
+ const row=clamp(Math.floor((300-z)/200),0,2);
  return row===1?5-col:row*3+col;
 }
-
-function localShape(i,x,z){
- const d=Math.hypot(x,z);
- switch(i){
-  case 0:return 1.5*sin(x*.055)*cos(z*.046);
-  case 1:return 10*Math.abs(sin(x*.046)+.55*cos(z*.067))+3*sin(z*.025);
-  case 2:return -10*Math.exp(-x*x/1400)+3*cos(z*.044);
-  case 3:return 5*cos(d*.135)*Math.exp(-d/115);
-  case 4:return 3.4*sin(x*.081+1.3*sin(z*.029));
-  case 5:return 11*clamp(1.6-d/65,0,1);
-  case 6:return 1.1*cos(x*.06)*sin(z*.07);
-  case 7:return -3+1.3*sin(z*.09+x*.018);
-  case 8:return 22*Math.exp(-d*d/4700)+3*sin(x*.038);
+let seed=6601;
+function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const craters=Array.from({length:42},()=>({x:random()*580-290,z:random()*580-290,r:8+random()*19}));
+function ground(x,z){
+ const r=REGIONS[regionAt(x,z)];
+ const lx=x-r.x,lz=z-r.z,d=Math.hypot(lx,lz);
+ const f=clamp((100-Math.max(Math.abs(lx),Math.abs(lz)))/28,0,1);
+ let relief=0;
+ switch(r.id){
+ case 0:relief=1.5*Math.sin(lx*.05);break;
+ case 1:relief=10*Math.abs(Math.sin(lx*.045)*Math.cos(lz*.035));break;
+ case 2:relief=-9*Math.exp(-lx*lx/1300);break;
+ case 3:relief=4*Math.cos(d*.12)*Math.exp(-d/110);break;
+ case 4:relief=3*Math.sin(lx*.09+Math.sin(lz*.04));break;
+ case 5:relief=9*clamp((80-d)/25,0,1);break;
+ case 6:relief=.6*Math.sin(lx*.06);break;
+ case 7:relief=-3+Math.sin(lz*.07);break;
+ case 8:relief=22*Math.exp(-d*d/3500);break;
  }
- return 0;
-}
-
-const craters=[];
-for(let i=0;i<55;i++){
- craters.push({
-  x:random()*690-345,z:random()*690-345,
-  r:7+random()*20
- });
-}
-for(let i=0;i<12;i++){
- craters.push({
-  x:240+random()*180-90,z:random()*180-90,
-  r:10+random()*17
- });
-}
-
-function height(x,z){
- const ri=regionIndex(x,z),r=regions[ri];
- const lx=x-r.x,lz=z-r.z;
- let f=clamp((120-Math.max(Math.abs(lx),Math.abs(lz)))/35,0,1);
- f=f*f*(3-2*f);
- let y=1.5*sin(x*.024)*cos(z*.032)
-       +.6*sin(x*.091+z*.057)
-       +.28*cos(x*.15-z*.091)
-       +localShape(ri,lx,lz)*f;
+ let y=1.4*Math.sin(x*.025)*Math.cos(z*.03)+.4*Math.sin(x*.08+z*.06)+relief*f;
  for(const c of craters){
-  let dx=x-c.x,dz=z-c.z;
+  const dx=x-c.x,dz=z-c.z;
   if(Math.abs(dx)>c.r*1.4||Math.abs(dz)>c.r*1.4)continue;
-  let d=Math.hypot(dx,dz)/c.r;
-  if(d<1)y-=c.r*.15*(1-d*d);
-  if(d<1.4)y+=c.r*.055*Math.exp(-Math.pow((d-1)/.19,2));
+  const q=Math.hypot(dx,dz)/c.r;
+  if(q<1)y-=c.r*.13*(1-q*q);
+  if(q<1.4)y+=c.r*.05*Math.exp(-Math.pow((q-1)/.18,2));
  }
- let edge=Math.max(Math.abs(x),Math.abs(z));
- if(edge>354)y+=(edge-354)*.38;
  return y;
 }
-
 const targets=[];
-regions.forEach((r,ri)=>{
- const cols=r.n===21?7:r.n===12?4:r.n===1?1:3;
+REGIONS.forEach(r=>{
+ const cols=r.n===21?7:r.n===12?4:r.n===1?1:r.n===4?2:3;
  const rows=Math.ceil(r.n/cols);
- for(let j=0;j<r.n;j++){
-  let row=Math.floor(j/cols),col=j%cols;
+ for(let k=0;k<r.n;k++){
+  const row=Math.floor(k/cols);
+  let col=k%cols;
   if(row%2)col=cols-1-col;
-  let xx=cols===1?0:(col/(cols-1)-.5)*153;
-  let zz=rows===1?0:72-row*144/(rows-1);
-  if(ri>=3&&ri<=5)xx=-xx;
-  let x=r.x+xx+(r.n>1?(random()-.5)*10:0);
-  let z=r.z+zz+(r.n>1?(random()-.5)*10:0);
-  targets.push({id:r.start+j,ri,x,z,y:height(x,z)});
+  const x=r.x+(cols===1?0:(col/(cols-1)-.5)*132);
+  const z=r.z+(rows===1?0:63-row*126/(rows-1));
+  targets.push({id:r.start+k,region:r.id,x,z,y:ground(x,z)});
  }
 });
+const launchSite={x:-267,z:267};
+const startSite={x:-255,z:251};
 
-let renderer;
-try{
- renderer=new T.WebGLRenderer({
-  canvas:$("world"),
-  antialias:!mobile,
-  powerPreference:"high-performance",
-  alpha:false
- });
-}catch(e){
- $("loading").innerHTML="WebGL est indisponible.<br>Utilise Safari ou Chrome à jour avec l’accélération graphique activée.";
- throw e;
-}
-
+const renderer=new T.WebGLRenderer({canvas:$("scene"),antialias:!mobile,powerPreference:"high-performance"});
 renderer.outputColorSpace=T.SRGBColorSpace;
 renderer.toneMapping=T.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.15;
-
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=T.PCFSoftShadowMap;
 const scene=new T.Scene();
 scene.background=new T.Color(0x01040c);
-scene.fog=new T.FogExp2(0x172137,.0028);
-
-const camera=new T.PerspectiveCamera(60,1,.08,2400);
-
+scene.fog=new T.FogExp2(0x111b2c,.0024);
+const camera=new T.PerspectiveCamera(60,1,.1,2200);
 function resize(){
- const w=innerWidth,h=innerHeight;
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,
- options.quality==="mobile"?1.3:1.9));
- renderer.setSize(w,h,false);
- camera.aspect=w/h;
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,settings.eco?1.15:1.7));
+ renderer.setSize(innerWidth,innerHeight,false);
+ camera.aspect=innerWidth/innerHeight;
  camera.updateProjectionMatrix();
 }
-addEventListener("resize",resize);
 resize();
+addEventListener("resize",resize);
 
-const hemi=new T.HemisphereLight(0xb6d5ff,0x4b4654,1.15);
-scene.add(hemi);
+scene.add(new T.HemisphereLight(0xc4ddff,0x45424c,1.25));
+const sun=new T.DirectionalLight(0xffefd5,3.2);
+sun.castShadow=true;
+sun.shadow.mapSize.set(mobile?512:1024,mobile?512:1024);
+Object.assign(sun.shadow.camera,{left:-27,right:27,top:27,bottom:-27,near:1,far:200});
+sun.shadow.camera.updateProjectionMatrix();
+sun.shadow.normalBias=.06;
+scene.add(sun,sun.target);
 
-const sunLight=new T.DirectionalLight(0xfff1d7,3.1);
-sunLight.castShadow=true;
-sunLight.shadow.mapSize.set(mobile?512:1024,mobile?512:1024);
-Object.assign(sunLight.shadow.camera,{
- left:-30,right:30,top:30,bottom:-30,near:1,far:220
-});
-sunLight.shadow.bias=-.0005;
-sunLight.shadow.normalBias=.035;
-sunLight.shadow.camera.updateProjectionMatrix();
-scene.add(sunLight,sunLight.target);
-
-function quality(){
- renderer.shadowMap.enabled=true;
- renderer.shadowMap.type=options.quality==="mobile"?
- T.BasicShadowMap:T.PCFSoftShadowMap;
- resize();
+const unitBox=new T.BoxGeometry(1,1,1);
+function material(color,metalness=.15,roughness=.7){return new T.MeshStandardMaterial({color,metalness,roughness})}
+function basic(color,extra={}){return new T.MeshBasicMaterial(Object.assign({color},extra))}
+function mesh(parent,geometry,mat,x=0,y=0,z=0,shadow=false){
+ const m=new T.Mesh(geometry,mat);
+ m.position.set(x,y,z);m.castShadow=shadow;m.receiveShadow=shadow;parent.add(m);return m;
 }
-quality();
-
-function mat(color,metal=.1,rough=.8){
- return new T.MeshStandardMaterial({
-  color,metalness:metal,roughness:rough
- });
-}
-function basic(color,extra={}){
- return new T.MeshBasicMaterial(Object.assign({color},extra));
-}
-function mesh(parent,geo,material,x=0,y=0,z=0,shadow=false){
- let m=new T.Mesh(geo,material);
- m.position.set(x,y,z);
- m.castShadow=shadow;m.receiveShadow=shadow;
- parent.add(m);return m;
-}
-const cubeGeo=new T.BoxGeometry(1,1,1);
 function box(p,w,h,d,m,x=0,y=0,z=0,shadow=false){
- let b=mesh(p,cubeGeo,m,x,y,z,shadow);
- b.scale.set(w,h,d);return b;
+ const o=mesh(p,unitBox,m,x,y,z,shadow);o.scale.set(w,h,d);return o;
 }
-function cylinder(p,rt,rb,h,m,x=0,y=0,z=0,n=12,shadow=false){
+function cyl(p,rt,rb,h,m,x=0,y=0,z=0,n=12,shadow=false){
  return mesh(p,new T.CylinderGeometry(rt,rb,h,n),m,x,y,z,shadow);
 }
-
-function canvasTexture(size,draw){
- let c=document.createElement("canvas");
- c.width=c.height=size;
+function texture(size,draw){
+ const c=document.createElement("canvas");c.width=c.height=size;
  draw(c.getContext("2d"),size);
- let t=new T.CanvasTexture(c);
- t.colorSpace=T.SRGBColorSpace;
- return t;
+ const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;return t;
 }
-
-const glowTexture=canvasTexture(128,(c,s)=>{
- const g=c.createRadialGradient(64,64,0,64,64,64);
- g.addColorStop(0,"rgba(255,255,255,1)");
- g.addColorStop(.2,"rgba(255,255,255,.65)");
- g.addColorStop(1,"rgba(255,255,255,0)");
+const glowTexture=texture(64,(c,s)=>{
+ const g=c.createRadialGradient(32,32,0,32,32,32);
+ g.addColorStop(0,"#ffffffff");g.addColorStop(.2,"#ffffffaa");g.addColorStop(1,"#ffffff00");
  c.fillStyle=g;c.fillRect(0,0,s,s);
 });
-
-function glow(parent,color,size,x,y,z,opacity=.8){
- const s=new T.Sprite(new T.SpriteMaterial({
-  map:glowTexture,color,transparent:true,opacity,
-  depthWrite:false,blending:T.AdditiveBlending,fog:false
- }));
- s.position.set(x,y,z);s.scale.setScalar(size);parent.add(s);return s;
+function glow(p,color,size,x,y,z,opacity=.6){
+ const o=new T.Sprite(new T.SpriteMaterial({map:glowTexture,color,transparent:true,opacity,depthWrite:false,blending:T.AdditiveBlending,fog:false}));
+ o.position.set(x,y,z);o.scale.setScalar(size);p.add(o);return o;
 }
 
-const sky=new T.Group();
-scene.add(sky);
-
-function starField(count,band){
- const geo=new T.BufferGeometry();
- const pos=[],colors=[];
- for(let i=0;i<count;i++){
-  let a=random()*TAU;
-  let b=band?(random()+random()+random()-1.5)*.25:
-    Math.asin(random()*2-1);
-  let v=new V(cos(b)*cos(a),sin(b),cos(b)*sin(a));
-  if(band)v.applyAxisAngle(new V(1,0,0),.53);
-  v.multiplyScalar(900+random()*200);
-  pos.push(v.x,v.y,v.z);
-  let k=.4+random()*.6;
-  colors.push(k*.85,k*.92,k);
+const sky=new T.Group();scene.add(sky);
+function stars(n,band){
+ const p=[],colors=[];
+ for(let i=0;i<n;i++){
+  const a=random()*TAU,b=band?(random()+random()-1)*.18:Math.asin(random()*2-1);
+  const v=new T.Vector3(Math.cos(b)*Math.cos(a),Math.sin(b),Math.cos(b)*Math.sin(a));
+  if(band)v.applyAxisAngle(new T.Vector3(1,0,0),.6);
+  v.multiplyScalar(950);
+  p.push(v.x,v.y,v.z);
+  const k=.4+random()*.6;colors.push(k*.85,k*.93,k);
  }
- geo.setAttribute("position",new T.Float32BufferAttribute(pos,3));
- geo.setAttribute("color",new T.Float32BufferAttribute(colors,3));
- let points=new T.Points(geo,new T.PointsMaterial({
-  size:band?1.15:1.9,sizeAttenuation:false,
-  vertexColors:true,transparent:true,opacity:band?.36:.95,
-  depthWrite:false,fog:false
- }));
- sky.add(points);
+ const g=new T.BufferGeometry();
+ g.setAttribute("position",new T.Float32BufferAttribute(p,3));
+ g.setAttribute("color",new T.Float32BufferAttribute(colors,3));
+ sky.add(new T.Points(g,new T.PointsMaterial({size:band?1:1.6,sizeAttenuation:false,vertexColors:true,transparent:true,opacity:band?.3:.9,depthWrite:false,fog:false})));
 }
-starField(mobile?2600:5000,false);
-starField(mobile?3000:6500,true);
+stars(mobile?2200:4000,false);stars(mobile?2500:5000,true);
+mesh(sky,new T.SphereGeometry(14,16,12),basic(0xfff5da,{fog:false}),-500,380,-350);
+glow(sky,0xffda99,130,-500,380,-350,.9);
 
-const earthGroup=new T.Group();
-earthGroup.position.set(250,194,-630);
-sky.add(earthGroup);
-
-const earthMat=new T.MeshPhongMaterial({
- color:0x3974c6,shininess:15,specular:0x283a61,fog:false
-});
-const earth=mesh(earthGroup,new T.SphereGeometry(91,48,32),earthMat);
+const earthGroup=new T.Group();earthGroup.position.set(260,210,-640);sky.add(earthGroup);
+const earthMat=new T.MeshPhongMaterial({color:0x3776b9,shininess:12,fog:false});
+const earth=mesh(earthGroup,new T.SphereGeometry(89,40,28),earthMat);
 earth.rotation.z=.25;
-
-const cloudMat=new T.MeshPhongMaterial({
- transparent:true,opacity:0,depthWrite:false,fog:false
-});
-const clouds=mesh(earthGroup,new T.SphereGeometry(92.4,48,32),cloudMat);
-
-const loader=new T.TextureLoader();
-const textureBase="https://cdn.jsdelivr.net/npm/three@0.160.0/examples/textures/planets/";
-loader.load(textureBase+"earth_atmos_2048.jpg",t=>{
- t.colorSpace=T.SRGBColorSpace;
- earthMat.color.set(0xffffff);earthMat.map=t;earthMat.needsUpdate=true;
-},undefined,()=>{});
-
-loader.load(textureBase+"earth_clouds_1024.png",t=>{
- t.colorSpace=T.SRGBColorSpace;
- cloudMat.map=t;cloudMat.opacity=.68;cloudMat.needsUpdate=true;
-},undefined,()=>{});
-
+const cloudMat=new T.MeshPhongMaterial({transparent:true,opacity:0,depthWrite:false,fog:false});
+const clouds=mesh(earthGroup,new T.SphereGeometry(90.2,40,28),cloudMat);
+clouds.rotation.z=.25;
 const atmosphere=new T.ShaderMaterial({
- vertexShader:`
- varying vec3 n;
- varying vec3 v;
- void main(){
-  vec4 p=modelViewMatrix*vec4(position,1.);
-  n=normalize(normalMatrix*normal);
-  v=normalize(-p.xyz);
-  gl_Position=projectionMatrix*p;
- }`,
- fragmentShader:`
- varying vec3 n;
- varying vec3 v;
- void main(){
-  float a=pow(1.-abs(dot(normalize(n),normalize(v))),3.);
-  gl_FragColor=vec4(.13,.50,1.,a*.85);
- }`,
+ vertexShader:"varying vec3 n;varying vec3 v;void main(){vec4 p=modelViewMatrix*vec4(position,1.);n=normalize(normalMatrix*normal);v=normalize(-p.xyz);gl_Position=projectionMatrix*p;}",
+ fragmentShader:"varying vec3 n;varying vec3 v;void main(){float a=pow(1.-abs(dot(normalize(n),normalize(v))),3.);gl_FragColor=vec4(.15,.5,1.,a*.85);}",
  transparent:true,depthWrite:false,blending:T.AdditiveBlending
 });
-mesh(earthGroup,new T.SphereGeometry(95,48,32),atmosphere);
-glow(earthGroup,0x2875ff,245,0,0,-10,.27);
+mesh(earthGroup,new T.SphereGeometry(93,40,28),atmosphere);
+const loader=new T.TextureLoader();
+function planetTexture(file,apply,i=0){
+ const roots=["https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/planets/","https://threejs.org/examples/textures/planets/"];
+ if(i>=roots.length)return;
+ loader.load(roots[i]+file,t=>{t.colorSpace=T.SRGBColorSpace;apply(t)},undefined,()=>planetTexture(file,apply,i+1));
+}
+planetTexture("earth_atmos_2048.jpg",t=>{earthMat.map=t;earthMat.color.set(0xffffff);earthMat.needsUpdate=true});
+planetTexture("earth_clouds_1024.png",t=>{cloudMat.map=t;cloudMat.opacity=.67;cloudMat.needsUpdate=true});
 
-mesh(sky,new T.SphereGeometry(17,22,16),
- basic(0xfff8d8,{fog:false}),-530,420,-330);
-glow(sky,0xffdf9c,160,-530,420,-330,.8);
-glow(sky,0xfff7d5,65,-530,420,-330,1);
-
-const groundTexture=canvasTexture(512,(c,s)=>{
- let image=c.createImageData(s,s);
+const groundTexture=texture(256,(c,s)=>{
+ const image=c.createImageData(s,s);
  for(let i=0;i<image.data.length;i+=4){
-  let v=168+random()*80;
-  image.data[i]=v;
-  image.data[i+1]=v;
-  image.data[i+2]=v;
-  image.data[i+3]=255;
+  const v=155+random()*95;image.data[i]=v;image.data[i+1]=v;image.data[i+2]=v;image.data[i+3]=255;
  }
  c.putImageData(image,0,0);
- for(let i=0;i<1500;i++){
-  c.fillStyle=random()<.5?"#ffffff18":"#00000020";
-  c.beginPath();
-  c.arc(random()*s,random()*s,random()*2.1,0,TAU);
-  c.fill();
- }
 });
-groundTexture.wrapS=groundTexture.wrapT=T.RepeatWrapping;
-groundTexture.repeat.set(75,75);
-groundTexture.anisotropy=2;
-
-const seg=mobile?220:300;
-const terrainGeo=new T.PlaneGeometry(800,800,seg,seg);
-terrainGeo.rotateX(-PI/2);
-const position=terrainGeo.attributes.position;
-const terrainColors=[];
-for(let i=0;i<position.count;i++){
- let x=position.getX(i),z=position.getZ(i);
- position.setY(i,height(x,z));
- let r=regions[regionIndex(x,z)];
- let col=new T.Color(r.color);
- col.multiplyScalar(.65+random()*.16);
- terrainColors.push(col.r,col.g,col.b);
+groundTexture.wrapS=groundTexture.wrapT=T.RepeatWrapping;groundTexture.repeat.set(65,65);
+const terrainGeometry=new T.PlaneGeometry(680,680,mobile?150:210,mobile?150:210);
+terrainGeometry.rotateX(-PI/2);
+const points=terrainGeometry.attributes.position,colors=[];
+for(let i=0;i<points.count;i++){
+ const x=points.getX(i),z=points.getZ(i);
+ points.setY(i,ground(x,z));
+ const color=new T.Color(REGIONS[regionAt(x,z)].color).multiplyScalar(.7+random()*.12);
+ colors.push(color.r,color.g,color.b);
 }
-terrainGeo.setAttribute("color",new T.Float32BufferAttribute(terrainColors,3));
-terrainGeo.computeVertexNormals();
-const terrain=mesh(scene,terrainGeo,new T.MeshStandardMaterial({
- map:groundTexture,vertexColors:true,roughness:1,metalness:.02
-}));
+terrainGeometry.setAttribute("color",new T.Float32BufferAttribute(colors,3));
+terrainGeometry.computeVertexNormals();
+const terrain=mesh(scene,terrainGeometry,new T.MeshStandardMaterial({map:groundTexture,vertexColors:true,roughness:1}));
 terrain.receiveShadow=true;
 
-// Reliefs lointains
-const horizonMat=mat(0x515967,0,1);
-for(let i=0;i<65;i++){
- let a=i/65*TAU;
- let distance=505+random()*65;
- let m=mesh(scene,new T.ConeGeometry(48+random()*55,55+random()*100,7),
- horizonMat,sin(a)*distance,8,cos(a)*distance);
- m.scale.z=.7+random()*.6;
- m.rotation.y=random()*TAU;
+const mountainMat=material(0x515b6b,0,1);
+for(let i=0;i<42;i++){
+ const a=i/42*TAU;
+ const o=mesh(scene,new T.ConeGeometry(35+random()*40,35+random()*75,6),mountainMat,Math.sin(a)*420,6,Math.cos(a)*420);
+ o.rotation.y=random()*TAU;
 }
 
-// Rochers instanciés et collisions
-const rocks=[];
-const rockGeo=new T.DodecahedronGeometry(1,0);
-const rockMat=mat(0x757a81,.04,1);
-const rockCount=mobile?440:680;
-const rockMesh=new T.InstancedMesh(rockGeo,rockMat,rockCount);
 const dummy=new T.Object3D();
-let rockAttempts=0;
-
-while(rocks.length<rockCount&&rockAttempts++<5000){
- let x=random()*696-348,z=random()*696-348;
- let radius=.36+Math.pow(random(),2)*2.4;
- let p={x,z};
- if(dist(p,rocketPos)<18||dist(p,spawn)<10)continue;
- if(targets.some(t=>dist(p,t)<7))continue;
- let h=radius*(.6+random()*.65);
- dummy.position.set(x,height(x,z)+h*.32,z);
- dummy.scale.set(radius,h,radius*(.7+random()*.45));
- dummy.rotation.set(random()*.35,random()*TAU,random()*.35);
- dummy.updateMatrix();
- let i=rocks.length;
+const rocks=[];
+const rockCount=mobile?230:360;
+const rockMesh=new T.InstancedMesh(new T.DodecahedronGeometry(1,0),material(0x727981,.05,1),rockCount);
+for(let i=0;i<rockCount;){
+ const x=random()*574-287,z=random()*574-287,r=.45+random()*1.8;
+ const p={x,z};
+ if(distance(p,launchSite)<18||distance(p,startSite)<10||targets.some(t=>distance(p,t)<7))continue;
+ const h=r*(.7+random()*.5);
+ dummy.position.set(x,ground(x,z)+h*.35,z);
+ dummy.scale.set(r,h,r*(.8+random()*.3));
+ dummy.rotation.set(random()*.3,random()*TAU,random()*.3);dummy.updateMatrix();
  rockMesh.setMatrixAt(i,dummy.matrix);
- rockMesh.setColorAt(i,new T.Color().setScalar(.5+random()*.6));
- rocks.push({x,z,r:radius,h:h*1.3});
+ rocks.push({x,z,r,h:h*1.35});i++;
 }
-rockMesh.count=rocks.length;
-rockMesh.castShadow=true;
-rockMesh.receiveShadow=true;
-scene.add(rockMesh);
+rockMesh.receiveShadow=true;rockMesh.castShadow=!mobile;scene.add(rockMesh);
 
-// Monuments distincts des neuf régions
-const monumentGroups=[];
-regions.forEach((r,i)=>{
- const g=new T.Group();
- const x=r.x+55,z=r.z-34;
- g.position.set(x,height(x,z)-1,z);
- scene.add(g);monumentGroups.push(g);
- let stone=mat(new T.Color(r.color).multiplyScalar(.7),.2,.84);
- let light=basic([0x75ffdc,0xffca63,0x7be8ff,0xff9196,
-  0xffc36a,0xa3eaff,0x68ffda,0x8dbaff,0xd7a2ff][i]);
+const white=material(0xe2e7eb,.45,.4),red=material(0xd52e43,.3,.4);
+const silver=material(0x8c9eaf,.7,.35),dark=material(0x243243,.3,.8);
+const gold=material(0xdba850,.6,.4),tireMat=material(0x17212b,.1,.95);
+const blueGlass=material(0x153a5a,.6,.2);
 
- if(i===0){
-  for(let k=0;k<8;k++){
-   let a=k*TAU/8;
-   cylinder(g,.75,1.2,8,stone,sin(a)*8,4,cos(a)*8,7,true);
-   cylinder(g,.8,.8,.3,light,sin(a)*8,8,cos(a)*8);
+REGIONS.forEach((r,i)=>{
+ const g=new T.Group();g.position.set(r.x+45,ground(r.x+45,r.z-25)-.5,r.z-25);scene.add(g);
+ const stone=material(new T.Color(r.color).multiplyScalar(.75),.2,.85);
+ const light=basic([0x79ffd0,0xffd384,0x8edfff,0xff99b3,0xffbe76,0xb1edff,0x79ffed,0x8dafff,0xe7a9ff][i]);
+ if(i===0||i===4){
+  const n=i===0?8:12;
+  for(let j=0;j<n;j++){
+   const a=j/n*TAU;
+   box(g,1.4,7,1.4,stone,Math.sin(a)*9,3.5,Math.cos(a)*9,true);
+   box(g,1.5,.4,1.5,light,Math.sin(a)*9,7,Math.cos(a)*9);
   }
  }else if(i===1){
-  for(let k=-2;k<=2;k++){
-   let h=10+(2-Math.abs(k))*4;
-   box(g,3,h,3,stone,k*4,h/2,0,true);
-   cylinder(g,0,2.6,4,light,k*4,h+2,0,4);
+  for(let j=-2;j<=2;j++){
+   const h=8+(2-Math.abs(j))*3;
+   box(g,2.6,h,3,stone,j*3.8,h/2,0,true);
+   cyl(g,0,2,3,light,j*3.8,h+1.5,0,4);
   }
  }else if(i===2){
-  for(let k=0;k<4;k++){
-   let arc=mesh(g,new T.TorusGeometry(7+k, .5,7,34,PI),stone,0,1,k*3,true);
-  }
+  for(let j=0;j<3;j++)mesh(g,new T.TorusGeometry(7,.5,6,24,PI),stone,0,1,j*3,true);
  }else if(i===3){
-  cylinder(g,2.2,4.5,23,stone,0,11.5,0,5,true);
-  mesh(g,new T.OctahedronGeometry(3),light,0,26,0);
- }else if(i===4){
-  for(let k=0;k<12;k++){
-   let a=k*TAU/12;
-   box(g,1.7,10,1.7,stone,sin(a)*12,5,cos(a)*12,true);
-   box(g,1.8,.5,1.8,light,sin(a)*12,10,cos(a)*12);
-  }
+  cyl(g,1,3,19,stone,0,9.5,0,5,true);
+  mesh(g,new T.OctahedronGeometry(2.6),light,0,22,0);
  }else if(i===5){
-  for(let k=0;k<4;k++){
-   let a=k*PI/2;
-   cylinder(g,.8,1.7,14,stone,sin(a)*7,7,cos(a)*7,12,true);
-  }
-  cylinder(g,12,12,1,stone,0,14,0,8,true);
-  cylinder(g,7,7,.4,light,0,14.8,0);
+  for(let j=0;j<4;j++)cyl(g,.8,1.3,11,stone,Math.sin(j*PI/2)*6,5.5,Math.cos(j*PI/2)*6,10,true);
+  cyl(g,9,9,.8,stone,0,11.3,0,8,true);
+  cyl(g,6,6,.3,light,0,11.9,0);
  }else if(i===6){
-  mesh(g,new T.SphereGeometry(9,20,12,0,TAU,0,PI/2),
-   mat(0x9cbcc8,.6,.4),0,1,0,true);
-  cylinder(g,.22,.22,20,stone,11,10,0);
-  mesh(g,new T.SphereGeometry(3,12,8,0,TAU,0,PI/2),light,11,20,0);
-  for(let k=0;k<3;k++)box(g,6,.3,3,mat(0x214b87),-12,3,k*4);
+  mesh(g,new T.SphereGeometry(7,18,10,0,TAU,0,PI/2),white,0,1,0,true);
+  cyl(g,.12,.2,16,silver,10,8,0);
+  mesh(g,new T.SphereGeometry(2.5,12,8,0,TAU,0,PI/2),light,10,16,0);
+  for(let j=0;j<3;j++)box(g,7,.2,2.6,blueGlass,-10,2,j*3.5);
  }else if(i===7){
-  for(let k=0;k<7;k++){
-   let h=3+k*1.5;
-   box(g,2,h,7,stone,k*3-9,h/2,0,true);
-   box(g,2.1,.25,7.1,light,k*3-9,h,0);
+  for(let j=0;j<7;j++){
+   box(g,2,3+j,6,stone,j*2.7-8,(3+j)/2,0,true);
+   box(g,2.1,.25,6.1,light,j*2.7-8,3+j,0);
   }
  }else{
-  for(let k=0;k<5;k++){
-   cylinder(g,12-k*2,14-k*2,3,stone,0,k*3+1.5,0,8,true);
-  }
-  mesh(g,new T.OctahedronGeometry(4),light,0,21,0);
-  glow(g,0xc779ff,18,0,21,0,.7);
+  for(let j=0;j<5;j++)cyl(g,10-j*1.8,12-j*1.8,2.5,stone,0,j*2.5+1.25,0,8,true);
+  mesh(g,new T.OctahedronGeometry(3),light,0,17,0);
+  glow(g,0xcd9aff,14,0,17,0);
  }
 });
 
-// Fusée rouge et blanche
 const rocket=new T.Group();
-const rocketGround=height(rocketPos.x,rocketPos.z);
-rocket.position.set(rocketPos.x,rocketGround,rocketPos.z);
-scene.add(rocket);
-
-const white=mat(0xe4e8e9,.36,.32);
-const red=mat(0xd52b3f,.32,.34);
-const dark=mat(0x202c39,.5,.5);
-const silver=mat(0x8796a4,.75,.32);
-const gold=mat(0xe7aa4d,.65,.31);
-const glass=mat(0x123b59,.65,.17);
-const whiteLamp=basic(0xeaffff);
-const redLamp=basic(0xff2642);
-
-cylinder(rocket,3.1,3.4,19,white,0,13,0,24,true);
-cylinder(rocket,3.12,3.18,2.5,red,0,18,0,24,true);
-cylinder(rocket,3.5,3.6,3.8,red,0,4,0,24,true);
-cylinder(rocket,.2,3.15,9,red,0,27,0,24,true);
-cylinder(rocket,.1,.2,2,silver,0,32,0,10);
-cylinder(rocket,1.9,2.7,3,dark,0,2,0,18,true);
-
+const rocketY=ground(launchSite.x,launchSite.z);
+rocket.position.set(launchSite.x,rocketY,launchSite.z);scene.add(rocket);
+cyl(scene,9,9,.3,silver,launchSite.x,rocketY+.03,launchSite.z,28);
+cyl(rocket,2.6,2.9,17,white,0,11.5,0,24,true);
+cyl(rocket,2.65,2.7,2,red,0,17,0,24,true);
+cyl(rocket,0,2.6,7,red,0,23.5,0,24,true);
+cyl(rocket,2.8,3.2,3,red,0,3,0,24,true);
+cyl(rocket,1.4,2.1,2.3,dark,0,1.2,0,16);
 for(let i=0;i<4;i++){
- let a=i*PI/2;
- const fin=box(rocket,.45,7,4,red,sin(a)*3.9,4,cos(a)*3.9,true);
- fin.rotation.y=a;
- const port=mesh(rocket,new T.SphereGeometry(.9,14,10),glass,
- sin(a)*3.02,20.5,cos(a)*3.02);
- port.scale.y=1.2;
- cylinder(rocket,.25,.38,3,silver,sin(a)*4,1.5,cos(a)*4);
+ const a=i*PI/2;
+ const fin=box(rocket,.35,6,3.6,red,Math.sin(a)*3.2,3.5,Math.cos(a)*3.2,true);fin.rotation.y=a;
+ const port=mesh(rocket,new T.SphereGeometry(.65,12,8),blueGlass,Math.sin(a)*2.58,18.7,Math.cos(a)*2.58);
+ port.scale.y=1.15;
 }
-
-const emblem=canvasTexture(256,(c,s)=>{
- c.fillStyle="#e3e8ed";c.fillRect(0,0,s,s);
- c.fillStyle="#bd1d36";c.font="bold 105px Arial";
- c.textAlign="center";c.fillText("66",128,162);
- c.font="bold 24px Arial";c.fillText("MISSION",128,61);
+const badge=texture(256,(c,s)=>{
+ c.fillStyle="#e2e7eb";c.fillRect(0,0,s,s);c.fillStyle="#bc2540";c.textAlign="center";c.font="bold 27px Arial";c.fillText("MISSION",128,66);c.font="bold 110px Arial";c.fillText("66",128,181);
 });
-mesh(rocket,new T.PlaneGeometry(3.5,3.5),
- basic(0xffffff,{map:emblem}),0,12,3.39);
-
+mesh(rocket,new T.PlaneGeometry(3,3),basic(0xffffff,{map:badge}),0,11,2.92);
 const flame=new T.Group();rocket.add(flame);
-cylinder(flame,1.8,.1,12,basic(0xff9d31),0,-5,0,12);
-cylinder(flame,1.2,.05,8,basic(0xfff4ac),0,-3,0,12);
-glow(flame,0xff8a22,22,0,-4,0,1);
-flame.visible=false;
+cyl(flame,1.5,0,12,basic(0xff982e),0,-5,0);
+cyl(flame,1,0,8,basic(0xfff1b3),0,-3,0);
+glow(flame,0xff973d,20,0,-3,0,.9);flame.visible=false;
 
-const landingPad=cylinder(scene,10,10,.25,
- mat(0x566474,.5,.7),rocketPos.x,rocketGround+.05,rocketPos.z,32);
-landingPad.receiveShadow=true;
-
-// Livres holographiques
-const bookObjects=[];
-const bookCover=mat(0x1a4968,.48,.32);
-const bookPages=mat(0xf0e8ca,.12,.7);
-const hologram=basic(0x62deff,{
- transparent:true,opacity:.72,side:T.DoubleSide
-});
-
-const beamRed=basic(0xff2045,{
- transparent:true,opacity:.75,depthWrite:false,
- blending:T.AdditiveBlending
-});
-const beamGreen=basic(0x42ff94,{
- transparent:true,opacity:.52,depthWrite:false,
- blending:T.AdditiveBlending
-});
-const beamOuter=basic(0xff1743,{
- transparent:true,opacity:.13,depthWrite:false,
- blending:T.AdditiveBlending
-});
-
-const beamGeo=new T.CylinderGeometry(.16,.3,36,8);
-const ringGeo=new T.TorusGeometry(1.65,.085,7,30);
-
-targets.forEach(t=>{
- const g=new T.Group();
- g.position.set(t.x,t.y+.1,t.z);
- scene.add(g);
-
+const blueHolo=basic(0x79ddff,{transparent:true,opacity:.75});
+const redBeam=basic(0xff395f,{transparent:true,opacity:.7,depthWrite:false,blending:T.AdditiveBlending});
+const greenBeam=basic(0x63ffad,{transparent:true,opacity:.5,depthWrite:false,blending:T.AdditiveBlending});
+const bookCover=material(0x225370,.4,.4);
+const bookObjects=targets.map(t=>{
+ const g=new T.Group();g.position.set(t.x,t.y+.1,t.z);scene.add(g);
  const b=new T.Group();g.add(b);b.position.y=2;
- box(b,1.5,1.95,.34,bookPages);
- box(b,1.65,2.1,.09,bookCover,0,0,.21);
- box(b,1.65,2.1,.09,bookCover,0,0,-.21);
- box(b,.14,2.1,.54,gold,-.78,0,0);
- box(b,1,.12,.03,hologram,.05,.41,.27);
- box(b,.8,.07,.03,hologram,.05,.13,.27);
- box(b,.9,.07,.03,hologram,.05,-.14,.27);
-
- let ring=mesh(g,ringGeo,hologram,0,.3,0);
- ring.rotation.x=PI/2;
- let beam=mesh(g,beamGeo,beamRed,0,18,0);
- let outer=mesh(g,new T.CylinderGeometry(.7,1,36,8),beamOuter,0,18,0);
- let halo=glow(g,0x4deaff,6,0,2,0,.65);
-
- bookObjects.push({g,b,ring,beam,outer,halo});
+ box(b,1.3,1.8,.32,white);
+ box(b,1.5,2,.08,bookCover,0,0,.2);
+ box(b,1.5,2,.08,bookCover,0,0,-.2);
+ box(b,.13,2,.5,gold,-.7,0,0);
+ box(b,.9,.1,.03,blueHolo,0,.35,.25);
+ box(b,.7,.07,.03,blueHolo,0,.08,.25);
+ const ring=mesh(g,new T.TorusGeometry(1.6,.07,6,24),blueHolo,0,.4,0);ring.rotation.x=PI/2;
+ const beam=mesh(g,new T.CylinderGeometry(.17,.3,32,7),redBeam,0,16,0);beam.visible=false;
+ const halo=glow(g,0x64dfff,4.5,0,2,0,.55);
+ return {g,b,ring,beam,halo};
 });
 
-// Rover
-const rover=new T.Group();
-const chassis=new T.Group();
-rover.add(chassis);scene.add(rover);
-
-const tireMat=mat(0x18202a,.16,.94);
-const chassisMat=mat(0xc8d3d8,.52,.43);
-const black=mat(0x263545,.45,.6);
-
-box(chassis,2.15,.52,3.35,chassisMat,0,1.11,0,true);
-box(chassis,1.88,.35,2.9,black,0,.8,0,true);
-box(chassis,2.02,.23,3.5,silver,0,1.4,0,true);
-box(chassis,1.55,.75,1.34,white,0,1.83,.1,true);
-box(chassis,1.65,.14,1.5,gold,0,2.24,.1,true);
-box(chassis,1.82,.44,.85,black,0,1.7,-1.15,true);
-box(chassis,1.85,.5,.69,gold,0,1.72,1.18,true);
-
-for(let i=0;i<6;i++){
- box(chassis,1.48,.045,.13,mat(0x19345e,.5,.28),
-  0,2.33,-.48+i*.23);
-}
-
-cylinder(chassis,.065,.09,1.65,silver,.56,2.65,-.65,10,true);
-box(chassis,.91,.39,.42,white,.56,3.49,-.65,true);
+const rover=new T.Group();scene.add(rover);
+const body=new T.Group();rover.add(body);
+box(body,2,.45,3.2,white,0,1.05,0,true);
+box(body,1.8,.3,2.8,dark,0,.76,0,true);
+box(body,1.5,.7,1.3,white,0,1.65,0,true);
+box(body,1.65,.15,1.5,gold,0,2.08,0,true);
+for(let i=0;i<6;i++)box(body,1.48,.035,.14,blueGlass,0,2.18,-.6+i*.23);
+box(body,1.8,.5,.65,gold,0,1.55,1.15,true);
+box(body,1.8,.4,.7,dark,0,1.5,-1.15,true);
+cyl(body,.06,.09,1.4,silver,.45,2.65,-.65,8,true);
+box(body,.9,.36,.4,white,.45,3.35,-.65,true);
 for(let s of [-1,1]){
- let eye=cylinder(chassis,.135,.135,.18,black,
- .56+s*.23,3.5,-.9,12);
+ const eye=cyl(body,.13,.13,.15,dark,.45+s*.23,3.35,-.9);
  eye.rotation.x=PI/2;
 }
-cylinder(chassis,.035,.06,2.15,silver,-.77,2.48,.88);
-mesh(chassis,new T.SphereGeometry(.1,8,6),redLamp,-.77,3.59,.88);
+cyl(body,.035,.05,1.9,silver,-.7,2.7,.8);
+mesh(body,new T.SphereGeometry(.1,8,6),basic(0xff3050),-.7,3.67,.8);
 
-let dish=mesh(chassis,new T.SphereGeometry(.52,16,8,0,TAU,0,PI/2),
- white,-.58,2.45,.42,true);
-dish.rotation.z=.55;
-dish.scale.y=.45;
-
-const wheelList=[];
-const wheelGeo=new T.CylinderGeometry(.54,.54,.4,20);
-const hubGeo=new T.CylinderGeometry(.32,.32,.43,16);
-const armGeo=new T.CylinderGeometry(.065,.065,1,7);
-
-for(let s of [-1,1]){
- for(let z of [-1.37,0,1.37]){
-  const wheel=new T.Group();rover.add(wheel);
-  const spin=new T.Group();wheel.add(spin);
-  let tire=mesh(spin,wheelGeo,tireMat,0,0,0,true);
-  tire.rotation.z=PI/2;
-  let hub=mesh(spin,hubGeo,silver,0,0,0,true);
-  hub.rotation.z=PI/2;
-  for(let k=0;k<12;k++){
-   let a=k*TAU/12;
-   let tread=box(spin,.43,.07,.14,black,0,cos(a)*.54,sin(a)*.54);
+const wheels=[];
+const wheelGeometry=new T.CylinderGeometry(.52,.52,.4,16);
+const hubGeometry=new T.CylinderGeometry(.29,.29,.43,12);
+const armGeometry=new T.CylinderGeometry(.065,.065,1,6);
+for(let side of [-1,1]){
+ for(let z of [-1.3,0,1.3]){
+  const g=new T.Group(),spin=new T.Group();rover.add(g);g.add(spin);
+  const tire=mesh(spin,wheelGeometry,tireMat,0,0,0,true);tire.rotation.z=PI/2;
+  const hub=mesh(spin,hubGeometry,silver);hub.rotation.z=PI/2;
+  for(let k=0;k<10;k++){
+   const a=k/10*TAU;
+   const tread=box(spin,.43,.07,.14,dark,0,Math.cos(a)*.52,Math.sin(a)*.52);
    tread.rotation.x=a;
   }
-  const arm=mesh(rover,armGeo,silver,0,0,0,true);
-  wheelList.push({wheel,spin,arm,s,z,x:s*1.37});
+  const arm=mesh(rover,armGeometry,silver,0,0,0,true);
+  wheels.push({g,spin,arm,x:side*1.3,z,side});
  }
 }
-
+const headMat=basic(0xe5faff),tailMat=basic(0xff304e);
 const lamps=[];
-for(let s of [-1,1]){
- let lamp=box(chassis,.38,.23,.12,whiteLamp,s*.73,1.28,-1.77);
- let tail=box(chassis,.36,.18,.1,redLamp,s*.76,1.28,1.77);
- let spot=new T.SpotLight(0xdff6ff,65,32,.43,.6,1.45);
- spot.position.set(s*.72,1.32,-1.8);
- spot.target.position.set(s*1.5,-.45,-14);
- chassis.add(spot,spot.target);
- let flare=glow(chassis,0xc7eeff,1.15,s*.73,1.28,-1.84,.65);
- lamps.push({spot,lamp,tail,flare});
+for(let side of [-1,1]){
+ const bulb=box(body,.35,.2,.1,headMat,side*.7,1.18,-1.67);
+ box(body,.33,.16,.1,tailMat,side*.7,1.18,1.67);
+ const spot=new T.SpotLight(0xe0f4ff,70,30,.43,.6,1.4);
+ spot.position.set(side*.7,1.25,-1.7);spot.target.position.set(side*1.4,-.2,-15);
+ body.add(spot,spot.target);
+ const flare=glow(body,0xd5f5ff,1,side*.7,1.2,-1.73,.65);
+ lamps.push({bulb,spot,flare});
 }
-
-// Traces de pneus instanciées
-const maxTracks=mobile?220:450;
-const trackMesh=new T.InstancedMesh(
- new T.PlaneGeometry(.35,.48),
- basic(0x242a32,{transparent:true,opacity:.48,depthWrite:false}),
- maxTracks
-);
-trackMesh.frustumCulled=false;
-trackMesh.count=0;
-scene.add(trackMesh);
-let trackCursor=0,lastTrack={x:999,z:999};
-
-// Poussière
-const dustCount=mobile?75:140;
-const dustGeo=new T.BufferGeometry();
-const dustPos=new Float32Array(dustCount*3);
-const dustParticles=[];
-for(let i=0;i<dustCount;i++){
- dustPos[i*3+1]=-1000;
- dustParticles.push({life:0,vx:0,vz:0,vy:0});
+function applyLights(){
+ lamps.forEach(l=>{l.bulb.visible=l.spot.visible=l.flare.visible=settings.lights});
 }
-dustGeo.setAttribute("position",new T.BufferAttribute(dustPos,3));
-const dust=new T.Points(dustGeo,new T.PointsMaterial({
- color:0xc8c4b7,size:.75,map:glowTexture,
- opacity:.38,transparent:true,depthWrite:false
-}));
-dust.frustumCulled=false;
-scene.add(dust);
-let dustCursor=0;
+applyLights();
 
-function
-
- ```javascript
-addDust(x,y,z,heading,speed){
- const i=dustCursor++%dustCount;
- const p=dustParticles[i];
- dustPos[i*3]=x;
- dustPos[i*3+1]=y;
- dustPos[i*3+2]=z;
- p.life=.45+Math.random()*.75;
- p.vx=sin(heading)*speed*.12+(Math.random()-.5)*1.8;
- p.vz=cos(heading)*speed*.12+(Math.random()-.5)*1.8;
- p.vy=.5+Math.random()*1.4;
+const trackCount=mobile?180:350;
+const trackMat=basic(0x252a33,{transparent:true,opacity:.45,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2});
+const tracks=new T.InstancedMesh(new T.PlaneGeometry(.32,.5),trackMat,trackCount);
+tracks.count=0;tracks.frustumCulled=false;scene.add(tracks);
+let trackIndex=0,lastTrack={x:999,z:999};
+const particleCount=mobile?65:110;
+const dustPositions=new Float32Array(particleCount*3);
+const particles=Array.from({length:particleCount},(_,i)=>{dustPositions[i*3+1]=-999;return {life:0,vx:0,vy:0,vz:0}});
+const dustGeo=new T.BufferGeometry();dustGeo.setAttribute("position",new T.BufferAttribute(dustPositions,3));
+const dust=new T.Points(dustGeo,new T.PointsMaterial({map:glowTexture,color:0xc9c4b9,size:.9,transparent:true,opacity:.4,depthWrite:false}));
+dust.frustumCulled=false;scene.add(dust);let dustIndex=0;
+function emitDust(x,y,z,power=1){
+ const i=dustIndex++%particleCount,p=particles[i];p.life=.5+Math.random()*.7;
+ p.vx=(Math.random()-.5)*power*2;p.vz=(Math.random()-.5)*power*2;p.vy=.6+Math.random()*power;
+ dustPositions[i*3]=x;dustPositions[i*3+1]=y;dustPositions[i*3+2]=z;
 }
-
 function updateDust(dt){
- for(let i=0;i<dustCount;i++){
-  const p=dustParticles[i];
-  if(p.life<=0)continue;
-  p.life-=dt;
-  p.vy-=1.62*dt;
-  dustPos[i*3]+=p.vx*dt;
-  dustPos[i*3+1]+=p.vy*dt;
-  dustPos[i*3+2]+=p.vz*dt;
-  if(p.life<=0)dustPos[i*3+1]=-1000;
- }
+ particles.forEach((p,i)=>{
+  if(p.life<=0)return;p.life-=dt;p.vy-=1.62*dt;
+  dustPositions[i*3]+=p.vx*dt;dustPositions[i*3+1]+=p.vy*dt;dustPositions[i*3+2]+=p.vz*dt;
+  if(p.life<=0)dustPositions[i*3+1]=-999;
+ });
  dustGeo.attributes.position.needsUpdate=true;
 }
 
-function addTrack(x,z,heading){
- const index=trackCursor++%maxTracks;
- dummy.position.set(x,height(x,z)+.09,z);
- dummy.rotation.set(-PI/2,0,heading,"XYZ");
- dummy.scale.set(1,1,1);
- dummy.updateMatrix();
-
- trackMesh.setMatrixAt(index,dummy.matrix);
- trackMesh.count=Math.min(maxTracks,trackCursor);
- trackMesh.instanceMatrix.needsUpdate=true;
-}
-
-// ==========================================================
-// CORRECTION ET SECOURS DES TEXTURES TERRESTRES
-// ==========================================================
-
-const earthSources=[
- "https://cdn.jsdelivr.net/gh/mrdoob/three.js@r160/examples/textures/planets/",
- "https://threejs.org/examples/textures/planets/"
-];
-
-function loadEarthTexture(filename,onLoad,index=0){
- if(index>=earthSources.length)return;
- loader.load(
-  earthSources[index]+filename,
-  texture=>{
-   texture.colorSpace=T.SRGBColorSpace;
-   texture.anisotropy=2;
-   onLoad(texture);
-  },
-  undefined,
-  ()=>loadEarthTexture(filename,onLoad,index+1)
- );
-}
-
-loadEarthTexture("earth_atmos_2048.jpg",texture=>{
- earthMat.color.set(0xffffff);
- earthMat.map=texture;
- earthMat.needsUpdate=true;
-});
-
-loadEarthTexture("earth_clouds_1024.png",texture=>{
- cloudMat.map=texture;
- cloudMat.opacity=.68;
- cloudMat.needsUpdate=true;
-});
-
-// ==========================================================
-// AUDIO SPATIAL — AUCUNE SYNTHÈSE VOCALE
-// ==========================================================
-
-let audioCtx=null;
-let masterGain=null;
-let musicGain=null;
-let motorGain=null;
-let motorOsc=null;
-
+let audio=null,musicGain=null,motorGain=null,motorOsc=null;
 function initAudio(){
  try{
-  if(!audioCtx){
-   const AudioClass=window.AudioContext||window.webkitAudioContext;
-   if(!AudioClass)return;
-
-   audioCtx=new AudioClass();
-
-   masterGain=audioCtx.createGain();
-   masterGain.gain.value=.42;
-   masterGain.connect(audioCtx.destination);
-
-   musicGain=audioCtx.createGain();
-   musicGain.gain.value=options.music?.075:0;
-   musicGain.connect(masterGain);
-
-   const frequencies=[55,82.41,110,164.81,220];
-
-   frequencies.forEach((frequency,i)=>{
-    const oscillator=audioCtx.createOscillator();
-    const volume=audioCtx.createGain();
-
-    oscillator.type="sine";
-    oscillator.frequency.value=frequency;
-    volume.gain.value=.19/(1+i*.3);
-
-    oscillator.connect(volume);
-    volume.connect(musicGain);
-    oscillator.start();
-
-    const lfo=audioCtx.createOscillator();
-    const lfoGain=audioCtx.createGain();
-
-    lfo.frequency.value=.035+i*.013;
-    lfoGain.gain.value=.055;
-
-    lfo.connect(lfoGain);
-    lfoGain.connect(volume.gain);
-    lfo.start();
+  if(!audio){
+   const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+   audio=new A();
+   musicGain=audio.createGain();musicGain.gain.value=0;musicGain.connect(audio.destination);
+   [55,82.41,110,164.81].forEach((f,i)=>{
+    const o=audio.createOscillator(),g=audio.createGain();o.type="sine";o.frequency.value=f;
+    g.gain.value=.05/(i+1);o.connect(g);g.connect(musicGain);o.start();
    });
-
-   motorOsc=audioCtx.createOscillator();
-   motorGain=audioCtx.createGain();
-
-   const filter=audioCtx.createBiquadFilter();
-   filter.type="lowpass";
-   filter.frequency.value=210;
-
-   motorOsc.type="triangle";
-   motorOsc.frequency.value=55;
-   motorGain.gain.value=0;
-
-   motorOsc.connect(filter);
-   filter.connect(motorGain);
-   motorGain.connect(masterGain);
-   motorOsc.start();
+   motorOsc=audio.createOscillator();motorOsc.type="triangle";
+   motorGain=audio.createGain();motorGain.gain.value=0;
+   motorOsc.connect(motorGain);motorGain.connect(audio.destination);motorOsc.start();
   }
-
-  if(audioCtx.state==="suspended"){
-   audioCtx.resume().catch(()=>{});
-  }
+  audio.resume().catch(()=>{});applySound();
  }catch(e){}
 }
-
-function tone(frequency,duration=.18,type="sine",volume=.18,delay=0){
- if(!audioCtx||!options.sfx)return;
-
- try{
-  const osc=audioCtx.createOscillator();
-  const gain=audioCtx.createGain();
-  const now=audioCtx.currentTime+delay;
-
-  osc.type=type;
-  osc.frequency.setValueAtTime(frequency,now);
-
-  gain.gain.setValueAtTime(.0001,now);
-  gain.gain.exponentialRampToValueAtTime(volume,now+.012);
-  gain.gain.exponentialRampToValueAtTime(.0001,now+duration);
-
-  osc.connect(gain);
-  gain.connect(masterGain);
-
-  osc.start(now);
-  osc.stop(now+duration+.03);
- }catch(e){}
+function applySound(){
+ if(audio)musicGain.gain.setTargetAtTime(settings.music?.5:0,audio.currentTime,.2);
 }
-
-function collectSound(){
- [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
-  tone(f,.38,"sine",.23,i*.095);
- });
+function beep(f=660,d=.2,delay=0){
+ if(!audio||!settings.sound)return;
+ const o=audio.createOscillator(),g=audio.createGain(),now=audio.currentTime+delay;
+ o.type="sine";o.frequency.value=f;g.gain.setValueAtTime(.001,now);
+ g.gain.exponentialRampToValueAtTime(.1,now+.012);g.gain.exponentialRampToValueAtTime(.001,now+d);
+ o.connect(g);g.connect(audio.destination);o.start(now);o.stop(now+d+.02);
 }
-
-function successSound(){
- [392,493.88,587.33,783.99,987.77,1174.66].forEach((f,i)=>{
-  tone(f,.8,"sine",.23,i*.15);
- });
-}
-
-function applyAudio(){
- if(!audioCtx)return;
- musicGain.gain.setTargetAtTime(
-  options.music?.075:0,
-  audioCtx.currentTime,.15
- );
- if(!options.sfx){
-  motorGain.gain.setTargetAtTime(0,audioCtx.currentTime,.05);
- }
-}
-
-function updateAudio(){
- if(!audioCtx||!motorOsc)return;
-
- const moving=phase==="play"&&options.sfx;
- const v=Math.abs(player.speed);
-
- motorOsc.frequency.setTargetAtTime(
-  42+v*5,audioCtx.currentTime,.08
- );
-
- motorGain.gain.setTargetAtTime(
-  moving?Math.min(.11,v*.007):0,
-  audioCtx.currentTime,.12
- );
-}
-
-// ==========================================================
-// ÉTAT DU JEU
-// ==========================================================
-
-let phase="intro";
-let introTime=0;
-let cinematicTime=0;
-let countdownTime=0;
-let lastCount=-1;
-let elapsedGlobal=0;
-let saveTimer=0;
-let hudTimer=0;
-let hintTimer=0;
-let toastTimer=null;
-let manualWaypoint=null;
-let activeRegion=0;
-let lastRegion=-1;
-let selectedMapRegion=0;
-let mission=null;
-let selectedRoute="complete";
-let selectedMode="guide";
-let selectedRegion=0;
-let lastWrong=-1;
-let savedGame=read(SAVE,null);
-
-const player={
- x:spawn.x,
- z:spawn.z,
- y:height(spawn.x,spawn.z),
- speed:0,
- heading:0,
- vertical:0,
- airborne:false,
- turbo:100,
- boosting:false,
- jumpCooldown:0
-};
-
-const input={
- x:0,y:0,
- brake:false,
- boost:false,
- jump:false
-};
-
+function chime(){[523,659,784,1046].forEach((f,i)=>beep(f,.35,i*.09))}
+let phase="intro",game=null,time=0,introClock=0,countClock=0,countStage=-1;
+let hintLeft=0,waypoint=null,toastTimeout=0,autoSave=0,hudClock=0,collisionClock=0;
+let cameraMode=0,orbit=0,pitch=.34,zoom=1,cameraReady=false,launchClock=0,boarding=null;
+let previousRegion=-1,wrongBook=-1,routeChoice="complete",modeChoice="guide",regionChoice=0;
+const player={x:startSite.x,z:startSite.z,y:ground(startSite.x,startSite.z),heading:0,speed:0,vy:0,air:false,fuel:100};
+const input={x:0,y:0,brake:false,boost:false,jump:false};
 const keys={};
-
-let cameraMode=0;
-let orbitAngle=0;
-let orbitPitch=.31;
-let cameraZoom=1;
-let cameraReady=false;
-
-const cameraPosition=new V();
-const cameraLook=new V();
-
-function routeName(type){
- return ({
-  complete:"Parcours complet",
-  rapide:"Parcours rapide",
-  region:"Parcours régional",
-  libre:"Exploration libre"
- })[type]||"Parcours complet";
+const pointers=new Map();
+let stickPointer=null,pinchDistance=0;
+function toast(text,duration=2400){
+ clearTimeout(toastTimeout);$("toast").textContent=text;$("toast").classList.remove("hide");
+ toastTimeout=setTimeout(()=>$("toast").classList.add("hide"),duration);
 }
-
-function makeRoute(type,region){
- if(type==="region"){
-  const r=regions[region];
-  return Array.from({length:r.n},(_,i)=>r.start+i);
- }
-
- if(type==="rapide"){
-  return regions.map(r=>r.start);
- }
-
- return Array.from({length:66},(_,i)=>i);
+function clock(s){s=Math.floor(s);return Math.floor(s/60)+" min "+String(s%60).padStart(2,"0")+" s"}
+function meters(d){return d>=1000?(d/1000).toFixed(2)+" km":Math.round(d)+" m"}
+function routeName(type){return {complete:"Parcours complet",rapide:"Parcours rapide",region:"Parcours régional",libre:"Exploration libre"}[type]}
+function makeRoute(type,ri){
+ if(type==="rapide")return REGIONS.map(r=>r.start);
+ if(type==="region"){const r=REGIONS[ri];return Array.from({length:r.n},(_,i)=>r.start+i)}
+ return BOOKS.map((_,i)=>i);
 }
-
-function makeMission(type,mode,region){
- return {
-  version:1,
-  type,
-  mode,
-  region,
-  route:makeRoute(type,region),
-  found:[],
-  review:[],
-  hints:0,
-  mistakes:0,
-  jumps:0,
-  distance:0,
-  time:0,
-  collisions:0,
-  visited:[],
-  completed:false
- };
-}
-
-function currentTarget(){
- if(!mission)return null;
-
- if(mission.type==="libre"){
-  let nearest=null;
-  let best=Infinity;
-
-  for(const t of targets){
-   if(mission.found.includes(t.id))continue;
-
-   let d=dist(player,t);
-   if(d<best){
-    best=d;
-    nearest=t;
-   }
-  }
-
-  return nearest;
+function nextBook(){
+ if(!game)return null;
+ if(game.type==="libre"){
+  let best=null,d=Infinity;
+  for(const t of targets){if(game.found.includes(t.id))continue;const q=distance(player,t);if(q<d){d=q;best=t}}
+  return best;
  }
-
- const id=mission.route.find(id=>!mission.found.includes(id));
-
+ const id=game.route.find(i=>!game.found.includes(i));
  return id===undefined?null:targets[id];
 }
-
-function returning(){
- return mission&&mission.found.length>=mission.route.length;
+function isReturning(){return !!game&&game.found.length>=game.route.length}
+function guided(){return !!game&&(game.mode==="guide"||hintLeft>0||isReturning()||!!waypoint||game.type==="libre")}
+function destination(){return waypoint||(isReturning()?launchSite:nextBook())}
+function review(id){if(game&&!game.review.includes(id))game.review.push(id)}
+function save(){
+ if(!game||game.completed)return;
+ saved={game:JSON.parse(JSON.stringify(game)),player:{x:player.x,z:player.z,heading:player.heading,fuel:player.fuel}};
+ store(SAVE,saved);
 }
-
-function navigationTarget(){
- if(manualWaypoint)return manualWaypoint;
- if(returning())return rocketPos;
- return currentTarget();
+function validSave(){
+ return saved&&saved.game&&Array.isArray(saved.game.route)&&Array.isArray(saved.game.found)&&saved.player&&Number.isFinite(saved.player.x)&&Number.isFinite(saved.player.z);
 }
-
-function canGuide(){
- return !mission||
- mission.mode==="guide"||
- hintTimer>0||
- returning()||
- !!manualWaypoint||
- mission.type==="libre";
-}
-
-function formatTime(seconds){
- seconds=Math.floor(seconds);
- const h=Math.floor(seconds/3600);
- const m=Math.floor(seconds%3600/60);
- const s=seconds%60;
-
- return (h>0?h+" h ":"")+
- String(m).padStart(2,"0")+" min "+
- String(s).padStart(2,"0")+" s";
-}
-
-function formatDistance(meters){
- return meters>=1000?
- (meters/1000).toFixed(2)+" km":
- Math.round(meters)+" m";
-}
-
-function toast(message,duration=2200){
- clearTimeout(toastTimer);
- $("toast").textContent=message;
- $("toast").classList.remove("hide");
-
- toastTimer=setTimeout(()=>{
-  $("toast").classList.add("hide");
- },duration);
-}
-
-// ==========================================================
-// SAUVEGARDE AUTOMATIQUE
-// ==========================================================
-
-function saveGame(){
- if(!mission||mission.completed)return false;
-
- const data={
-  mission:JSON.parse(JSON.stringify(mission)),
-  player:{
-   x:player.x,z:player.z,
-   heading:player.heading,
-   turbo:player.turbo
-  },
-  cameraMode,
-  cameraZoom,
-  date:Date.now()
- };
-
- savedGame=data;
- return write(SAVE,data);
-}
-
-function restoreGame(){
- if(!savedGame||!savedGame.mission)return;
-
- const data=savedGame;
-
- mission=JSON.parse(JSON.stringify(data.mission));
-
- player.x=clamp(data.player.x,-350,350);
- player.z=clamp(data.player.z,-350,350);
- player.heading=data.player.heading||0;
- player.turbo=clamp(data.player.turbo??100,0,100);
- player.y=height(player.x,player.z);
- player.speed=0;
- player.vertical=0;
- player.airborne=false;
- player.jumpCooldown=0;
-
- cameraMode=data.cameraMode||0;
- cameraZoom=data.cameraZoom||1;
-
- hintTimer=0;
- manualWaypoint=null;
- lastRegion=-1;
- lastWrong=-1;
- selectedRoute=mission.type;
- selectedMode=mission.mode;
- selectedRegion=mission.region;
-
- resetVisualState();
- beginCountdown();
-}
-
-function saveOptions(){
- write(SETTINGS,options);
- applyAudio();
- quality();
- updateLights();
-}
-
-function clearSave(){
- try{localStorage.removeItem(SAVE)}catch(e){}
- savedGame=null;
-}
-
-function resetVisualState(){
- rover.visible=true;
- rocket.visible=true;
- rocket.position.set(rocketPos.x,rocketGround,rocketPos.z);
- rocket.rotation.set(0,0,0);
- flame.visible=false;
-
- trackCursor=0;
- trackMesh.count=0;
- lastTrack.x=999;
- lastTrack.z=999;
-
- cameraReady=false;
- orbitAngle=0;
- orbitPitch=.31;
-
- dustParticles.forEach((p,i)=>{
-  p.life=0;
-  dustPos[i*3+1]=-1000;
+function updateBeacons(){
+ const next=nextBook();
+ bookObjects.forEach((o,i)=>{
+  const found=!!game&&game.found.includes(i);
+  const active=!!next&&next.id===i&&guided()&&!waypoint;
+  o.b.visible=!found;o.halo.visible=!found;o.beam.visible=found||active;
+  o.beam.material=found?greenBeam:redBeam;
+  o.beam.scale.y=found?.4:1;o.beam.position.y=found?6.4:16;
+  o.ring.material=found?greenBeam:active?redBeam:blueHolo;
+  o.halo.material.color.set(active?0xff5276:0x64dfff);
  });
-
- updateRover(0);
- refreshBeacons();
- updateHUD();
 }
-
-function startNewMission(type,mode,ri){
- mission=makeMission(type,mode,ri);
-
- let start=spawn;
-
- if(type==="region"){
-  const r=regions[ri];
-  start={x:r.x-85,z:r.z+90};
- }
-
- player.x=start.x;
- player.z=start.z;
- player.y=height(player.x,player.z);
-
- player.speed=0;
- player.vertical=0;
- player.airborne=false;
- player.turbo=100;
- player.jumpCooldown=0;
-
- let next=currentTarget();
-
- player.heading=next?
- Math.atan2(player.x-next.x,player.z-next.z):0;
-
- manualWaypoint=null;
- lastWrong=-1;
- lastRegion=-1;
- hintTimer=0;
-
- selectedRoute=type;
- selectedMode=mode;
- selectedRegion=ri;
-
- resetVisualState();
- saveGame();
- beginCountdown();
-}
-
-function recoverRover(){
- if(!mission)return;
-
- const r=regions[regionIndex(player.x,player.z)];
-
- player.x=r.x-83;
- player.z=r.z+92;
- player.y=height(player.x,player.z);
- player.speed=0;
- player.vertical=0;
- player.airborne=false;
-
- const t=currentTarget();
-
- if(t)player.heading=Math.atan2(player.x-t.x,player.z-t.z);
-
- cameraReady=false;
-
- updateRover(0);
- saveGame();
- resumeGame();
- toast("Rover repositionné dans la région");
-}
-
-// ==========================================================
-// MENUS
-// ==========================================================
-
-function showPanel(html){
- $("dialog").classList.remove("hide");
- $("panel").innerHTML=html;
- $("panel").scrollTop=0;
-
- $("hud").classList.add("hide");
- $("intro").classList.add("hide");
- $("countdown").classList.add("hide");
-
- resetInputs();
-}
-
-function closePanel(){
- $("dialog").classList.add("hide");
-}
-
-function regionOptions(selected){
- return regions.map((r,i)=>
- `<option value="${i}" ${selected===i?"selected":""}>
- ${i+1}. ${r.name} — ${r.n} livre${r.n>1?"s":""}
- </option>`
- ).join("");
-}
-
-function mainMenu(){
- phase="menu";
-
- let resumeHTML="";
-
- if(savedGame&&savedGame.mission&&!savedGame.mission.completed){
-  const m=savedGame.mission;
-
-  resumeHTML=`
-   <div class="stat">
-    <small>SAUVEGARDE DISPONIBLE</small>
-    <b>${m.found.length} / ${m.route.length}</b>
-    <small>${routeName(m.type)} · ${formatTime(m.time)}</small>
-    <button class="wide primary" id="continueGame">
-     ▶ REPRENDRE LA MISSION
-    </button>
-   </div>
-   <hr class="rule">
-  `;
- }
-
- showPanel(`
-  <div class="eyebrow">PROGRAMME D’EXPLORATION LUNAIRE</div>
-  <div class="logo" style="font-size:39px;margin:8px 0">
-   MISSION <span>66</span>
-  </div>
-
-  <p class="muted">
-   Retrouve les livres bibliques de la Genèse à la Révélation,
-   puis rejoins la fusée pour retourner sur Terre.
-  </p>
-
-  <hr class="rule">
-
-  ${resumeHTML}
-
-  <h3>NOUVELLE MISSION</h3>
-
-  <label class="muted">Choisis ton parcours</label>
-  <select id="routeChoice">
-   <option value="complete">Complet — 66 livres</option>
-   <option value="rapide">Rapide — 9 étapes</option>
-   <option value="region">Une région au choix</option>
-   <option value="libre">Exploration libre</option>
-  </select>
-
-  <div id="regionChoiceBox" class="hide">
-   <label class="muted">Région biblique</label>
-   <select id="regionChoice">${regionOptions(selectedRegion)}</select>
-  </div>
-
-  <label class="muted">Mode de jeu</label>
-  <select id="modeChoice">
-   <option value="guide">Guidé — radar et faisceau rouge</option>
-   <option value="memoire">Mémoire — indice de 4 secondes</option>
-  </select>
-
-  <p class="muted" id="routeDescription"></p>
-
-  <button class="wide primary" id="newMission">
-   🚀 COMMENCER LA MISSION
-  </button>
-
-  <div class="grid2" style="margin-top:10px">
-   <button id="homeLibrary">📖 Bibliothèque</button>
-   <button id="homeSettings">⚙ Réglages</button>
-   <button id="homeHelp">🎮 Commandes</button>
-   <button id="homeIntro">🌍 Introduction</button>
-  </div>
-
-  <p class="muted" style="margin-top:15px;text-align:center">
-   MISSION 66 · Exploration biblique lunaire
-  </p>
- `);
-
- $("routeChoice").value=selectedRoute;
- $("modeChoice").value=selectedMode;
-
- function updateChoice(){
-  const type=$("routeChoice").value;
-
-  $("regionChoiceBox").classList.toggle("hide",type!=="region");
-  $("modeChoice").disabled=type==="libre";
-
-  const descriptions={
-   complete:"Les 66 livres dans l’ordre biblique, de la Genèse à la Révélation.",
-   rapide:"Une sélection de neuf livres : le premier livre de chaque région.",
-   region:"Retrouve tous les livres de la région sélectionnée dans leur ordre.",
-   libre:"Explore les neuf régions et récupère les livres dans l’ordre de ton choix."
-  };
-
-  $("routeDescription").textContent=descriptions[type];
- }
-
- $("routeChoice").onchange=updateChoice;
- updateChoice();
-
- if($("continueGame")){
-  $("continueGame").onclick=()=>{
-   initAudio();
-   restoreGame();
-  };
- }
-
- $("newMission").onclick=()=>{
-  initAudio();
-
-  const type=$("routeChoice").value;
-  const mode=type==="libre"?"guide":$("modeChoice").value;
-  const ri=Number($("regionChoice").value);
-
-  if(savedGame&&savedGame.mission&&!savedGame.mission.completed){
-   if(!confirm("Commencer une nouvelle mission remplacera la sauvegarde actuelle. Continuer ?")){
-    return;
-   }
-  }
-
-  startNewMission(type,mode,ri);
- };
-
- $("homeLibrary").onclick=()=>libraryMenu(true);
- $("homeSettings").onclick=()=>settingsMenu(true);
- $("homeHelp").onclick=()=>helpMenu(true);
- $("homeIntro").onclick=startIntro;
-}
-
-function pauseGame(){
- if(phase!=="play")return;
-
- saveGame();
- phase="pause";
- pauseMenu();
-}
-
-function pauseMenu(){
- phase="pause";
-
- showPanel(`
-  <div class="eyebrow">MISSION EN PAUSE</div>
-  <h2 style="margin-top:7px">${regions[regionIndex(player.x,player.z)].name}</h2>
-
-  <div class="grid2">
-   <div class="stat">
-    <small>LIVRES RETROUVÉS</small>
-    <b>${mission.found.length} / ${mission.route.length}</b>
-   </div>
-   <div class="stat">
-    <small>TEMPS DE MISSION</small>
-    <b style="font-size:16px">${formatTime(mission.time)}</b>
-   </div>
-  </div>
-
-  <button class="primary wide" id="resume">▶ REPRENDRE</button>
-
-  <h3>ORDINATEUR DE BORD</h3>
-
-  <div class="grid2">
-   <button id="openMap">🗺 Carte</button>
-   <button id="openLibrary">📖 Bibliothèque</button>
-   <button id="openStats">📊 Statistiques</button>
-   <button id="openSettings">⚙ Réglages</button>
-   <button id="openHelp">🎮 Commandes</button>
-   <button id="recover">🛞 Débloquer le rover</button>
-  </div>
-
-  <hr class="rule">
-
-  <button class="wide" id="switchMode">
-   ${mission.mode==="guide"?"🧠 Activer le mode mémoire":"📡 Activer le mode guidé"}
-  </button>
-
-  <button class="wide" id="quit">
-   Sauvegarder et quitter
-  </button>
- `);
-
- $("resume").onclick=resumeGame;
- $("openMap").onclick=mapMenu;
- $("openLibrary").onclick=()=>libraryMenu(false);
- $("openStats").onclick=statsMenu;
- $("openSettings").onclick=()=>settingsMenu(false);
- $("openHelp").onclick=()=>helpMenu(false);
- $("recover").onclick=recoverRover;
-
- $("switchMode").disabled=mission.type==="libre";
-
- $("switchMode").onclick=()=>{
-  mission.mode=mission.mode==="guide"?"memoire":"guide";
-  hintTimer=0;
-  manualWaypoint=null;
-  selectedMode=mission.mode;
-  refreshBeacons();
-  saveGame();
-  resumeGame();
- };
-
- $("quit").onclick=()=>{
-  saveGame();
-  mainMenu();
- };
-}
-
-function resumeGame(){
- if(!mission)return;
-
- initAudio();
- closePanel();
- resetInputs();
-
- phase="play";
- $("hud").classList.remove("hide");
-
- refreshBeacons();
- updateHUD();
-}
-
-function settingsMenu(home=false){
- showPanel(`
-  <div class="eyebrow">SYSTÈMES EMBARQUÉS</div>
-  <h2 style="margin-top:8px">Réglages</h2>
-
-  <h3>AUDIO</h3>
-
-  <button class="wide" id="musicToggle">
-   🎵 Musique spatiale : ${options.music?"ACTIVÉE":"DÉSACTIVÉE"}
-  </button>
-
-  <button class="wide" id="soundToggle">
-   🔊 Effets sonores : ${options.sfx?"ACTIVÉS":"DÉSACTIVÉS"}
-  </button>
-
-  <h3>ROVER</h3>
-
-  <button class="wide" id="lightToggle">
-   💡 Phares : ${options.lights?"ALLUMÉS":"ÉTEINTS"}
-  </button>
-
-  <h3>GRAPHISMES</h3>
-
-  <select id="qualityChoice">
-   <option value="mobile">Économique — recommandé sur mobile</option>
-   <option value="haute">Haute qualité</option>
-  </select>
-
-  <p class="muted">
-   Le mode économique réduit la résolution et simplifie le filtrage des ombres.
-   La progression est conservée localement dans ce navigateur.
-  </p>
-
-  <button class="primary wide" id="settingsBack">RETOUR</button>
- `);
-
- $("qualityChoice").value=options.quality;
-
- $("musicToggle").onclick=()=>{
-  initAudio();
-  options.music=!options.music;
-  saveOptions();
-  settingsMenu(home);
- };
-
- $("soundToggle").onclick=()=>{
-  initAudio();
-  options.sfx=!options.sfx;
-  saveOptions();
-  if(options.sfx)tone(660);
-  settingsMenu(home);
- };
-
- $("lightToggle").onclick=()=>{
-  options.lights=!options.lights;
-  saveOptions();
-  settingsMenu(home);
- };
-
- $("qualityChoice").onchange=()=>{
-  options.quality=$("qualityChoice").value;
-  saveOptions();
- };
-
- $("settingsBack").onclick=home?mainMenu:pauseMenu;
-}
-
-function helpMenu(home=false){
- showPanel(`
-  <div class="eyebrow">MANUEL DE PILOTAGE</div>
-  <h2 style="margin-top:8px">Commandes du rover</h2>
-
-  <h3>📱 SUR MOBILE ET TABLETTE</h3>
-
-  <p class="muted">
-   <b>Joystick gauche :</b> avancer, reculer et tourner.<br><br>
-   <b>FREIN :</b> ralentir rapidement.<br><br>
-   <b>SAUT :</b> franchir les petits rochers en utilisant la gravité lunaire.<br><br>
-   <b>TURBO :</b> maintenir pour accélérer. La réserve se recharge automatiquement.<br><br>
-   <b>Glisser sur le paysage :</b> faire pivoter la caméra.<br><br>
-   <b>Pincer avec deux doigts :</b> régler le zoom.<br><br>
-   <b>◉ :</b> changer de caméra.
-  </p>
-
-  <h3>💻 SUR ORDINATEUR</h3>
-
-  <p class="muted">
-   ZQSD, WASD ou flèches : conduite.<br>
-   Espace : saut.<br>
-   Majuscule : turbo.<br>
-   B : frein.<br>
-   C : caméra.<br>
-   M : carte.<br>
-   I : indice.<br>
-   Échap : pause.<br>
-   Souris et molette : rotation et zoom.
-  </p>
-
-  <h3>📖 OBJECTIF BIBLIQUE</h3>
-
-  <p class="muted">
-   Approche-toi d’un livre à moins de quatre mètres pour le récupérer.<br><br>
-   🔴 Faisceau rouge : prochain livre.<br>
-   🟢 Faisceau vert : livre récupéré.<br>
-   🔵 Livre bleu : livre à venir.<br><br>
-   En mode mémoire, retrouve le livre suivant sans indication permanente.
-   Un indice de quatre secondes est disponible.
-   Les livres ayant nécessité un indice ou une correction apparaissent
-   dans la liste des révisions.<br><br>
-   Une fois ton parcours terminé, retourne à la fusée.
-  </p>
-
-  <button class="wide primary" id="helpBack">COMPRIS</button>
- `);
-
- $("helpBack").onclick=home?mainMenu:pauseMenu;
-}
-
-function libraryMenu(home=false){
- const m=home?(savedGame?.mission||null):mission;
- const found=m?.found||[];
- const review=m?.review||[];
-
- let html=`
-  <div class="eyebrow">ARCHIVES BIBLIQUES</div>
-  <h2 style="margin-top:8px">Bibliothèque</h2>
-
-  <div class="stat">
-   <small>COLLECTION DE LA MISSION</small>
-   <b>${found.length} / 66</b>
-   <div class="bar">
-    <i style="width:${found.length/66*100}%"></i>
-   </div>
-  </div>
-
-  <p class="muted" style="margin-top:12px">
-   ✓ Livre retrouvé · ★ Livre à réviser
-  </p>
-
-  <button class="wide" id="libraryTopBack">← RETOUR</button>
- `;
-
- regions.forEach((r,i)=>{
-  const count=found.filter(id=>id>=r.start&&id<r.start+r.n).length;
-
-  html+=`
-   <h3>${i+1}. ${r.name} · ${count}/${r.n}</h3>
-  `;
-
-  for(let k=0;k<r.n;k++){
-   const id=r.start+k;
-   const ok=found.includes(id);
-   const revise=review.includes(id);
-
-   html+=`
-    <div class="bookRow ${ok?"done":""}">
-     <span class="number">${String(id+1).padStart(2,"0")}</span>
-     <span class="name">${books[id]}</span>
-     ${revise?'<span class="review">★</span>':""}
-     <span>${ok?"✓":"○"}</span>
-    </div>
-   `;
-  }
- });
-
- html+=`<button class="primary wide" id="libraryBack">RETOUR</button>`;
-
- showPanel(html);
-
- $("libraryTopBack").onclick=home?mainMenu:pauseMenu;
- $("libraryBack").onclick=home?mainMenu:pauseMenu;
-}
-
-function statsHTML(){
- const m=mission;
-
- return `
-  <div class="grid2">
-   <div class="stat">
-    <small>LIVRES</small>
-    <b>${m.found.length}/${m.route.length}</b>
-   </div>
-
-   <div class="stat">
-    <small>DISTANCE</small>
-    <b>${formatDistance(m.distance)}</b>
-   </div>
-
-   <div class="stat">
-    <small>RÉGIONS VISITÉES</small>
-    <b>${m.visited.length}/9</b>
-   </div>
-
-   <div class="stat">
-    <small>INDICES</small>
-    <b>${m.hints}</b>
-   </div>
-
-   <div class="stat">
-    <small>SAUTS LUNAIRES</small>
-    <b>${m.jumps}</b>
-   </div>
-
-   <div class="stat">
-    <small>ERREURS</small>
-    <b>${m.mistakes}</b>
-   </div>
-
-   <div class="stat">
-    <small>COLLISIONS</small>
-    <b>${m.collisions}</b>
-   </div>
-
-   <div class="stat">
-    <small>TEMPS</small>
-    <b style="font-size:15px">${formatTime(m.time)}</b>
-   </div>
-  </div>
-
-  <h3>★ LIVRES À RÉVISER — ${m.review.length}</h3>
-
-  ${m.review.length===0?
-   '<p class="muted">Aucun livre à réviser pour le moment.</p>':
-   m.review.slice().sort((a,b)=>a-b).map(id=>`
-    <div class="bookRow review">
-     <span class="number">${id+1}</span>
-     <span class="name">${books[id]}</span>
-     <span>★</span>
-    </div>
-   `).join("")}
- `;
-}
-
-function statsMenu(){
- showPanel(`
-  <div class="eyebrow">JOURNAL D’EXPLORATION</div>
-  <h2 style="margin-top:8px">Statistiques</h2>
-
-  <p class="muted" style="margin-bottom:12px">
-   ${routeName(mission.type)} ·
-   ${mission.mode==="guide"?"Mode guidé":"Mode mémoire"}
-  </p>
-
-  ${statsHTML()}
-
-  <button class="wide primary" id="statsBack">RETOUR</button>
- `);
-
- $("statsBack").onclick=pauseMenu;
-}
-
-// ==========================================================
-// CARTE INTERACTIVE DES NEUF RÉGIONS
-// ==========================================================
-
-function mapMenu(){
- if(!mission)return;
-
- phase="pause";
- selectedMapRegion=regionIndex(player.x,player.z);
-
- showPanel(`
-  <div class="eyebrow">NAVIGATION ORBITALE</div>
-  <h2 style="margin-top:8px">Carte des neuf régions</h2>
-
-  <canvas id="mapCanvas" width="720" height="720"></canvas>
-
-  <p class="muted" style="margin-top:10px">
-   ▲ Rover · 🚀 Fusée · Vert : retrouvé · Rouge : objectif
-  </p>
-
-  <div id="mapDetails"></div>
-
-  <button class="wide" id="setWaypoint">
-   📍 Naviguer vers cette région
-  </button>
-
-  <button class="wide" id="clearWaypoint">
-   Revenir à l’objectif biblique
-  </button>
-
-  <button class="primary wide" id="mapBack">RETOUR</button>
- `);
-
- function drawMap(){
-  const canvas=$("mapCanvas");
-  const c=canvas.getContext("2d");
-
-  c.fillStyle="#081629";
-  c.fillRect(0,0,720,720);
-
-  const mx=x=>x+360;
-  const mz=z=>z+360;
-
-  regions.forEach((r,i)=>{
-   const x=mx(r.x)-120;
-   const y=mz(r.z)-120;
-
-   const color=new T.Color(r.color).getStyle();
-
-   c.globalAlpha=.35;
-   c.fillStyle=color;
-   c.fillRect(x+2,y+2,236,236);
-
-   c.globalAlpha=1;
-   c.lineWidth=i===selectedMapRegion?5:2;
-   c.strokeStyle=i===selectedMapRegion?"#6dffeb":"#95bad455";
-   c.strokeRect(x+3,y+3,234,234);
-
-   c.fillStyle="#d9f5ff";
-   c.textAlign="left";
-   c.font="bold 23px sans-serif";
-   c.fillText(String(i+1).padStart(2,"0"),x+12,y+30);
-
-   c.font="15px sans-serif";
-   c.fillText(r.name,x+12,y+53);
-  });
-
-  craters.forEach(cr=>{
-   c.strokeStyle="#00000035";
-   c.lineWidth=2;
-   c.beginPath();
-   c.arc(mx(cr.x),mz(cr.z),cr.r,0,TAU);
-   c.stroke();
-  });
-
-  const target=currentTarget();
-
-  targets.forEach(t=>{
-   let found=mission.found.includes(t.id);
-   let current=target&&target.id===t.id&&canGuide();
-
-   c.fillStyle=found?"#54ff9d":current?"#ff405f":"#a4c5d9";
-
-   c.beginPath();
-   c.arc(mx(t.x),mz(t.z),current?7:found?5:3.6,0,TAU);
-   c.fill();
-
-   if(current){
-    c.strokeStyle="#ff7484";
-    c.lineWidth=2;
-    c.beginPath();
-    c.arc(mx(t.x),mz(t.z),13,0,TAU);
-    c.stroke();
-   }
-  });
-
-  if(manualWaypoint){
-   c.strokeStyle="#ffd667";
-   c.lineWidth=3;
-   c.beginPath();
-   c.arc(mx(manualWaypoint.x),mz(manualWaypoint.z),12,0,TAU);
-   c.stroke();
-  }
-
-  c.font="27px sans-serif";
-  c.textAlign="center";
-  c.fillText("🚀",mx(rocketPos.x),mz(rocketPos.z));
-
-  c.save();
-  c.translate(mx(player.x),mz(player.z));
-  c.rotate(-player.heading);
-
-  c.fillStyle="#65f5ff";
-  c.strokeStyle="#07364a";
-  c.lineWidth=3;
-
-  c.beginPath();
-  c.moveTo(0,-16);
-  c.lineTo(10,12);
-  c.lineTo(0,7);
-  c.lineTo(-10,12);
-  c.closePath();
-  c.fill();
-  c.stroke();
-
-  c.restore();
-
-  const r=regions[selectedMapRegion];
-  const found=mission.found.filter(id=>
-   id>=r.start&&id<r.start+r.n
-  ).length;
-
-  $("mapDetails").innerHTML=`
-   <h3>${selectedMapRegion+1}. ${r.name}</h3>
-   <p class="muted">
-    ${found}/${r.n} livres retrouvés ·
-    ${formatDistance(dist(player,r))} du centre
-   </p>
-   <p class="muted">
-    ${books[r.start]}${r.n>1?" → "+books[r.start+r.n-1]:""}
-   </p>
-  `;
- }
-
- $("mapCanvas").addEventListener("pointerdown",event=>{
-  const rect=$("mapCanvas").getBoundingClientRect();
-
-  let x=(event.clientX-rect.left)/rect.width*720-360;
-  let z=(event.clientY-rect.top)/rect.height*720-360;
-
-  selectedMapRegion=regionIndex(x,z);
-  drawMap();
- });
-
- $("setWaypoint").onclick=()=>{
-  const r=regions[selectedMapRegion];
-
-  manualWaypoint={
-   x:r.x,
-   z:r.z,
-   label:r.name
-  };
-
-  resumeGame();
-  toast("Navigation : "+r.name);
- };
-
- $("clearWaypoint").onclick=()=>{
-  manualWaypoint=null;
-  resumeGame();
- };
-
- $("mapBack").onclick=pauseMenu;
-
- drawMap();
-}
-
-// ==========================================================
-// COMMANDES TACTILES ET CLAVIER
-// ==========================================================
-
-let stickPointer=null;
-
-function updateStick(e){
- const rect=$("stick").getBoundingClientRect();
-
- let dx=e.clientX-(rect.left+rect.width/2);
- let dy=e.clientY-(rect.top+rect.height/2);
-
- const radius=rect.width*.32;
- const length=Math.hypot(dx,dy);
-
- if(length>radius){
-  dx=dx/length*radius;
-  dy=dy/length*radius;
- }
-
- input.x=dx/radius;
- input.y=-dy/radius;
-
- if(Math.abs(input.x)<.08)input.x=0;
- if(Math.abs(input.y)<.08)input.y=0;
-
- $("knob").style.transform=
- `translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;
-}
-
-$("stick").addEventListener("pointerdown",e=>{
- if(phase!=="play")return;
-
- e.preventDefault();
- stickPointer=e.pointerId;
-
- try{$("stick").setPointerCapture(e.pointerId)}catch(err){}
-
- updateStick(e);
-});
-
-$("stick").addEventListener("pointermove",e=>{
- if(e.pointerId!==stickPointer)return;
- e.preventDefault();
- updateStick(e);
-});
-
-function releaseStick(e){
- if(e&&e.pointerId!==stickPointer)return;
-
- stickPointer=null;
- input.x=0;
- input.y=0;
-
+function resetInput(){
+ input.x=input.y=0;input.boost=input.brake=input.jump=false;
+ for(const k in keys)keys[k]=false;
+ stickPointer=null;pointers.clear();pinchDistance=0;
  $("knob").style.transform="translate(-50%,-50%)";
+ $("boost").classList.remove("pressed");$("brake").classList.remove("pressed");
 }
-
-$("stick").addEventListener("pointerup",releaseStick);
-$("stick").addEventListener("pointercancel",releaseStick);
-$("stick").addEventListener("lostpointercapture",releaseStick);
-
-function holdButton(id,property){
- const button=$(id);
- let activePointer=null;
-
- button.addEventListener("pointerdown",e=>{
-  if(phase!=="play")return;
-
-  e.preventDefault();
-
-  activePointer=e.pointerId;
-  input[property]=true;
-
-  button.classList.add("held");
-
-  try{button.setPointerCapture(e.pointerId)}catch(err){}
- });
-
- function release(e){
-  if(e.pointerId!==activePointer)return;
-
-  activePointer=null;
-  input[property]=false;
-  button.classList.remove("held");
- }
-
- button.addEventListener("pointerup",release);
- button.addEventListener("pointercancel",release);
- button.addEventListener("lostpointercapture",release);
+function panel(html){
+ resetInput();$("intro").classList.add("hide");$("hud").classList.add("hide");
+ $("modal").classList.remove("hide");$("panel").innerHTML=html;$("panel").scrollTop=0;
 }
-
-holdButton("brake","brake");
-holdButton("boost","boost");
-
-$("jump").addEventListener("pointerdown",e=>{
- if(phase!=="play")return;
- e.preventDefault();
- input.jump=true;
-});
-
-function resetInputs(){
- input.x=0;
- input.y=0;
- input.brake=false;
- input.boost=false;
- input.jump=false;
-
- for(const key in keys)keys[key]=false;
-
- releaseStick();
- cameraPointers.clear();
-
- $("brake").classList.remove("held");
- $("boost").classList.remove("held");
-}
-
-function changeCamera(){
- cameraMode=(cameraMode+1)%4;
-
- orbitAngle=0;
- orbitPitch=.31;
- cameraReady=false;
-
- const labels=[
-  "Caméra de poursuite",
-  "Caméra panoramique",
-  "Caméra embarquée",
-  "Caméra aérienne"
- ];
-
- toast(labels[cameraMode],1400);
- tone(460,.09);
-}
-
-$("cameraBtn").onclick=changeCamera;
-$("menuBtn").onclick=pauseGame;
-$("hint").onclick=useHint;
-
-window.addEventListener("keydown",e=>{
- const code=e.code;
-
- if(code==="Escape"){
-  if(phase==="play")pauseGame();
-  else if(phase==="pause")resumeGame();
-  return;
- }
-
- if(phase!=="play")return;
-
- if([
-  "ArrowUp","ArrowDown","ArrowLeft","ArrowRight",
-  "Space","KeyW","KeyA","KeyS","KeyD","KeyZ","KeyQ"
- ].includes(code))e.preventDefault();
-
- keys[code]=true;
-
- if(e.repeat)return;
-
- if(code==="Space")input.jump=true;
- if(code==="KeyC")changeCamera();
-
- if(code==="KeyM"){
-  saveGame();
-  mapMenu();
- }
-
- if(code==="KeyI")useHint();
-
- if(code==="KeyL"){
-  options.lights=!options.lights;
-  updateLights();
-  saveOptions();
-  toast(options.lights?"Phares allumés":"Phares éteints");
- }
-});
-
-window.addEventListener("keyup",e=>{
- keys[e.code]=false;
-});
-
-// Rotation et zoom de la caméra
-const cameraPointers=new Map();
-let previousPinch=0;
-
-$("world").addEventListener("pointerdown",e=>{
- if(phase!=="play")return;
-
- e.preventDefault();
-
- cameraPointers.set(e.pointerId,{
-  x:e.clientX,
-  y:e.clientY
- });
-
- try{$("world").setPointerCapture(e.pointerId)}catch(err){}
-
- if(cameraPointers.size===2){
-  const p=[...cameraPointers.values()];
-
-  previousPinch=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
- }
-});
-
-$("world").addEventListener("pointermove",e=>{
- if(!cameraPointers.has(e.pointerId)||phase!=="play")return;
-
- e.preventDefault();
-
- const previous=cameraPointers.get(e.pointerId);
-
- const dx=e.clientX-previous.x;
- const dy=e.clientY-previous.y;
-
- cameraPointers.set(e.pointerId,{
-  x:e.clientX,
-  y:e.clientY
- });
-
- if(cameraPointers.size===1){
-  orbitAngle-=dx*.0075;
-  orbitPitch=clamp(orbitPitch+dy*.005,.04,1.2);
- }else if(cameraPointers.size===2){
-  const p=[...cameraPointers.values()];
-
-  const d=Math.hypot(p[0].x-p[1].x,p[0].y-p[1].y);
-
-  if(previousPinch>5&&d>5){
-   cameraZoom=clamp(cameraZoom*previousPinch/d,.52,2.7);
-  }
-
-  previousPinch=d;
- }
-});
-
-function endCameraPointer(e){
- cameraPointers.delete(e.pointerId);
- previousPinch=0;
-}
-
-$("world").addEventListener("pointerup",endCameraPointer);
-$("world").addEventListener("pointercancel",endCameraPointer);
-$("world").addEventListener("lostpointercapture",endCameraPointer);
-
-$("world").addEventListener("wheel",e=>{
- if(phase!=="play")return;
-
- e.preventDefault();
- cameraZoom=clamp(cameraZoom+e.deltaY*.001,.52,2.7);
-},{passive:false});
-
-$("world").addEventListener("contextmenu",e=>e.preventDefault());
-
-window.addEventListener("blur",()=>{
- resetInputs();
-
- if(phase==="play"){
-  saveGame();
-  pauseGame();
- }
-});
-
-document.addEventListener("visibilitychange",()=>{
- if(document.hidden){
-  if(phase==="play"){
-   saveGame();
-   pauseGame();
-  }
-
-  if(audioCtx)audioCtx.suspend().catch(()=>{});
- }
-});
-
-window.addEventListener("pagehide",()=>{
- if(mission&&!mission.completed)saveGame();
-});
-
-// ==========================================================
-// PHYSIQUE DU ROVER
-// ==========================================================
-
-const GRAVITY=1.62;
-const tempA=new V();
-const tempB=new V();
-const tempC=new V();
-const axisY=new V(0,1,0);
-
-let collisionCooldown=0;
-
-function updateLights(){
- lamps.forEach(l=>{
-  l.spot.visible=options.lights;
-  l.lamp.visible=options.lights;
-  l.flare.visible=options.lights;
- });
-}
-
-function wheelWorld(x,z){
- const c=cos(player.heading);
- const s=sin(player.heading);
-
- return {
-  x:player.x+x*c+z*s,
-  z:player.z-x*s+z*c
- };
-}
-
-function updateRover(dt){
- rover.position.set(player.x,player.y,player.z);
- rover.rotation.y=player.heading;
-
- const front=wheelWorld(0,-1.37);
- const rear=wheelWorld(0,1.37);
- const left=wheelWorld(-1.37,0);
- const right=wheelWorld(1.37,0);
-
- const frontY=height(front.x,front.z);
- const rearY=height(rear.x,rear.z);
- const leftY=height(left.x,left.z);
- const rightY=height(right.x,right.z);
-
- const pitch=player.airborne?0:
- clamp(Math.atan2(frontY-rearY,2.74),-.5,.5);
-
- const roll=player.airborne?0:
- clamp(Math.atan2(rightY-leftY,2.74),-.5,.5);
-
- const smooth=dt>0?1-Math.exp(-12*dt):1;
-
- chassis.rotation.x=lerp(chassis.rotation.x,pitch,smooth);
- chassis.rotation.z=lerp(chassis.rotation.z,roll,smooth);
-
- const steering=clamp(
-  input.x+
-  ((keys.ArrowRight||keys.KeyD)?1:0)-
-  ((keys.ArrowLeft||keys.KeyA||keys.KeyQ)?1:0),
-  -1,1
- );
-
- for(const w of wheelList){
-  const wp=wheelWorld(w.x,w.z);
-
-  let ground=height(wp.x,wp.z);
-
-  let suspension=player.airborne?
-   .38:
-   clamp(ground-player.y+.56,.18,1.16);
-
-  w.wheel.position.set(w.x,suspension,w.z);
-  w.spin.rotation.x-=player.speed*dt/.54;
-
-  w.wheel.rotation.y=w.z<0?
-  -steering*.36:
-  w.z>0?steering*.14:0;
-
-  tempA.set(w.s*.76,1.02,w.z*.76);
-  tempB.set(w.x,suspension,w.z);
-
-  tempC.subVectors(tempB,tempA);
-
-  w.arm.position.copy(tempA).lerp(tempB,.5);
-  w.arm.scale.y=tempC.length();
-
-  if(tempC.lengthSq()>.00001){
-   w.arm.quaternion.setFromUnitVectors(
-    axisY,tempC.normalize()
-   );
-  }
- }
-
- redLamp.color.set(
-  input.brake||keys.KeyB?0xff0018:0xe61e3d
- );
-}
-
-function doJump(){
- if(player.airborne||player.jumpCooldown>0)return;
-
- player.airborne=true;
- player.vertical=3.45;
- player.jumpCooldown=.75;
-
- mission.jumps++;
-
- tone(155,.28,"triangle",.26);
- tone(330,.35,"sine",.12,.08);
-}
-
-function physicsStep(dt){
- if(!mission)return;
-
- mission.time+=dt;
-
- collisionCooldown=Math.max(0,collisionCooldown-dt);
- player.jumpCooldown=Math.max(0,player.jumpCooldown-dt);
-
- let throttle=input.y;
- let steer=input.x;
-
- if(keys.ArrowUp||keys.KeyW||keys.KeyZ)throttle+=1;
- if(keys.ArrowDown||keys.KeyS)throttle-=1;
-
- if(keys.ArrowRight||keys.KeyD)steer+=1;
- if(keys.ArrowLeft||keys.KeyA||keys.KeyQ)steer-=1;
-
- throttle=clamp(throttle,-1,1);
- steer=clamp(steer,-1,1);
-
- const brake=input.brake||keys.KeyB;
- const turboRequested=input.boost||keys.ShiftLeft||keys.ShiftRight;
-
- if(input.jump){
-  doJump();
-  input.jump=false;
- }
-
- player.boosting=!!(
-  turboRequested&&
-  player.turbo>1&&
-  !brake&&
-  throttle>=0
- );
-
- if(player.boosting){
-  player.turbo=Math.max(0,player.turbo-21*dt);
-  throttle=Math
-
-  `throttle=Math.max(throttle,1);`.
-
-```javascript
-max(throttle,1);
- }else{
-  player.turbo=Math.min(100,player.turbo+10*dt);
- }
-
- const maxForward=player.boosting?25:14;
- const maxReverse=6;
- const acceleration=player.boosting?14:8.5;
-
- if(brake){
-  const amount=18*dt;
-
-  if(Math.abs(player.speed)<=amount){
-   player.speed=0;
-  }else{
-   player.speed-=Math.sign(player.speed)*amount;
-  }
- }else{
-  if(Math.abs(throttle)>.05){
-   const targetSpeed=throttle>=0?
-    throttle*maxForward:
-    throttle*maxReverse;
-
-   const factor=player.airborne?.22:1;
-   const change=acceleration*factor*dt;
-
-   player.speed+=clamp(
-    targetSpeed-player.speed,
-    -change,
-    change
-   );
-  }else{
-   const friction=player.airborne?.12:2.7;
-
-   if(Math.abs(player.speed)<friction*dt){
-    player.speed=0;
-   }else{
-    player.speed-=Math.sign(player.speed)*friction*dt;
-   }
-  }
- }
-
- player.speed=clamp(player.speed,-maxReverse,25);
-
- const speedFactor=clamp(Math.abs(player.speed)/12,0,1);
-
- const turnRate=lerp(2.1,1.08,speedFactor);
- const turnDirection=player.speed<-.25?-1:1;
-
- player.heading-=steer*
-  turnRate*
-  turnDirection*
-  (player.airborne?.36:1)*
-  dt;
-
- player.heading=wrap(player.heading);
-
- const oldX=player.x;
- const oldZ=player.z;
-
- let nextX=player.x-sin(player.heading)*player.speed*dt;
- let nextZ=player.z-cos(player.heading)*player.speed*dt;
-
- // Limites du monde
- if(Math.abs(nextX)>351||Math.abs(nextZ)>351){
-  nextX=clamp(nextX,-351,351);
-  nextZ=clamp(nextZ,-351,351);
-
-  player.speed*=.35;
-
-  if(collisionCooldown<=0){
-   toast("Limite de la zone d’exploration",1500);
-   collisionCooldown=1.5;
-  }
- }
-
- // Gravité lunaire réelle
- if(player.airborne){
-  player.vertical-=GRAVITY*dt;
-  player.y+=player.vertical*dt;
- }
-
- const nextGround=height(nextX,nextZ);
-
- // Rochers franchissables grâce au saut
- for(const rock of rocks){
-  if(rock.r<.58)continue;
-
-  const dx=nextX-rock.x;
-  const dz=nextZ-rock.z;
-
-  const limit=rock.r+1.12;
-
-  if(Math.abs(dx)>limit||Math.abs(dz)>limit)continue;
-
-  const d2=dx*dx+dz*dz;
-
-  if(d2>=limit*limit)continue;
-
-  const rockTop=height(rock.x,rock.z)+rock.h;
-
-  if(player.y+.23>rockTop)continue;
-
-  const length=Math.sqrt(d2)||.001;
-
-  let nx=dx/length;
-  let nz=dz/length;
-
-  if(length<.01){
-   nx=1;
-   nz=0;
-  }
-
-  nextX=rock.x+nx*(limit+.025);
-  nextZ=rock.z+nz*(limit+.025);
-
-  if(Math.abs(player.speed)>1.5&&collisionCooldown<=0){
-   mission.collisions++;
-   collisionCooldown=.8;
-
-   tone(78,.18,"triangle",.29);
-
-   if(Math.abs(player.speed)>7){
-    toast("Obstacle — utilise le saut ↑",1350);
-   }
-  }
-
-  player.speed*=.28;
- }
-
- // Zone centrale de la fusée
- const rocketDistance=Math.hypot(
-  nextX-rocketPos.x,
-  nextZ-rocketPos.z
- );
-
- if(rocketDistance<4.5&&!returning()){
-  const a=Math.atan2(
-   nextZ-rocketPos.z,
-   nextX-rocketPos.x
-  );
-
-  nextX=rocketPos.x+cos(a)*4.5;
-  nextZ=rocketPos.z+sin(a)*4.5;
-  player.speed*=.3;
- }
-
- player.x=clamp(nextX,-351,351);
- player.z=clamp(nextZ,-351,351);
-
- const surface=height(player.x,player.z);
-
- if(player.airborne){
-  if(player.y<=surface){
-   if(player.vertical<-2.5){
-    tone(95,.16,"triangle",.23);
-
-    for(let k=0;k<12;k++){
-     addDust(
-      player.x+(Math.random()-.5)*2.8,
-      surface+.3,
-      player.z+(Math.random()-.5)*2.8,
-      player.heading,
-      3
-     );
-    }
-   }
-
-   player.y=surface;
-   player.vertical=0;
-   player.airborne=false;
-  }
- }else{
-  player.y=surface;
-  player.vertical=0;
- }
-
- const travelled=Math.hypot(
-  player.x-oldX,
-  player.z-oldZ
- );
-
- mission.distance+=travelled;
-
- // Traces et poussière
- if(!player.airborne&&Math.abs(player.speed)>.7){
-  if(Math.hypot(
-   player.x-lastTrack.x,
-   player.z-lastTrack.z
-  )>.48){
-   for(let side of [-1,1]){
-    const wp=wheelWorld(side*1.37,1.4);
-
-    addTrack(wp.x,wp.z,player.heading);
-
-    if(Math.abs(player.speed)>2.5){
-     addDust(
-      wp.x,
-      height(wp.x,wp.z)+.28,
-      wp.z,
-      player.heading,
-      player.speed
-     );
-    }
-   }
-
-   lastTrack.x=player.x;
-   lastTrack.z=player.z;
-  }
- }
-
- // Arrivée à une destination choisie sur la carte
- if(manualWaypoint&&dist(player,manualWaypoint)<12){
-  toast("Destination atteinte",1800);
-  manualWaypoint=null;
-  tone(740,.24);
- }
-
- // Découverte des régions
- const ri=regionIndex(player.x,player.z);
-
- activeRegion=ri;
-
- if(ri!==lastRegion){
-  lastRegion=ri;
-
-  if(!mission.visited.includes(ri)){
-   mission.visited.push(ri);
-
-   toast(
-    "Région "+(ri+1)+" — "+regions[ri].name,
-    2400
-   );
-
-   tone(392,.3);
-   tone(587.33,.3,"sine",.13,.13);
-  }
- }
-
- checkBookCollection();
-}
-
-// ==========================================================
-// LIVRES BIBLIQUES ET PROGRESSION
-// ==========================================================
-
-function addReview(id){
- if(id===undefined||id===null||!mission)return;
-
- if(!mission.review.includes(id)){
-  mission.review.push(id);
- }
-}
-
-function useHint(){
- if(
-  phase!=="play"||
-  !mission||
-  mission.mode!=="memoire"||
-  returning()||
-  hintTimer>0
- )return;
-
- const t=currentTarget();
-
- if(!t)return;
-
- manualWaypoint=null;
- hintTimer=4;
-
- mission.hints++;
- addReview(t.id);
-
- toast(
-  "💡 "+(t.id+1)+". "+books[t.id],
-  4000
- );
-
- tone(660,.25);
- tone(880,.25,"sine",.14,.13);
-
- refreshBeacons();
- updateHUD();
- saveGame();
-}
-
-function refreshBeacons(){
- const target=currentTarget();
-
- for(let i=0;i<bookObjects.length;i++){
-  const o=bookObjects[i];
-  const collected=!!mission&&mission.found.includes(i);
-
-  const isCurrent=!!mission&&
-   !!target&&
-   target.id===i&&
-   canGuide()&&
-   !manualWaypoint;
-
-  o.b.visible=!collected;
-  o.halo.visible=!collected;
-
-  o.beam.visible=collected||isCurrent;
-  o.outer.visible=isCurrent;
-
-  o.beam.material=collected?beamGreen:beamRed;
-
-  if(collected){
-   o.beam.scale.y=.42;
-   o.beam.position.y=7.55;
-   o.ring.material=beamGreen;
-  }else{
-   o.beam.scale.y=1;
-   o.beam.position.y=18;
-
-   o.ring.material=isCurrent?
-    beamRed:
-    hologram;
-  }
-
-  if(isCurrent){
-   o.halo.material.color.set(0xff4a68);
-   o.halo.material.opacity=.85;
-  }else{
-   o.halo.material.color.set(0x4deaff);
-   o.halo.material.opacity=.55;
-  }
- }
-}
-
-function checkBookCollection(){
- if(!mission||phase!=="play")return;
-
- if(returning()){
-  if(
-   dist(player,rocketPos)<10&&
-   !player.airborne
-  ){
-   beginLaunch();
-  }
-
-  return;
- }
-
- const target=currentTarget();
-
- if(!target)return;
-
- let wrongNearby=false;
-
- for(const t of targets){
-  if(mission.found.includes(t.id))continue;
-
-  if(Math.abs(player.x-t.x)>4.4)continue;
-  if(Math.abs(player.z-t.z)>4.4)continue;
-
-  const d=dist(player,t);
-
-  if(d>4.15)continue;
-
-  if(player.y-t.y>4.5)continue;
-
-  if(
-   mission.type==="libre"||
-   t.id===target.id
-  ){
-   collectBook(t);
-   return;
-  }
-
-  if(!mission.route.includes(t.id))continue;
-
-  wrongNearby=true;
-
-  if(lastWrong!==t.id){
-   lastWrong=t.id;
-
-   mission.mistakes++;
-
-   addReview(target.id);
-
-   tone(160,.28,"triangle",.19);
-   tone(120,.28,"triangle",.16,.15);
-
-   if(mission.mode==="memoire"){
-    toast(
-     "Ce n’est pas le prochain livre.",
-     1900
-    );
-   }else{
-    toast(
-     "Cherche d’abord : "+books[target.id],
-     1900
-    );
-   }
-  }
- }
-
- if(!wrongNearby)lastWrong=-1;
-}
-
-function collectBook(t){
- if(!mission||mission.found.includes(t.id))return;
-
- mission.found.push(t.id);
-
- hintTimer=0;
- manualWaypoint=null;
- lastWrong=-1;
-
- collectSound();
-
- const total=mission.route.length;
- const count=mission.found.length;
-
- const currentRegion=regions[t.ri];
-
- const regionBooks=mission.route.filter(id=>
-  id>=currentRegion.start&&
-  id<currentRegion.start+currentRegion.n
- );
-
- const regionComplete=regionBooks.every(id=>
-  mission.found.includes(id)
- );
-
- if(count>=total){
-  toast(
-   "🚀 Parcours terminé ! Retourne à la fusée.",
-   5000
-  );
-
-  successSound();
- }else if(regionComplete&&regionBooks.length>1){
-  toast(
-   "✓ "+currentRegion.name+" terminée !",
-   2800
-  );
- }else{
-  toast(
-   "✓ "+books[t.id]+" — "+count+" / "+total,
-   2300
-  );
- }
-
- refreshBeacons();
- updateHUD();
- saveGame();
-}
-
-// ==========================================================
-// ANIMATION DES HOLOGRAMMES
-// ==========================================================
-
-function animateBooks(time){
- const target=currentTarget();
-
- for(let i=0;i<bookObjects.length;i++){
-  const o=bookObjects[i];
-  const t=targets[i];
-
-  const d=Math.hypot(
-   player.x-t.x,
-   player.z-t.z
-  );
-
-  const important=target&&target.id===i;
-
-```javascript
-  const collected=mission&&mission.found.includes(i);
-
-  o.g.visible=
-   d<155||
-   important||
-   (collected&&d<240)||
-   phase==="intro";
-
-  if(!o.g.visible)continue;
-
-  if(!collected){
-   o.b.rotation.y=time*.75+i*.48;
-   o.b.position.y=2.05+sin(time*2+i)*.22;
-
-   o.halo.position.y=o.b.position.y;
-
-   if(important&&canGuide()){
-    o.halo.scale.setScalar(
-     6.5+sin(time*3)*.75
-    );
-   }else{
-    o.halo.scale.setScalar(4.5);
-   }
-  }
-
-  const pulse=1+sin(time*2.8+i)*.07;
-
-  o.ring.scale.setScalar(pulse);
-  o.ring.rotation.z=time*.28+i;
-
-  if(o.outer.visible){
-   o.outer.scale.x=1+sin(time*3)*.17;
-   o.outer.scale.z=o.outer.scale.x;
-  }
- }
-
- beamRed.opacity=.69+sin(time*3)*.12;
- beamGreen.opacity=.48+sin(time*2)*.07;
-}
-
-// ==========================================================
-// PANNEAUX LISIBLES AU-DESSUS DES LIVRES
-// ==========================================================
-
-const projectedPoint=new T.Vector3();
-
-function updateBookLabel(){
- const label=$("bookLabel");
-
- if(phase!=="play"||!mission||returning()){
-  label.classList.add("hide");
-  return;
- }
-
- let selected=null;
- let nearestDistance=Infinity;
-
- const target=currentTarget();
-
- for(const t of targets){
-  if(mission.found.includes(t.id))continue;
-
-  const d=dist(player,t);
-
-  if(d>35)continue;
-
-  if(d<nearestDistance){
-   nearestDistance=d;
-   selected=t;
-  }
- }
-
- if(
-  target&&
-  canGuide()&&
-  !manualWaypoint&&
-  dist(player,target)<48
- ){
-  selected=target;
- }
-
- if(!selected){
-  label.classList.add("hide");
-  return;
- }
-
- projectedPoint.set(
-  selected.x,
-  selected.y+4.15+
-  sin(elapsedGlobal*2+selected.id)*.22,
-  selected.z
- );
-
- projectedPoint.project(camera);
-
- if(
-  projectedPoint.z<-1||
-  projectedPoint.z>1||
-  Math.abs(projectedPoint.x)>.94||
-  Math.abs(projectedPoint.y)>.91
- ){
-  label.classList.add("hide");
-  return;
- }
-
- const x=(projectedPoint.x*.5+.5)*innerWidth;
- const y=(-projectedPoint.y*.5+.5)*innerHeight;
-
- const isTarget=target&&target.id===selected.id;
- const guided=isTarget&&canGuide();
-
- label.style.left=clamp(x,100,innerWidth-100)+"px";
- label.style.top=clamp(y,100,innerHeight-35)+"px";
-
- label.style.borderColor=guided?
-  "#ff6a7b":
-  "#62dfff";
-
- label.style.boxShadow=guided?
-  "0 0 16px #ff426644":
-  "0 0 16px #62dfff33";
-
- label.innerHTML=
-  `<small style="color:${guided?"#ffb1bc":"#92e8ff"}">
-   ${guided?"OBJECTIF":"LIVRE HOLOGRAPHIQUE"}
-   · ${Math.round(dist(player,selected))} m
-  </small>
-  ${selected.id+1}. ${books[selected.id]}`;
-
- label.classList.remove("hide");
-}
-
-// ==========================================================
-// RADAR CIRCULAIRE
-// ==========================================================
-
-const radarCanvas=$("radar");
-const radarContext=radarCanvas.getContext("2d");
-
-function relativePosition(point){
- const dx=point.x-player.x;
- const dz=point.z-player.z;
-
- const c=cos(player.heading);
- const s=sin(player.heading);
-
- return {
-  x:dx*c-dz*s,
-  z:dx*s+dz*c
- };
-}
-
-function drawRadar(){
- const c=radarContext;
- const center=110;
- const radius=96;
-
- c.clearRect(0,0,220,220);
-
- c.save();
-
- c.beginPath();
- c.arc(center,center,radius,0,TAU);
-
- const gradient=c.createRadialGradient(
-  center,center,0,
-  center,center,radius
- );
-
- gradient.addColorStop(0,"#153d53");
- gradient.addColorStop(1,"#071622");
-
- c.fillStyle=gradient;
- c.fill();
-
- c.strokeStyle="#6eeaff88";
- c.lineWidth=2.5;
- c.stroke();
-
- c.clip();
-
- // Cercles de distance
- for(let i=1;i<=3;i++){
-  c.beginPath();
-
-  c.arc(
-   center,
-   center,
-   radius*i/3,
-   0,
-   TAU
-  );
-
-  c.strokeStyle="#7beaff32";
-  c.lineWidth=1.5;
-  c.stroke();
- }
-
- // Quadrillage
- c.strokeStyle="#71e4ff28";
- c.lineWidth=1;
-
- for(let i=-2;i<=2;i++){
-  c.beginPath();
-  c.moveTo(center+i*32,10);
-  c.lineTo(center+i*32,210);
-  c.stroke();
-
-  c.beginPath();
-  c.moveTo(10,center+i*32);
-  c.lineTo(210,center+i*32);
-  c.stroke();
- }
-
- // Balayage du radar
- const sweep=elapsedGlobal*.8;
-
- const sector=c.createRadialGradient(
-  center,center,0,
-  center,center,radius
- );
-
- sector.addColorStop(0,"#5bffcd04");
- sector.addColorStop(1,"#5bffcd25");
-
- c.fillStyle=sector;
- c.beginPath();
- c.moveTo(center,center);
- c.arc(center,center,radius,sweep-.62,sweep);
- c.closePath();
- c.fill();
-
- c.beginPath();
- c.moveTo(center,center);
- c.lineTo(
-  center+cos(sweep)*radius,
-  center+sin(sweep)*radius
- );
-
- c.strokeStyle="#70ffd866";
- c.lineWidth=2;
- c.stroke();
-
- // Rochers proches
- for(const r of rocks){
-  const d=dist(player,r);
-
-  if(d>64||r.r<.65)continue;
-
-  const local=relativePosition(r);
-
-  c.fillStyle="#b6b5a666";
-  c.beginPath();
-
-  c.arc(
-   center+local.x*1.4,
-   center+local.z*1.4,
-   Math.max(1.6,r.r*1.25),
-   0,
-   TAU
-  );
-
-  c.fill();
- }
-
- // Livres récupérés ou proches
- if(mission){
-  for(const t of targets){
-   const d=dist(player,t);
-
-   if(d>65)continue;
-
-   const collected=mission.found.includes(t.id);
-   const local=relativePosition(t);
-
-   c.fillStyle=collected?
-    "#57ff9c":
-    "#75c9ff";
-
-   c.beginPath();
-
-   c.arc(
-    center+local.x*1.4,
-    center+local.z*1.4,
-    collected?4:2.8,
-    0,
-    TAU
-   );
-
-   c.fill();
-  }
- }
-
- // Position de la fusée
- const rocketD=dist(player,rocketPos);
-
- if(rocketD<65){
-  const rp=relativePosition(rocketPos);
-
-  c.fillStyle="#ffffff";
-  c.font="22px sans-serif";
-  c.textAlign="center";
-  c.textBaseline="middle";
-
-  c.fillText(
-   "🚀",
-   center+rp.x*1.4,
-   center+rp.z*1.4
-  );
- }
-
- // Direction de navigation
- const destination=navigationTarget();
-
- if(destination&&canGuide()){
-  const local=relativePosition(destination);
-
-  const d=Math.hypot(local.x,local.z);
-
-  const ratio=Math.min(
-   1.4,
-   78/Math.max(d,.001)
-  );
-
-  const px=center+local.x*ratio;
-  const py=center+local.z*ratio;
-
-  const targetColor=manualWaypoint?
-   "#ffd67b":
-   returning()?
-   "#ffb455":
-   "#ff4868";
-
-  c.setLineDash([5,6]);
-
-  c.beginPath();
-  c.moveTo(center,center);
-  c.lineTo(px,py);
-
-  c.strokeStyle=targetColor;
-  c.lineWidth=2.3;
-  c.stroke();
-
-  c.setLineDash([]);
-
-  c.fillStyle=targetColor;
-  c.beginPath();
-  c.arc(px,py,6,0,TAU);
-  c.fill();
-
-  c.beginPath();
-
-  c.arc(
-   px,
-   py,
-   10+sin(elapsedGlobal*4)*2,
-   0,
-   TAU
-  );
-
-  c.strokeStyle=targetColor;
-  c.lineWidth=2;
-  c.stroke();
- }
-
- // Indication du nord
- const north=relativePosition({
-  x:player.x,
-  z:player.z-60
- });
-
- const northLength=Math.hypot(
-  north.x,
-  north.z
- )||1;
-
- c.fillStyle="#c9f8ff";
- c.font="bold 17px sans-serif";
- c.textAlign="center";
- c.textBaseline="middle";
-
- c.fillText(
-  "N",
-  center+north.x/northLength*84,
-  center+north.z/northLength*84
- );
-
- // Rover au centre
- c.beginPath();
-
- c.moveTo(center,center-16);
- c.lineTo(center+10,center+12);
- c.lineTo(center,center+7);
- c.lineTo(center-10,center+12);
- c.closePath();
-
- c.fillStyle="#74f5ff";
- c.strokeStyle="#05283a";
- c.lineWidth=3;
-
- c.fill();
- c.stroke();
-
- c.restore();
-}
-
-// ==========================================================
-// TABLEAU DE BORD
-// ==========================================================
-
-function updateHUD(){
- if(!mission)return;
-
- const target=currentTarget();
- const destination=navigationTarget();
-
- const count=mission.found.length;
- const total=mission.route.length;
-
- const region=regions[
-  regionIndex(player.x,player.z)
- ];
-
- $("regionName").textContent=
-  (region.id+1)+" · "+
-  region.name.toUpperCase();
-
- if(manualWaypoint){
-  $("targetName").textContent=
-   "📍 "+manualWaypoint.label;
- }else if(returning()){
-  $("targetName").textContent=
-   "🚀 Retour à la fusée";
- }else if(mission.type==="libre"){
-  $("targetName").textContent=
-   "Exploration libre";
- }else if(
-  mission.mode==="memoire"&&
-  hintTimer<=0
- ){
-  $("targetName").textContent=
-   "Quel est le livre suivant ?";
- }else if(target){
-  $("targetName").textContent=
-   (target.id+1)+". "+books[target.id];
- }
-
- $("progressInfo").textContent=
-  count+" / "+total+" livres · "+
-  (mission.mode==="memoire"?
-   "Mémoire":
-   "Guidé");
-
- $("progressBar").style.width=
-  Math.min(100,count/total*100)+"%";
-
- $("speed").textContent=
-  Math.round(Math.abs(player.speed)*3.6);
-
- $("turboBar").style.width=
-  clamp(player.turbo,0,100)+"%";
-
- $("turboBar").style.background=
-  player.turbo<20?
-  "#ff5b62":
-  "linear-gradient(90deg,#ffac47,#6affc3)";
-
- $("boost").style.opacity=
-  player.turbo<1?".48":"1";
-
- $("jump").style.opacity=
-  player.airborne?".52":"1";
-
- const showHint=
-  mission.mode==="memoire"&&
-  mission.type!=="libre"&&
-  !returning();
-
- $("hint").classList.toggle(
-  "hide",
-  !showHint
- );
-
- if(showHint){
-  $("hint").textContent=hintTimer>0?
-   "💡 "+Math.ceil(hintTimer)+" s":
-   "💡 Indice · 4 s";
-
-  $("hint").disabled=hintTimer>0;
- }
-
- if(destination&&canGuide()){
-  const d=dist(player,destination);
-  const local=relativePosition(destination);
-
-  const angle=Math.atan2(
-   local.x,
-   -local.z
-  );
-
-  $("distance").textContent=
-   formatDistance(d);
-
-  $("navArrow").classList.remove("hide");
-
-  $("arrow").style.transform=
-   "rotate("+angle+"rad)";
-
-  $("arrow").style.color=
-   manualWaypoint?
-   "#ffd483":
-   returning()?
-   "#ffba67":
-   "#ff5068";
-
-  $("navText").textContent=
-   formatDistance(d);
-
-  if(d<8){
-   $("navArrow").style.opacity=".35";
-  }else{
-   $("navArrow").style.opacity="1";
-  }
- }else{
-  $("distance").textContent="— — —";
-
-  $("navArrow").classList.add("hide");
- }
-
- drawRadar();
-}
-
-// ==========================================================
-// SYSTÈME DE CAMÉRAS
-// ==========================================================
-
-const desiredCamera=new T.Vector3();
-const desiredLook=new T.Vector3();
-
-function updateCamera(dt,force=false){
- const h=player.heading;
- const a=h+orbitAngle;
-
- const forwardX=-sin(h);
- const forwardZ=-cos(h);
-
- const speedZoom=
-  Math.min(1.5,Math.abs(player.speed)*.045);
-
- const portrait=innerHeight>innerWidth;
-
- let distance;
- let elevation;
-
- if(cameraMode===0){
-  // Caméra de poursuite
-  distance=(
-   (portrait?10.5:8.7)+speedZoom
-  )*cameraZoom;
-
-  elevation=orbitPitch;
-
-  desiredCamera.set(
-   player.x+sin(a)*distance*cos(elevation),
-   player.y+2.1+distance*sin(elevation),
-   player.z+cos(a)*distance*cos(elevation)
-  );
-
-  desiredLook.set(
-   player.x+forwardX*2,
-   player.y+1.55,
-   player.z+forwardZ*2
-  );
-
- }else if(cameraMode===1){
-  // Caméra panoramique
-  distance=(portrait?17:14)*cameraZoom;
-
-  elevation=clamp(
-   orbitPitch+.16,
-   .12,
-   1.35
-  );
-
-  desiredCamera.set(
-   player.x+sin(a)*distance*cos(elevation),
-   player.y+2+distance*sin(elevation),
-   player.z+cos(a)*distance*cos(elevation)
-  );
-
-  desiredLook.set(
-   player.x,
-   player.y+1.4,
-   player.z
-  );
-
- }else if(cameraMode===2){
-  // Caméra embarquée
-  desiredCamera.set(
-   player.x+forwardX*1.17,
-   player.y+2.72,
-   player.z+forwardZ*1.17
-  );
-
-  desiredLook.set(
-   desiredCamera.x-sin(a)*18,
-   desiredCamera.y+
-    (orbitPitch-.31)*11-.65,
-   desiredCamera.z-cos(a)*18
-  );
-
- }else{
-  // Caméra aérienne
-  distance=25*cameraZoom;
-
-  desiredCamera.set(
-   player.x+sin(a)*distance*.28,
-   player.y+distance,
-   player.z+cos(a)*distance*.28
-  );
-
-  desiredLook.set(
-   player.x,
-   player.y,
-   player.z
-  );
- }
-
- // Empêche la caméra de traverser le relief
- if(cameraMode!==2){
-  const floorY=height(
-   desiredCamera.x,
-   desiredCamera.z
-  )+1.3;
-
-  desiredCamera.y=Math.max(
-   floorY,
-   desiredCamera.y
-  );
-
-  // Vérification de la ligne de vue
-  for(let i=1;i<=5;i++){
-   const fraction=i/6;
-
-   const cx=lerp(
-    desiredLook.x,
-    desiredCamera.x,
-    fraction
-   );
-
-   const cz=lerp(
-    desiredLook.z,
-    desiredCamera.z,
-    fraction
-   );
-
-   const cy=lerp(
-    desiredLook.y,
-    desiredCamera.y,
-    fraction
-   );
-
-   const ground=height(cx,cz)+.65;
-
-   if(cy<ground){
-    desiredCamera.y+=
-     (ground-cy)/fraction;
-   }
-  }
- }
-
- const smoothing=force||!cameraReady?
-  1:
-  1-Math.exp(
-   -(cameraMode===2?18:7.5)*dt
-  );
-
- cameraPosition.lerp(
-  desiredCamera,
-  smoothing
- );
-
- cameraLook.lerp(
-  desiredLook,
-  smoothing
- );
-
- camera.position.copy(cameraPosition);
-
- camera.up.set(0,1,0);
- camera.lookAt(cameraLook);
-
- const targetFov=
-  cameraMode===2?
-  72:
-  player.boosting?
-  70:
-  60;
-
- if(Math.abs(camera.fov-targetFov)>.01){
-  camera.fov=lerp(
-   camera.fov,
-   targetFov,
-   1-Math.exp(-5*dt)
-  );
-
-  camera.updateProjectionMatrix();
- }
-
- camera.updateMatrixWorld();
-
- cameraReady=true;
-}
-
-// ==========================================================
-// INTRODUCTION SPATIALE
-// ==========================================================
-
-function startIntro(){
- phase="intro";
-
- introTime=0;
- cinematicTime=0;
-
- closePanel();
-
- $("hud").classList.add("hide");
- $("countdown").classList.add("hide");
- $("intro").classList.remove("hide");
-
- $("enter").textContent=
-  "PASSER L’INTRODUCTION ›";
-
- rocket.position.set(
-  rocketPos.x,
-  rocketGround,
-  rocketPos.z
- );
-
- rocket.rotation.set(0,0,0);
- rocket.visible=true;
-
- rover.visible=true;
- flame.visible=false;
-
- player.x=spawn.x;
- player.z=spawn.z;
- player.y=height(player.x,player.z);
- player.heading=-.38;
- player.speed=0;
- player.vertical=0;
- player.airborne=false;
-
- updateRover(0);
-
- camera.fov=60;
- camera.updateProjectionMatrix();
-
- updateIntro(0);
-}
-
-function smoothStep(t){
- t=clamp(t,0,1);
- return t*t*(3-2*t);
-}
-
-function updateIntro(dt){
- introTime+=dt;
-
- const time=introTime;
- const t=smoothStep(time/10);
-
- const angle=-.88+t*1.36;
-
- const distance=lerp(125,35,t);
- const altitude=lerp(65,12,t);
-
- const cx=rocketPos.x+
-  sin(angle)*distance;
-
- const cz=rocketPos.z+
-  cos(angle)*distance;
-
- const cy=rocketGround+
-  altitude+
-  sin(time*.42)*1.6;
-
- camera.position.set(cx,cy,cz);
-
- camera.lookAt(
-  rocketPos.x+3,
-  rocketGround+lerp(16,10,t),
-  rocketPos.z-2
- );
-
- camera.updateMatrixWorld();
-
- if(time>=10){
-  $("enter").textContent=
-   "ENTRER DANS LA MISSION ›";
- }
-
- if(time>=18){
-  mainMenu();
- }
-}
-
-// ==========================================================
-// COMPTE À REBOURS
-// ==========================================================
-
-function beginCountdown(){
- closePanel();
- resetInputs();
-
- phase="countdown";
-
- countdownTime=0;
- lastCount=-1;
-
- manualWaypoint=null;
-
- $("hud").classList.add("hide");
- $("intro").classList.add("hide");
-
- $("countdown").classList.remove("hide");
- $("countdown").textContent="3";
-
- $("toast").classList.add("hide");
-
- player.speed=0;
- player.boosting=false;
-
- cameraReady=false;
-
- updateRover(0);
- updateCamera(.016,true);
-
- updateLights();
- refreshBeacons();
- updateHUD();
-}
-
-function updateCountdown(dt){
- countdownTime+=dt;
-
- const index=Math.floor(countdownTime);
-
- if(index!==lastCount){
-  lastCount=index;
-
-  if(index<3){
-   $("countdown").textContent=
-    String(3-index);
-
-   $("countdown").style.color=
-    "#e8fbff";
-
-   tone(440,.23,"sine",.24);
-  }else if(index===3){
-   $("countdown").textContent="PARTEZ !";
-
-   $("countdown").style.color=
-    "#65ffc0";
-
-   tone(880,.45,"sine",.3);
-   tone(1320,.4,"sine",.17,.12);
-  }
- }
-
- const fraction=countdownTime%1;
-
- $("countdown").style.transform=
-  "scale("+(1.08-fraction*.16)+")";
-
- $("countdown").style.opacity=
-  String(
-   fraction>.77?
-   1-(fraction-.77)*2:
-   1
-  );
-
- updateCamera(dt);
-
- if(countdownTime>=3.8){
-  $("countdown").classList.add("hide");
-
-  $("countdown").style.transform="";
-  $("countdown").style.opacity="1";
-  $("countdown").style.color="";
-
-  $("hud").classList.remove("hide");
-
-  phase="play";
-
-  lastRegion=-1;
-  saveTimer=0;
-  hudTimer=0;
-
-  const t=currentTarget();
-
-  if(returning()){
-   toast("🚀 Retourne à la fusée !",3000);
-  }else if(mission.mode==="memoire"){
-   toast("Mode mémoire — retrouve le prochain livre",3200);
-  }else if(mission.type==="libre"){
-   toast("Explore librement les neuf régions",3000);
-  }else if(t){
-   toast(
-    "Premier objectif : "+books[t.id],
-    3000
-   );
-  }
- }
-}
-
-// ==========================================================
-// RETOUR À LA FUSÉE
-// ==========================================================
-
-let boardingStart=null;
-let launchSoundPlayed=false;
-let launchStartHeading=0;
-
-const launchParticles=[];
-const launchParticleCount=mobile?100:220;
-
-const launchGeo=new T.BufferGeometry();
-
-const launchPositions=new Float32Array(
- launchParticleCount*3
-);
-
-for(let i=0;i<launchParticleCount;i++){
- launchPositions[i*3+1]=-1000;
-
- launchParticles.push({
-  life:0,
-  vx:0,
-  vy:0,
-  vz:0
- });
-}
-
-launchGeo.setAttribute(
- "position",
- new T.BufferAttribute(launchPositions,3)
-);
-
-const exhaust=new T.Points(
- launchGeo,
- new T.PointsMaterial({
-  map:glowTexture,
-  color:0xffc273,
-  size:3.1,
-  transparent:true,
-  opacity:.74,
-  depthWrite:false,
-  blending:T.AdditiveBlending
- })
-);
-
-exhaust.frustumCulled=false;
-exhaust.visible=false;
-
-scene.add(exhaust);
-
-const engineLight=new T.PointLight(
- 0xff8736,
- 0,
- 65,
- 1.5
-);
-
-scene.add(engineLight);
-
-function beginLaunch(){
- if(phase!=="play")return;
-
- phase="launch";
-
- cinematicTime=0;
- launchSoundPlayed=false;
-
- saveGame();
-
- resetInputs();
-
- player.speed=0;
- player.boosting=false;
-
- boardingStart={
-  x:player.x,
-  y:player.y,
-  z:player.z
- };
-
- launchStartHeading=player.heading;
-
- $("hud").classList.add("hide");
- $("dialog").classList.add("hide");
-
- $("bookLabel").classList.add("hide");
-
- flame.visible=false;
- exhaust.visible=false;
-
- rocket.position.set(
-  rocketPos.x,
-  rocketGround,
-  rocketPos.z
- );
-
- rocket.rotation.set(0,0,0);
-
- toast("🚀 Procédure d’embarquement…",2300);
-
- tone(523,.35);
- tone(659,.35,"sine",.18,.25);
- tone(784,.45,"sine",.2,.5);
-}
-
-function playLaunchSound(){
- if(!audioCtx||!options.sfx)return;
-
- try{
-  const duration=7;
-
-  const buffer=audioCtx.createBuffer(
-   1,
-   Math.floor(audioCtx.sampleRate*duration),
-   audioCtx.sampleRate
-  );
-
-  const data=buffer.getChannelData(0);
-
-  let previous=0;
-
-  for(let i=0;i<data.length;i++){
-   const noise=Math.random()*2-1;
-   previous=(previous+.035*noise)/1.035;
-   data[i]=previous*3;
-  }
-
-  const source=audioCtx.createBufferSource();
-  const filter=audioCtx.createBiquadFilter();
-  const gain=audioCtx.createGain();
-
-  source.buffer=buffer;
-
-  filter.type="lowpass";
-  filter.frequency.value=450;
-
-  const now=audioCtx.currentTime;
-
-  gain.gain.setValueAtTime(.001,now);
-
-  gain.gain.linearRampToValueAtTime(
-   .52,
-   now+1.3
-  );
-
-  gain.gain.linearRampToValueAtTime(
-   .26,
-   now+4
-  );
-
-  gain.gain.exponentialRampToValueAtTime(
-   .001,
-   now+duration
-  );
-
-  source.connect(filter);
-  filter.connect(gain);
-  gain.connect(masterGain);
-
-  source.start(now);
-  source.stop(now+duration);
-
-  tone(48,5.5,"triangle",.19);
-  tone(73,4.5,"sine",.16,.3);
-
- }catch(e){}
-}
-
-function updateExhaust(dt){
- for(let i=0;i<launchParticleCount;i++){
-  const p=launchParticles[i];
-
-  p.life-=dt;
-
-  if(p.life<=0){
-   if(Math.random()>.22){
-    p.life=.3+Math.random()*.85;
-
-    launchPositions[i*3]=
-     rocket.position.x+
-     (Math.random()-.5)*3;
-
-    launchPositions[i*3+1]=
-     rocket.position.y+
-     Math.random()*1.5;
-
-    launchPositions[i*3+2]=
-     rocket.position.z+
-     (Math.random()-.5)*3;
-
-    p.vx=(Math.random()-.5)*12;
-    p.vy=-12-Math.random()*22;
-    p.vz=(Math.random()-.5)*12;
-   }else{
-    launchPositions[i*3+1]=-1000;
-   }
-  }else{
-   launchPositions[i*3]+=p.vx*dt;
-   launchPositions[i*3+1]+=p.vy*dt;
-   launchPositions[i*3+2]+=p.vz*dt;
-  }
- }
-
- launchGeo.attributes.position.needsUpdate=true;
-}
-
-function updateLaunch(dt){
- cinematicTime+=dt;
-
- const t=cinematicTime;
-
- // Phase 1 : approche du sas
- if(t<2.8){
-  const f=smoothStep(t/2.8);
-
-  player.x=lerp(
-   boardingStart.x,
-   rocketPos.x,
-   f
-  );
-
-  player.z=lerp(
-   boardingStart.z,
-   rocketPos.z+2.3,
-   f
-  );
-
-  player.y=lerp(
-   boardingStart.y,
-   rocketGround+.15,
-   f
-  );
-
-  player.heading=lerp(
-   launchStartHeading,
-   0,
-   f
-  );
-
-  rover.scale.setScalar(
-   1-smoothStep((t-1.85)/.95)*.98
-  );
-
-  updateRover(dt);
-
-  const a=.65+t*.22;
-
-  camera.position.set(
-   rocketPos.x+sin(a)*28,
-   rocketGround+9+t*1.4,
-   rocketPos.z+cos(a)*28
-  );
-
-  camera.lookAt(
-   rocketPos.x,
-   rocketGround+7,
-   rocketPos.z
-  );
-
- }else{
-  rover.visible=false;
-  rover.scale.setScalar(1);
-
-  // Phase 2 : allumage des moteurs
-  if(!launchSoundPlayed){
-   launchSoundPlayed=true;
-
-   flame.visible=true;
-   exhaust.visible=true;
-
-   playLaunchSound();
-
-   toast(
-    "Allumage des moteurs — retour vers la Terre",
-    3000
-   );
-  }
-
-  const launchTime=t-2.8;
-
-  const ascent=Math.max(
-   0,
-   launchTime-1.25
-  );
-
-  const altitude=
-   ascent*ascent*3.5+
-   ascent*2;
-
-  rocket.position.y=
-   rocketGround+altitude;
-
-  rocket.position.x=
-   rocketPos.x+
-   Math.pow(
-    Math.max(0,ascent-3),
-    1.7
-   )*.85;
-
-  rocket.position.z=
-   rocketPos.z-
-   Math.pow(
-    Math.max(0,ascent-3),
-    1.7
-   )*2.1;
-
-  rocket.rotation.z=
-   -Math.min(.31,ascent*.036);
-
-  rocket.rotation.x=
-   -Math.min(.5,ascent*.045);
-
-  flame.scale.y=
-   1.1+Math.random()*.36;
-
-  flame.scale.x=
-   .9+Math.random()*.15;
-
-  flame.scale.z=flame.scale.x;
-
-  engineLight.position.set(
-   rocket.position.x,
-   rocket.position.y-1.8,
-   rocket.position.z
-  );
-
-  engineLight.intensity=
-   180+Math.random()*80;
-
-  updateExhaust(dt);
-
-  if(launchTime<4){
-   for(let k=0;k<4;k++){
-    const a=Math.random()*TAU;
-    const r=3+Math.random()*7;
-
-    addDust(
-     rocketPos.x+sin(a)*r,
-     rocketGround+.45,
-     rocketPos.z+cos(a)*r,
-     a,
-     16
-    );
-   }
-  }
-
-  const orbit=.8+launchTime*.12;
-
-  const cameraDistance=
-   40+launchTime*3.5;
-
-  camera.position.set(
-   rocket.position.x+
-    sin(orbit)*cameraDistance,
-   rocketGround+
-    14+
-    altitude*.71,
-   rocket.position.z+
-    cos(orbit)*cameraDistance
-  );
-
-  camera.lookAt(
-   rocket.position.x,
-   rocket.position.y+13,
-   rocket.position.z
-  );
-
-  camera.fov=lerp(
-   camera.fov,
-   68,
-   1-Math.exp(-2*dt)
-  );
-
-  camera.updateProjectionMatrix();
-
-  if(altitude>80){
-   scene.fog.density=lerp(
-    scene.fog.density,
-    .0006,
-    1-Math.exp(-1.5*dt)
-   );
-  }
- }
-
- camera.updateMatrixWorld();
-
- if(t>=13.5){
-  finishMission();
- }
-}
-
-// ==========================================================
-// ÉCRAN DE FÉLICITATIONS
-// ==========================================================
-
-function finishMission(){
- if(!mission||mission.completed)return;
-
- mission.completed=true;
- phase="complete";
-
- flame.visible=false;
- exhaust.visible=false;
- engineLight.intensity=0;
-
- $("toast").classList.add("hide");
-
- successSound();
-
- const finalData={
-  mission:JSON.parse(JSON.stringify(mission)),
-  player:{
-   x:player.x,
-   z:player.z,
-   heading:player.heading,
-   turbo:player.turbo
-  },
-  cameraMode,
-  cameraZoom,
-  date:Date.now()
- };
-
- savedGame=finalData;
- write(SAVE,finalData);
-
- const complete=
-  mission.type==="complete"&&
-  mission.found.length===66;
-
- const perfect=
-  mission.mistakes===0&&
-  mission.hints===0;
-
- let title;
-
- if(complete){
-  title="MISSION 66 ACCOMPLIE !";
- }else if(mission.type==="rapide"){
-  title="PARCOURS RAPIDE TERMINÉ !";
- }else if(mission.type==="region"){
-  title="RÉGION TERMINÉE !";
- }else{
-  title="EXPLORATION TERMINÉE !";
- }
-
- showPanel(`
-  <div style="text-align:center">
-   <div style="font-size:56px">🏆</div>
-
-   <div class="eyebrow">
-    RETOUR SUR TERRE
-   </div>
-
-   <h2 style="
-    margin:12px 0;
-    color:#73ffcf;
-    font-size:25px
-   ">
-    ${title}
-   </h2>
-
-   <p class="muted" style="
-    font-size:14px;
-    margin-bottom:16px
-   ">
-    Félicitations !
-    Tu as retrouvé les
-    ${mission.found.length}
-    livres de ton parcours et rejoint la fusée.
-   </p>
-
-   ${complete?`
-    <div class="stat" style="margin-bottom:14px">
-     <b style="font-size:34px">66 / 66</b>
-
-     <p style="
-      margin-top:8px;
-      color:#ffdd94;
-      font-weight:700
-     ">
-      De la Genèse à la Révélation
-     </p>
-
-     <div class="bar">
-      <i style="width:100%"></i>
-     </div>
-    </div>
-   `:""}
-
-   ${perfect?`
-    <p style="
-     color:#ffdb82;
-     font-weight:750;
-     margin-bottom:16px
-    ">
-     ★ Parcours sans erreur ni indice ★
-    </p>
-   `:""}
-  </div>
-
-  ${statsHTML()}
-
-  <button class="wide primary" id="replay">
-   🚀 REJOUER
-  </button>
-
-  <button class="wide" id="finishLibrary">
-   📖 Consulter la bibliothèque
-  </button>
-
-  <button class="wide" id="finishHome">
-   MENU PRINCIPAL
-  </button>
-
-  <p class="muted" style="
-   text-align:center;
-   margin-top:15px
-  ">
-   MISSION 66 · Félicitations pour ton exploration !
-  </p>
- `);
-
- $("replay").onclick=()=>{
-  resetAfterLaunch();
-
-  startNewMission(
-   mission.type,
-   mission.mode,
-   mission.region
-  );
- };
-
- $("finishLibrary").onclick=()=>{
-  resetAfterLaunch();
-  libraryMenu(true);
- };
-
- $("finishHome").onclick=()=>{
-  resetAfterLaunch();
-  mainMenu();
- };
-}
-
-function resetAfterLaunch(){
- scene.fog.density=.0028;
-
- rover.visible=true;
- rover.scale.setScalar(1);
-
- rocket.visible=true;
-
- rocket.position.set(
-  rocketPos.x,
-  rocketGround,
-  rocketPos.z
- );
-
- rocket.rotation.set(0,0,0);
-
- flame.visible=false;
- exhaust.visible=false;
- engineLight.intensity=0;
-
- camera.fov=60;
- camera.updateProjectionMatrix();
-
- cameraReady=false;
-
- player.x=spawn.x;
- player.z=spawn.z;
- player.y=height(spawn.x,spawn.z);
-
- player.vertical=0;
- player.airborne=false;
- player.speed=0;
-
- updateRover(0);
-}
-
-// ==========================================================
-// ÉCLAIRAGE ET ENVIRONNEMENT
-// ==========================================================
-
-function updateEnvironment(dt){
- elapsedGlobal+=dt;
-
- // Rotation terrestre et déplacement des nuages
- earth.rotation.y+=dt*.015;
- clouds.rotation.y+=dt*.023;
-
- clouds.rotation.z=.25;
-
- // Le ciel reste distant indépendamment du rover
- sky.position.copy(camera.position);
-
- // Mouvement très lent de la sphère céleste
- sky.rotation.y=sin(elapsedGlobal*.008)*.025;
-
- let anchorX=player.x;
- let anchorY=player.y;
- let anchorZ=player.z;
-
- if(phase==="launch"){
-  anchorX=rocket.position.x;
-  anchorY=rocket.position.y;
-  anchorZ=rocket.position.z;
- }
-
- if(phase==="intro"||phase==="menu"){
-  anchorX=rocketPos.x;
-  anchorY=rocketGround;
-  anchorZ=rocketPos.z;
- }
-
- sunLight.position.set(
-  anchorX-57,
-  anchorY+82,
-  anchorZ-38
- );
-
- sunLight.target.position.set(
-  anchorX,
-  anchorY,
-  anchorZ
- );
-
- sunLight.target.updateMatrixWorld();
-
- // Légère pulsation des monuments
- for(let i=0;i<monumentGroups.length;i++){
-  const group=monumentGroups[i];
-
-  const d=Math.hypot(
-   group.position.x-player.x,
-   group.position.z-player.z
-  );
-
-  group.visible=
-   d<310||
-   phase==="intro"||
-   phase==="launch";
- }
-
- animateBooks(elapsedGlobal);
- updateDust(dt);
-}
-
-// ==========================================================
-// CORRECTIFS DE POSITIONNEMENT ET DE PERFORMANCE
-// ==========================================================
-
-// Les petites irrégularités du terrain peuvent être légèrement
-// différentes de la surface du maillage. On relève les anneaux.
-bookObjects.forEach(o=>{
- o.ring.position.y=.43;
-
- o.b.children.forEach(child=>{
-  child.frustumCulled=true;
- });
-});
-
-// Les objets d'arrière-plan restent visibles à grande distance.
-sky.traverse(object=>{
- if(object.material){
-  object.material.fog=false;
- }
-});
-
-// Ajout d'une lumière douce indépendante pour la Terre.
-const earthFill=new T.DirectionalLight(
- 0x9fcaff,
- .58
-);
-
-earthFill.position.set(3,2,4);
-
-scene.add(earthFill);
-
-// Évite le scintillement des traces au sol.
-trackMesh.material.polygonOffset=true;
-trackMesh.material.polygonOffsetFactor=-2;
-trackMesh.material.polygonOffsetUnits=-2;
-
-// Limitation de la charge sur les appareils mobiles.
-if(mobile){
- renderer.shadowMap.autoUpdate=true;
-
- rockMesh.castShadow=false;
-
- lamps.forEach(l=>{
-  l.spot.castShadow=false;
- });
-}
-
-// ==========================================================
-// CORRECTIONS DE NAVIGATION ET DE SAUVEGARDE
-// ==========================================================
-
-// Vérification des sauvegardes provenant d'une ancienne session.
-function validateSavedGame(){
- if(!savedGame)return;
-
- try{
-  const data=savedGame;
-
-  if(
-   !data.mission||
-   !data.player||
-   !Array.isArray(data.mission.route)||
-   !Array.isArray(data.mission.found)||
-   !Number.isFinite(data.player.x)||
-   !Number.isFinite(data.player.z)
-  ){
-   savedGame=null;
-   return;
-  }
-
-  const m=data.mission;
-
-  m.route=m.route.filter(id=>
-   Number.isInteger(id)&&
-   id>=0&&
-   id<66
-  );
-
-  m.found=[...new Set(
-   m.found.filter(id=>m.route.includes(id))
-  )];
-
-  if(!m.route.length){
-   savedGame=null;
-   return;
-  }
-
-  if(!Array.isArray(m.review))m.review=[];
-  if(!Array.isArray(m.visited))m.visited=[];
-
-  if(!Number.isFinite(m.time))m.time=0;
-  if(!Number.isFinite(m.distance))m.distance=0;
-  if(!Number.isFinite(m.hints))m.hints=0;
-  if(!Number.isFinite(m.mistakes))m.mistakes=0;
-  if(!Number.isFinite(m.jumps))m.jumps=0;
-  if(!Number.isFinite(m.collisions))m.collisions=0;
-
-  if(!Number.isInteger(m.region))m.region=0;
-
-  if(!["guide","memoire"].includes(m.mode)){
-   m.mode="guide";
-  }
-
-  if(![
-   "complete",
-   "rapide",
-   "region",
-   "libre"
-  ].includes(m.type)){
-   m.type="complete";
-  }
-
- }catch(e){
-  savedGame=null;
- }
-}
-
-// ==========================================================
-// GESTION DE LA PERTE DU CONTEXTE WEBGL
-// ==========================================================
-
-$("world").addEventListener(
- "webglcontextlost",
- event=>{
-  event.preventDefault();
-
-  if(mission&&!mission.completed){
-   saveGame();
-  }
-
-  if(phase==="play")pauseGame();
-
-  $("loading").style.display="flex";
-
-  $("loading").innerHTML=`
-   <div>
-    <div class="eyebrow">MISSION 66</div>
-    <br>
-    Restauration de l’affichage 3D…
-   </div>
-  `;
- }
-);
-
-$("world").addEventListener(
- "webglcontextrestored",
- ()=>{
-  $("loading").style.display="none";
-
-  resize();
-
-  if(mission&&!mission.completed){
-   phase="pause";
-   pauseMenu();
-  }
- }
-);
-
-// ==========================================================
-// ADAPTATION PORTRAIT / PAYSAGE
-// ==========================================================
-
-window.addEventListener("orientationchange",()=>{
- setTimeout(()=>{
-  resize();
-  cameraReady=false;
-
-  if(phase==="play"){
-   updateCamera(.016,true);
-   updateHUD();
-  }
- },280);
-});
-
-if(window.visualViewport){
- window.visualViewport.addEventListener(
-  "resize",
-  ()=>{
-   resize();
-  }
- );
-}
-
-// ==========================================================
-// INTRODUCTION ET BOUTON PRINCIPAL
-// ==========================================================
-
-$("enter").addEventListener("click",()=>{
- initAudio();
- applyAudio();
-
- tone(523,.2);
- tone(784,.25,"sine",.13,.1);
-
- mainMenu();
-});
-
-// ==========================================================
-// BOUCLE PRINCIPALE
-// ==========================================================
-
-let previousFrame=performance.now();
-
-let physicsAccumulator=0;
-
-const fixedStep=1/60;
-
-let lastBeaconTarget=-999;
-let lastHintState=false;
-
-let lastRenderTime=0;
-
-function updateGameplay(dt){
- if(!mission)return;
-
- // Durée des indices
- const hadHint=hintTimer>0;
-
- if(hintTimer>0){
-  hintTimer=Math.max(0,hintTimer-dt);
- }
-
- if(hadHint&&hintTimer<=0){
-  refreshBeacons();
-  updateHUD();
- }
-
- // Simulation à pas fixe
- physicsAccumulator+=dt;
-
- let steps=0;
-
- while(
-  physicsAccumulator>=fixedStep&&
-  steps<5&&
-  phase==="play"
- ){
-  physicsStep(fixedStep);
-
-  physicsAccumulator-=fixedStep;
-  steps++;
- }
-
- if(steps>=5){
-  physicsAccumulator=0;
- }
-
- if(phase!=="play")return;
-
- updateRover(dt);
- updateCamera(dt);
-
- // Mise à jour des balises
- const t=currentTarget();
-
- const targetID=t?t.id:-1;
- const hintState=hintTimer>0;
-
- if(
-  targetID!==lastBeaconTarget||
-  hintState!==lastHintState
- ){
-  refreshBeacons();
-
-  lastBeaconTarget=targetID;
-  lastHintState=hintState;
- }
-
- // Actualisation du tableau de bord à fréquence réduite
- hudTimer+=dt;
-
- if(hudTimer>=.075){
-  updateHUD();
-  hudTimer=0;
- }
-
- updateBookLabel();
-
- // Sauvegarde automatique toutes les quatre secondes
- saveTimer+=dt;
-
- if(saveTimer>=4){
-  saveGame();
-  saveTimer=0;
- }
-}
-
-function animateFrame(now){
- requestAnimationFrame(animateFrame);
-
- if(document.hidden){
-  previousFrame=now;
-  return;
- }
-
- // Mode économique : 30 images par seconde sur mobile.
- const minimumFrameTime=
-  mobile&&options.quality==="mobile"?
-  1000/30:
-  0;
-
- if(
-  minimumFrameTime>0&&
-  now-lastRenderTime<minimumFrameTime-1
- ){
-  return;
- }
-
- lastRenderTime=now;
-
- let dt=(now-previousFrame)/1000;
-
- previousFrame=now;
-
- if(!Number.isFinite(dt)||dt<0){
-  dt=.016;
- }
-
- dt=Math.min(dt,.075);
-
- if(phase==="intro"){
-  updateIntro(dt);
-
- }else if(phase==="menu"){
-  // Vue orbitale derrière le menu
-  const a=elapsedGlobal*.055+.62;
-
-  camera.position.set(
-   rocketPos.x+sin(a)*43,
-   rocketGround+15+
-    sin(elapsedGlobal*.23)*2,
-   rocketPos.z+cos(a)*43
-  );
-
-  camera.lookAt(
-   rocketPos.x,
-   rocketGround+12,
-   rocketPos.z
-  );
-
-  camera.updateMatrixWorld();
-
- }else if(phase==="countdown"){
-  updateCountdown(dt);
-
- }else if(phase==="play"){
-  updateGameplay(dt);
-
- }else if(phase==="launch"){
-  updateLaunch(dt);
-
- }else if(phase==="pause"){
-  // La physique et la progression sont suspendues.
-  physicsAccumulator=0;
-
- }else if(phase==="complete"){
-  // La caméra reste à sa position finale.
-  physicsAccumulator=0;
- }
-
- updateEnvironment(dt);
- updateAudio();
-
- renderer.render(scene,camera);
-}
-
-// ==========================================================
-// INITIALISATION
-// ==========================================================
-
-function initializeMission66(){
- validateSavedGame();
-
- updateLights();
-
- resize();
-
- // Affichage initial du rover
- rover.visible=true;
- rover.scale.setScalar(1);
-
- player.x=spawn.x;
- player.z=spawn.z;
-
- player.y=height(
-  player.x,
-  player.z
- );
-
- player.heading=-.38;
-
- updateRover(0);
-
- // Mise en place de la fusée
- rocket.position.set(
-  rocketPos.x,
-  rocketGround,
-  rocketPos.z
- );
-
- rocket.rotation.set(0,0,0);
-
- flame.visible=false;
- exhaust.visible=false;
-
- // État initial des hologrammes
- refreshBeacons();
-
- // Introduction
- startIntro();
-
- $("loading").style.display="none";
-
- previousFrame=performance.now();
-
- requestAnimationFrame(animateFrame);
-}
-
-initializeMission66();
-
-</script>
-</body>
-</html>
-```
+function button(id,fn){$(id).onclick=fn}
+function home(){
+ phase="menu";
+ const resume=validSave()&&!saved.game.completed;
+ panel(`
+ <div class="eyebrow">EXPÉDITION BIBLIQUE LUNAIRE</div>
+ <h1>MISSION <span>66</span></h1>
+ <p class="muted">Retrouve les livres bibliques, puis retourne à la fusée.</p>
+ ${resume?`<button class="primary wide" id="continue">▶ REPRENDRE · ${saved.game.found.length}/${saved.game.route.length}</button>`:""}
+ <hr><h3>NOUVELLE MISSION</h3>
+ <label class="muted">Parcours</label>
+ <select id="route"><option value="complete">Complet — 66 livres dans l’ordre</option><option value="rapide">Rapide — 9 livres, un par région</option><option value="region">Une région au choix</option><option value="libre">Exploration libre — ordre libre</option></select>
+ <div id="regionbox"><label class="muted">Région</label><select id="region">${REGIONS.map((r,i)=>`<option value="${i}">${i+1}. ${r.name} · ${r.n} livres</option>`).join("")}</select></div>
+ <label class="muted">Mode</label>
+ <select id="mode"><option value="guide">Guidé — radar et faisceau rouge</option><option value="memoire">Mémoire — indice de quatre secondes</option></select>
+ <button class="primary wide" id="start">🚀 COMMENCER</button>
+ <div class="grid"><button id="library">📖 Bibliothèque</button><button id="options">⚙ Réglages</button><button id="help">🎮 Commandes</button><button id="introAgain">🌍 Introduction</button></div>
+ <p class="muted" style="margin-top:14px">Sauvegarde automatique dans ce navigateur. Internet requis pour les ressources externes.</p>`);
+ $("route").value=routeChoice;$("mode").value=modeChoice;$("region").value=regionChoice;
+ function selection(){
+  routeChoice=$("route").value;modeChoice=$("mode").value;regionChoice=Number($("region").value);
+  $("regionbox").classList.toggle("hide",routeChoice!=="region");
+  $("mode").disabled=routeChoice==="libre";
+ }
+ $("route").onchange=$("mode").onchange=$("region").onchange=selection;selection();
+ if(resume)button("continue",()=>{initAudio();restore()});
+ button("start",()=>{
+  if(resume&&!confirm("Remplacer la
