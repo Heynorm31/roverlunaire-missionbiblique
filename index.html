@@ -3,8 +3,11 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rover Lunaire : Mission Biblique">
 <meta name="theme-color" content="#050b17">
-<title>MISSION 66 — Rover Lunaire Biblique</title>
+<title>Rover Lunaire : Mission Biblique</title>
 <style>
 :root{color-scheme:dark;--cyan:#7feaff;--green:#79ffc1;--edge:#8de0ff40}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -53,13 +56,14 @@ button:disabled{opacity:.45}
 #modal{position:fixed;inset:0;background:#0106108a;z-index:12;display:flex;justify-content:center;align-items:center;padding:14px}
 #panel{width:min(540px,100%);max-height:92vh;max-height:92dvh;overflow:auto;touch-action:pan-y;overscroll-behavior:contain;background:linear-gradient(135deg,#12253cf7,#050d1bfc);border:1px solid var(--edge);padding:20px;border-radius:22px;box-shadow:0 20px 90px #0008}
 h1,h2,h3,p{margin:0}
-h1{font-size:42px;letter-spacing:-2px}
+h1{font-size:clamp(28px,6.8vw,38px);letter-spacing:-1px;line-height:1.08}
 h1 span{color:var(--cyan)}
 h2{font-size:23px;margin:6px 0 15px}
 h3{font-size:14px;color:var(--cyan);margin:17px 0 9px}
 p{line-height:1.6}
 .muted{font-size:12px;color:#b1c4d7}
 .eyebrow{font-size:10px;letter-spacing:3px;color:var(--cyan);font-weight:800}
+.subtitle{font-size:15px;font-weight:800;letter-spacing:2px;color:#a4f0ff;text-transform:uppercase;margin:4px 0 6px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
 .grid button{font-size:13px}
 .stat{padding:12px;border:1px solid var(--edge);border-radius:12px;background:#081728}
@@ -75,8 +79,8 @@ hr{border:0;border-top:1px solid var(--edge);margin:16px 0}
 #toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%);width:max-content;max-width:90vw;padding:13px 18px;text-align:center;z-index:15;pointer-events:none;background:#071829ed;border:1px solid #77ffc577;border-radius:14px;color:#a1ffd3;font-weight:750}
 #count{position:fixed;inset:0;z-index:8;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:clamp(60px,16vw,140px);font-weight:950;text-shadow:0 0 40px #69dfff}
 #intro{position:fixed;inset:0;z-index:9;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:30px 18px max(8vh,env(safe-area-inset-bottom));background:linear-gradient(transparent 30%,#020918ee)}
-#intro h1{font-size:clamp(45px,10vw,85px)}
-#intro p{letter-spacing:2px;margin:6px 0 24px}
+#intro h1{font-size:clamp(34px,8.5vw,72px);line-height:1.05}
+#intro p{letter-spacing:3px;font-weight:800;margin:8px 0 24px}
 #loading{position:fixed;inset:0;z-index:50;background:#030914;display:flex;align-items:center;justify-content:center;text-align:center;padding:25px;color:#a4edff}
 #errorDetails{white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;user-select:text;-webkit-user-select:text}
 @media(max-width:480px){
@@ -110,13 +114,13 @@ hr{border:0;border-top:1px solid var(--edge);margin:16px 0}
 <canvas id="scene"></canvas>
 
 <div id="loading">
- <div><div class="eyebrow">MISSION 66</div><p style="margin-top:14px">Préparation de la surface lunaire…</p></div>
+ <div><div class="eyebrow">ROVER LUNAIRE : MISSION BIBLIQUE</div><p style="margin-top:14px">Préparation de la surface lunaire…</p></div>
 </div>
 
 <div id="intro" class="hide">
- <div class="eyebrow">EXPÉDITION BIBLIQUE LUNAIRE</div>
- <h1>MISSION <span>66</span></h1>
- <p>ROVER LUNAIRE BIBLIQUE</p>
+ <div class="eyebrow">EXPÉDITION LUNAIRE 3D</div>
+ <h1>ROVER <span>LUNAIRE</span></h1>
+ <p>MISSION BIBLIQUE</p>
  <button class="primary" id="skipIntro">ENTRER DANS LA MISSION ›</button>
 </div>
 
@@ -151,7 +155,7 @@ window.showGameError=function(message){
  const box=document.createElement("div");
  box.style.cssText="max-width:550px;width:100%;max-height:90vh;overflow:auto;touch-action:pan-y";
  const title=document.createElement("h2");
- title.textContent="MISSION 66 — erreur";
+ title.textContent="Rover Lunaire : Mission Biblique — erreur";
  const text=document.createElement("pre");
  text.id="errorDetails";
  text.textContent=String(message);
@@ -459,29 +463,85 @@ REGIONS.forEach((r,i)=>{
  }
 });
 
+/* ================= FUSÉE LUNAIRE STYLE TINTIN ================= */
 const rocket=new T.Group();
 const rocketY=ground(launchSite.x,launchSite.z);
 rocket.position.set(launchSite.x,rocketY,launchSite.z);scene.add(rocket);
-cyl(scene,9,9,.3,silver,launchSite.x,rocketY+.03,launchSite.z,28);
-cyl(rocket,2.6,2.9,17,white,0,11.5,0,24,true);
-cyl(rocket,2.65,2.7,2,red,0,17,0,24,true);
-cyl(rocket,0,2.6,7,red,0,23.5,0,24,true);
-cyl(rocket,2.8,3.2,3,red,0,3,0,24,true);
-cyl(rocket,1.4,2.1,2.3,dark,0,1.2,0,16);
-for(let i=0;i<4;i++){
- const a=i*PI/2;
- const fin=box(rocket,.35,6,3.6,red,Math.sin(a)*3.2,3.5,Math.cos(a)*3.2,true);fin.rotation.y=a;
- const port=mesh(rocket,new T.SphereGeometry(.65,12,8),blueGlass,Math.sin(a)*2.58,18.7,Math.cos(a)*2.58);
- port.scale.y=1.15;
-}
-const badge=texture(256,(c,s)=>{
- c.fillStyle="#e2e7eb";c.fillRect(0,0,s,s);c.fillStyle="#bc2540";c.textAlign="center";c.font="bold 27px Arial";c.fillText("MISSION",128,66);c.font="bold 110px Arial";c.fillText("66",128,181);
+cyl(scene,9.8,10.4,.35,silver,launchSite.x,rocketY+.04,launchSite.z,32);
+
+const rocketChecker=texture(512,(c,s)=>{
+ const cols=8,rows=8,cw=s/cols,ch=s/rows;
+ for(let row=0;row<rows;row++){
+  for(let col=0;col<cols;col++){
+   const isRed=row<=1||row===7?true:(row+col)%2===0;
+   c.fillStyle=isRed?"#d62828":"#f1f5f9";
+   c.fillRect(col*cw,row*ch,cw,ch);
+  }
+ }
+ c.strokeStyle="rgba(15,23,42,.2)";
+ c.lineWidth=2;
+ for(let row=1;row<rows;row++){c.beginPath();c.moveTo(0,row*ch);c.lineTo(s,row*ch);c.stroke()}
 });
-mesh(rocket,new T.PlaneGeometry(3,3),basic(0xffffff,{map:badge}),0,11,2.92);
-const flame=new T.Group();rocket.add(flame);
-cyl(flame,1.5,0,12,basic(0xff982e),0,-5,0);
-cyl(flame,1,0,8,basic(0xfff1b3),0,-3,0);
-glow(flame,0xff973d,20,0,-3,0,.9);flame.visible=false;
+rocketChecker.anisotropy=Math.min(renderer.capabilities.getMaxAnisotropy()||1,8);
+
+const hullPoints=[
+ new T.Vector2(.02,3.1),
+ new T.Vector2(1.2,3.4),
+ new T.Vector2(2.35,5.6),
+ new T.Vector2(3.25,9.4),
+ new T.Vector2(3.48,13.6),
+ new T.Vector2(3.08,18.2),
+ new T.Vector2(2.15,22.2),
+ new T.Vector2(.98,25.4),
+ new T.Vector2(.2,27.3),
+ new T.Vector2(.02,27.6)
+];
+const hullMat=new T.MeshStandardMaterial({map:rocketChecker,metalness:.25,roughness:.36});
+mesh(rocket,new T.LatheGeometry(hullPoints,36),hullMat,0,0,0,true);
+
+// Antenne-flèche emblématique au sommet
+cyl(rocket,.05,.24,4.8,red,0,29.8,0,12,true);
+mesh(rocket,new T.SphereGeometry(.3,12,10),white,0,30.2,0);
+mesh(rocket,new T.SphereGeometry(.2,12,10),white,0,32.2,0);
+
+// Tuyère centrale sous le fuselage
+cyl(rocket,1.05,1.85,1.85,dark,0,2.45,0,20,true);
+
+// 3 hublots circulaires avec anneau métallique
+const portholeGlow=new T.MeshStandardMaterial({color:0x0ea5e9,emissive:0x38bdf8,emissiveIntensity:.55,metalness:.85,roughness:.15});
+for(let i=0;i<3;i++){
+ const a=i*TAU/3+PI/3;
+ const rim=mesh(rocket,new T.TorusGeometry(.68,.13,10,22),dark,Math.sin(a)*3.26,16.0,Math.cos(a)*3.26);
+ rim.rotation.y=a;
+ const glass=mesh(rocket,new T.CircleGeometry(.62,20),portholeGlow,Math.sin(a)*3.29,16.0,Math.cos(a)*3.29);
+ glass.rotation.y=a;
+}
+
+// 3 ailerons rouges recourbés et nacelles d'atterrissage fuselées (120°)
+const finShape=new T.Shape();
+finShape.moveTo(2.1,10.2);
+finShape.quadraticCurveTo(5.8,8.5,6.4,2.3);
+finShape.lineTo(5.2,2.3);
+finShape.quadraticCurveTo(4.7,5.5,1.8,4.8);
+finShape.closePath();
+const finGeo=new T.ExtrudeGeometry(finShape,{depth:.36,bevelEnabled:true,bevelThickness:.08,bevelSize:.08,bevelSegments:2});
+finGeo.translate(0,0,-.18);
+for(let i=0;i<3;i++){
+ const pivot=new T.Group();
+ pivot.rotation.y=i*TAU/3;
+ rocket.add(pivot);
+ mesh(pivot,finGeo,red,0,0,0,true);
+ const pod=mesh(pivot,new T.SphereGeometry(.9,18,16),white,5.8,2.1,0,true);
+ pod.scale.set(.85,2.35,.85);
+ cyl(pivot,.42,.74,.52,red,5.8,.32,0,14,true);
+ cyl(pivot,.04,.55,.8,red,5.8,4.25,0,14,true);
+}
+
+// Flamme de décollage sous la tuyère
+const flame=new T.Group();flame.position.y=1.6;rocket.add(flame);
+cyl(flame,1.75,0,13.5,basic(0xff8c24),0,-6.75,0,16);
+cyl(flame,1.0,0,8.5,basic(0xfff4bd),0,-4.25,0,14);
+glow(flame,0xff973d,22,0,-2.5,0,.92);flame.visible=false;
 
 const blueHolo=basic(0x79ddff,{transparent:true,opacity:.75});
 const redBeam=basic(0xff395f,{transparent:true,opacity:.7,depthWrite:false,blending:T.AdditiveBlending});
@@ -679,8 +739,9 @@ function home(){
  phase="menu";
  const resume=validSave()&&!saved.game.completed;
  panel(`
- <div class="eyebrow">EXPÉDITION BIBLIQUE LUNAIRE</div>
- <h1>MISSION <span>66</span></h1>
+ <div class="eyebrow">EXPÉDITION LUNAIRE 3D</div>
+ <h1>ROVER <span>LUNAIRE</span></h1>
+ <div class="subtitle">Mission Biblique</div>
  <p class="muted">Retrouve les livres bibliques, puis retourne à la fusée.</p>
  ${resume?`<button class="primary wide" id="continue">▶ REPRENDRE · ${saved.game.found.length}/${saved.game.route.length}</button>`:""}
  <hr><h3>NOUVELLE MISSION</h3>
@@ -1060,7 +1121,7 @@ function collect(t){
 
 function checkCollection(){
  if(isReturning()){
-  if(distance(player,launchSite)<9&&!player.air)beginLaunch();
+  if(distance(player,launchSite)<10.5&&!player.air)beginLaunch();
   return;
  }
  const next=nextBook();if(!next)return;
@@ -1161,9 +1222,9 @@ function physics(dt){
   player.speed*=.25;
  }
  const rd=Math.hypot(x-launchSite.x,z-launchSite.z);
- if(rd<4&&!isReturning()){
+ if(rd<7.2&&!isReturning()){
   const a=Math.atan2(z-launchSite.z,x-launchSite.x);
-  x=launchSite.x+Math.cos(a)*4;z=launchSite.z+Math.sin(a)*4;player.speed*=.3;
+  x=launchSite.x+Math.cos(a)*7.2;z=launchSite.z+Math.sin(a)*7.2;player.speed*=.3;
  }
  player.x=x;player.z=z;
  const floor=ground(x,z);
@@ -1320,9 +1381,9 @@ function startIntro(){
 }
 function updateIntro(dt){
  introClock+=dt;
- const t=clamp(introClock/10,0,1),s=t*t*(3-2*t),a=mix(-.9,.5,s),d=mix(100,33,s);
- camera.position.set(launchSite.x+Math.sin(a)*d,rocketY+mix(52,12,s),launchSite.z+Math.cos(a)*d);
- camera.lookAt(launchSite.x,rocketY+11,launchSite.z);
+ const t=clamp(introClock/10,0,1),s=t*t*(3-2*t),a=mix(-.9,.5,s),d=mix(105,38,s);
+ camera.position.set(launchSite.x+Math.sin(a)*d,rocketY+mix(54,15,s),launchSite.z+Math.cos(a)*d);
+ camera.lookAt(launchSite.x,rocketY+13.5,launchSite.z);
  camera.updateMatrixWorld();
  if(introClock>16)home();
 }
@@ -1359,9 +1420,9 @@ function updateLaunch(dt){
    for(let k=0;k<3;k++)emitDust(launchSite.x+(Math.random()-.5)*12,rocketY+.4,launchSite.z+(Math.random()-.5)*12,5);
   }
  }
- const a=.7+t*.09,d=30+t*2;
- camera.position.set(rocket.position.x+Math.sin(a)*d,rocketY+13+(rocket.position.y-rocketY)*.75,rocket.position.z+Math.cos(a)*d);
- camera.lookAt(rocket.position.x,rocket.position.y+10,rocket.position.z);camera.updateMatrixWorld();
+ const a=.7+t*.09,d=34+t*2;
+ camera.position.set(rocket.position.x+Math.sin(a)*d,rocketY+15+(rocket.position.y-rocketY)*.75,rocket.position.z+Math.cos(a)*d);
+ camera.lookAt(rocket.position.x,rocket.position.y+13,rocket.position.z);camera.updateMatrixWorld();
  if(t>12.5)finish();
 }
 function finish(){
@@ -1498,8 +1559,8 @@ function frame(now){
  if(phase==="intro")updateIntro(dt);
  else if(phase==="menu"){
   const a=time*.045+.7;
-  camera.position.set(launchSite.x+Math.sin(a)*39,rocketY+15,launchSite.z+Math.cos(a)*39);
-  camera.lookAt(launchSite.x,rocketY+10,launchSite.z);camera.updateMatrixWorld();
+  camera.position.set(launchSite.x+Math.sin(a)*42,rocketY+17,launchSite.z+Math.cos(a)*42);
+  camera.lookAt(launchSite.x,rocketY+13.5,launchSite.z);camera.updateMatrixWorld();
  }else if(phase==="countdown"){
   countClock+=dt;
   const stage=Math.floor(countClock);
