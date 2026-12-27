@@ -426,42 +426,13 @@ const silver=material(0x8c9eaf,.7,.35),dark=material(0x243243,.3,.8);
 const gold=material(0xdba850,.6,.4),tireMat=material(0x17212b,.1,.95);
 const blueGlass=material(0x153a5a,.6,.2);
 
-REGIONS.forEach((r,i)=>{
- if(i===0||i===4)return;
+// Base lunaire uniquement dans la région « Station des Actes » (aucun pilier de pierre sur la carte)
+{
+ const r=REGIONS[6];
  const g=new T.Group();g.position.set(r.x+45,ground(r.x+45,r.z-25)-.5,r.z-25);scene.add(g);
- const stone=material(new T.Color(r.color).multiplyScalar(.75),.2,.85);
- const light=basic([0x79ffd0,0xffd384,0x8edfff,0xff99b3,0xffbe76,0xb1edff,0x79ffed,0x8dafff,0xe7a9ff][i]);
- if(i===1){
-  for(let j=-2;j<=2;j++){
-   const h=8+(2-Math.abs(j))*3;
-   box(g,2.6,h,3,stone,j*3.8,h/2,0,true);
-   cyl(g,0,2,3,light,j*3.8,h+1.5,0,4);
-  }
- }else if(i===2){
-  for(let j=0;j<3;j++)mesh(g,new T.TorusGeometry(7,.5,6,24,PI),stone,0,1,j*3,true);
- }else if(i===3){
-  cyl(g,1,3,19,stone,0,9.5,0,5,true);
-  mesh(g,new T.OctahedronGeometry(2.6),light,0,22,0);
- }else if(i===5){
-  for(let j=0;j<4;j++)cyl(g,.8,1.3,11,stone,Math.sin(j*PI/2)*6,5.5,Math.cos(j*PI/2)*6,10,true);
-  cyl(g,9,9,.8,stone,0,11.3,0,8,true);
-  cyl(g,6,6,.3,light,0,11.9,0);
- }else if(i===6){
-  mesh(g,new T.SphereGeometry(7,18,10,0,TAU,0,PI/2),white,0,1,0,true);
-  cyl(g,.12,.2,16,silver,10,8,0);
-  mesh(g,new T.SphereGeometry(2.5,12,8,0,TAU,0,PI/2),light,10,16,0);
-  for(let j=0;j<3;j++)box(g,7,.2,2.6,blueGlass,-10,2,j*3.5);
- }else if(i===7){
-  for(let j=0;j<7;j++){
-   box(g,2,3+j,6,stone,j*2.7-8,(3+j)/2,0,true);
-   box(g,2.1,.25,6.1,light,j*2.7-8,3+j,0);
-  }
- }else{
-  for(let j=0;j<5;j++)cyl(g,10-j*1.8,12-j*1.8,2.5,stone,0,j*2.5+1.25,0,8,true);
-  mesh(g,new T.OctahedronGeometry(3),light,0,17,0);
-  glow(g,0xcd9aff,14,0,17,0);
- }
-});
+ mesh(g,new T.SphereGeometry(7,18,10,0,TAU,0,PI/2),white,0,1,0,true);
+ for(let j=0;j<3;j++)box(g,7,.2,2.6,blueGlass,-10,2,j*3.5);
+}
 
 /* ================= FUSÉE LUNAIRE STYLE TINTIN ================= */
 const rocket=new T.Group();
