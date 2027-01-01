@@ -177,12 +177,14 @@ window.addEventListener("unhandledrejection",function(e){
 });
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"
- onerror="showGameError('Three.js ne peut pas être téléchargé. Vérifie ta connexion Internet.')"></script>
-
-<script>
-"use strict";
-if(!window.THREE)throw new Error("Three.js est indisponible.");
+<script type="module">
+let THREE;
+try {
+ THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js");
+} catch (e) {
+ showGameError("Three.js ne peut pas être téléchargé. Vérifie ta connexion Internet.");
+ throw e;
+}
 
 const $=id=>document.getElementById(id);
 const T=THREE, PI=Math.PI, TAU=PI*2;
