@@ -1327,7 +1327,7 @@ const dustMat=new T.ShaderMaterial({
    if(a<=0.005)discard;
    gl_FragColor=vec4(uColor*t.rgb,a);
   }`,
- transparent:true,depthWrite:false,fog:true
+ transparent:true,depthWrite:false,fog:false
 });
 const dust=new T.Points(dustGeo,dustMat);
 dust.frustumCulled=false;scene.add(dust);
